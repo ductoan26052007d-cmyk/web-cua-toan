@@ -800,3 +800,342 @@ body.exam-room-active .studio-main { padding-top: 22px; }
   .learn-surface { padding: 16px 14px; }
   .editorial-prose { font-size: 1.02rem; }
 }
+
+/* ==========================================================================
+   VISUAL TEACHING SLIDES ("Slide giảng bài trực quan") & DECK LIGHTBOX
+   ========================================================================== */
+.course-card.course-card-has-thumb {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.course-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 116;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+.course-slide-thumb {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.course-card-has-thumb:hover .course-slide-thumb {
+  transform: scale(1.03);
+}
+.course-thumb-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.course-thumb-done {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--success);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.course-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* Projector Slide Frame inside Lessons & Quick Read */
+.slide-projector {
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.slide-projector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  flex-wrap: wrap;
+}
+.slide-projector-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.slide-projector-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.slide-projector-stage {
+  background: var(--bg-surface);
+  cursor: zoom-in;
+  position: relative;
+}
+.slide-projector-stage .gdh-slide-svg {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  display: block;
+}
+.slide-projector-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+.slide-projector-caption strong {
+  color: var(--text-primary);
+}
+.slide-compact {
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  background: var(--bg-surface);
+  margin-bottom: 14px;
+  cursor: zoom-in;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.slide-compact:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.slide-compact .gdh-slide-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Chapter Slide Deck Strip */
+.slide-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.slide-mini-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  color: var(--text-primary);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.slide-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.slide-mini-card .gdh-slide-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid var(--border-color);
+}
+.slide-mini-lbl {
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fullscreen Slide Deck Lightbox */
+.slide-deck-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(9, 13, 24, 0.86);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 24px;
+  gap: 14px;
+}
+.slide-deck-top {
+  width: 100%;
+  max-width: 1220px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f8fafc;
+}
+.slide-deck-frame {
+  width: 100%;
+  max-width: 1220px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+.slide-deck-frame .gdh-slide-svg {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 190px);
+  display: block;
+}
+.slide-deck-caption {
+  padding: 11px 18px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  text-align: center;
+}
+.slide-deck-controls {
+  width: 100%;
+  max-width: 1220px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.slide-deck-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.slide-deck-dot {
+  height: 10px;
+  min-width: 10px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.28);
+  color: transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.slide-deck-dot.active {
+  min-width: 34px;
+  background: #ffffff;
+}
+.slide-deck-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.slide-deck-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+.slide-deck-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+[data-theme="minecraft"] .slide-projector,
+[data-theme="minecraft"] .slide-deck-frame,
+[data-theme="minecraft"] .slide-mini-card,
+[data-theme="minecraft"] .mm-card {
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   CHAPTER SUMMARY MIND MAPS ("Sơ đồ tư duy tổng kết cuối chương")
+   ========================================================================== */
+.mm-card {
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.mm-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  flex-wrap: wrap;
+}
+.mm-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  flex-wrap: wrap;
+}
+.mm-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mm-stage {
+  background: var(--bg-surface);
+}
+.gdh-mm-svg {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 170px);
+  display: block;
+}
+.mm-branch:hover rect:last-of-type {
+  filter: brightness(1.04);
+}
+.mm-detail-strip {
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+}

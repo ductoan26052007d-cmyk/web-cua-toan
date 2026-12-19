@@ -24,7 +24,7 @@
       code: "Mã đề 120",
       year: "K49",
       title: "Đề Tổng Ôn Số 2 — Giáo dục học (4 tín chỉ)",
-      subtitle: "Đã đính chính pháp lý câu 8 (Cấu trúc Tài), câu 10 (THPT 30%) & câu 23 (HĐ trường 7–15)",
+      subtitle: "Đã đính chính câu 8 (Cấu trúc Tài), câu 10 (THPT 30%), câu 23 (HĐ trường 7–15) & câu 40 (vai trò GV)",
       durationMin: 45,
       badge: "Đã đính chính",
       questionIds: sets.de2 || []
@@ -35,7 +35,7 @@
       code: "Mã đề 157",
       year: "K49",
       title: "Đề Tổng Ôn Số 3 — Giáo dục học (4 tín chỉ)",
-      subtitle: "Đã đính chính câu 11 (dân chủ – nhân đạo), câu 19 (NQ 88/2014), câu 29 (TT 22/2021) & câu 46",
+      subtitle: "Đã đính chính câu 11 (dân chủ – nhân đạo), câu 19 (NQ 88/2014), câu 29 (TT 22/2021), câu 30, câu 31 & câu 46",
       durationMin: 45,
       badge: "Đã đính chính",
       questionIds: sets.de3 || []
@@ -57,9 +57,9 @@
       code: "101 câu (P1)",
       year: "LLDH",
       title: "Đề cương 101 Câu GDH — Phần 1 (Câu 1–50)",
-      subtitle: "Nhân cách, bản chất quá trình dạy học, nguyên tắc DH, PPDH & kiểm tra đánh giá",
+      subtitle: "Nhân cách, bản chất QTDH, nguyên tắc DH, PPDH & KTĐG • Đã đính chính C15, C18, C31, C50 (ghi chú trùng C49)",
       durationMin: 45,
-      badge: "Cơ bản",
+      badge: "Đã đính chính",
       questionIds: b101.slice(0, 50)
     },
     {

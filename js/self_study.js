@@ -35,7 +35,79 @@
   function data() { return window.GDH_DATA || {}; }
   function metaOf(secId) { return (data().selfStudy && data().selfStudy[secId]) || {}; }
   function gamify() { return window.GDH_GAMIFICATION; }
+  function slidesApi() { return window.GDH_SLIDES; }
+  function mindmapsApi() { return window.GDH_MINDMAPS; }
   function ico(name, size) { return window.GDH_ICON ? window.GDH_ICON(name, size) : ""; }
+
+  /* Fullscreen Slide Deck Lightbox (supports ← / → / ESC across a chapter's slides) */
+  let activeDeckCleanup = null;
+  function openSlideDeck(ch, startSecId) {
+    if (!slidesApi()) return;
+    const list = slidesApi().getAllSectionSlides(ch);
+    if (!list.length) return;
+    if (activeDeckCleanup) activeDeckCleanup();
+
+    let idx = Math.max(0, list.findIndex((s) => s.secId === startSecId));
+    const backdrop = document.createElement("div");
+    backdrop.className = "slide-deck-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", `Trình chiếu slide ${ch.code}`);
+
+    const renderDeck = () => {
+      const cur = list[idx];
+      backdrop.innerHTML = `
+        <div class="slide-deck-top">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:${cur.color};color:#fff;font-size:0.78rem;font-weight:800;">${ch.code} • Slide ${cur.secId}</span>
+            <span style="font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${cur.title}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+            <span class="mono" style="font-size:0.84rem;opacity:0.82;">${idx + 1} / ${list.length}</span>
+            <button class="slide-deck-btn" data-dk-close aria-label="Đóng trình chiếu">${ico("x", 16)} Đóng (ESC)</button>
+          </div>
+        </div>
+        <div class="slide-deck-frame">
+          ${cur.svg}
+          <div class="slide-deck-caption"><strong>Ghi nhớ nhanh:</strong> ${cur.caption}</div>
+        </div>
+        <div class="slide-deck-controls">
+          <button class="slide-deck-btn" data-dk-prev ${idx === 0 ? "disabled" : ""}>${ico("chevronLeft", 16)} Slide trước</button>
+          <div class="slide-deck-dots">
+            ${list.map((s, i) => `<button class="slide-deck-dot ${i === idx ? "active" : ""}" data-dk-go="${i}" title="Slide ${s.secId}: ${s.title}" aria-label="Slide ${s.secId}"></button>`).join("")}
+          </div>
+          <button class="slide-deck-btn" data-dk-next ${idx === list.length - 1 ? "disabled" : ""}>Slide sau ${ico("chevronRight", 16)}</button>
+        </div>
+      `;
+      backdrop.querySelector("[data-dk-close]").addEventListener("click", close);
+      const pv = backdrop.querySelector("[data-dk-prev]");
+      if (pv) pv.addEventListener("click", () => { if (idx > 0) { idx--; renderDeck(); } });
+      const nx = backdrop.querySelector("[data-dk-next]");
+      if (nx) nx.addEventListener("click", () => { if (idx < list.length - 1) { idx++; renderDeck(); } });
+      backdrop.querySelectorAll("[data-dk-go]").forEach((b) => b.addEventListener("click", () => {
+        idx = Number(b.dataset.dkGo);
+        renderDeck();
+      }));
+    };
+
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderDeck(); }
+      else if (e.key === "ArrowRight" && idx < list.length - 1) { idx++; renderDeck(); }
+    };
+    const onBgClick = (e) => { if (e.target === backdrop) close(); };
+    const close = () => {
+      document.removeEventListener("keydown", onKey);
+      backdrop.removeEventListener("click", onBgClick);
+      backdrop.remove();
+      activeDeckCleanup = null;
+    };
+    activeDeckCleanup = close;
+    document.addEventListener("keydown", onKey);
+    backdrop.addEventListener("click", onBgClick);
+    document.body.appendChild(backdrop);
+    renderDeck();
+  }
   function isSecDone(secId) { return !!(gamify() && gamify().isSectionMastered(secId)); }
   function getStage(secId) { return studyState.stageBySec[secId] || 0; }
   function getCheckMap(secId) {
@@ -75,25 +147,49 @@
             const isDone = st.chaptersRead.includes(ch.id) || (secs.length > 0 && doneCnt === secs.length);
             const pct = secs.length ? Math.round((doneCnt / secs.length) * 100) : 0;
             const [cIcon, cTint] = CH_ICONS[ch.id] || ["book", "#2563eb"];
+            const thumbSvg = slidesApi() ? slidesApi().getChapterThumb(ch.id) : "";
             return `
-              <button class="course-card" data-open-ch="${ch.id}">
-                <div class="course-card-top">
-                  <span class="course-card-ico" style="background:${isDone ? "var(--success-soft)" : cTint + "18"};color:${isDone ? "var(--success)" : cTint};">
-                    ${isDone ? ico("check", 19) : ico(cIcon, 19)}
-                  </span>
-                  <span class="mono muted-sm" style="font-size:0.76rem;font-weight:700;">0${ch.id}</span>
-                </div>
-                <div>
-                  <div class="course-card-title">${ch.title}</div>
-                  <div class="muted-sm" style="font-size:0.8rem;margin-top:4px;line-height:1.4;">${ch.subtitle}</div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:0.75rem;" class="muted-sm mono">
-                    <span>${doneCnt}/${secs.length} bài nhỏ</span>
-                    <span>${pct}%</span>
+              <button class="course-card ${thumbSvg ? "course-card-has-thumb" : ""}" data-open-ch="${ch.id}">
+                ${thumbSvg ? `
+                  <div class="course-thumb-wrap">
+                    ${thumbSvg}
+                    ${isDone ? `<span class="course-thumb-done">${ico("check", 14)}</span>` : ""}
+                    <span class="course-thumb-badge">0${ch.id} • ${secs.length} slide</span>
                   </div>
-                  <div class="mini-progress-track" style="margin-top:5px;">
-                    <div class="mini-progress-fill" style="width:${pct}%;background:${isDone ? "var(--success)" : cTint};"></div>
+                  <div class="course-card-body">
+                    <div>
+                      <div class="course-card-title">${ch.title}</div>
+                      <div class="muted-sm" style="font-size:0.84rem;margin-top:4px;line-height:1.45;">${ch.subtitle}</div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:0.78rem;" class="muted-sm mono">
+                        <span>${doneCnt}/${secs.length} bài nhỏ</span>
+                        <span>${pct}%</span>
+                      </div>
+                      <div class="mini-progress-track" style="margin-top:6px;">
+                        <div class="mini-progress-fill" style="width:${pct}%;background:${isDone ? "var(--success)" : cTint};"></div>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ` : `
+                  <div class="course-card-top">
+                    <span class="course-card-ico" style="background:${isDone ? "var(--success-soft)" : cTint + "18"};color:${isDone ? "var(--success)" : cTint};">
+                      ${isDone ? ico("check", 19) : ico(cIcon, 19)}
+                    </span>
+                    <span class="mono muted-sm" style="font-size:0.76rem;font-weight:700;">0${ch.id}</span>
+                  </div>
+                  <div>
+                    <div class="course-card-title">${ch.title}</div>
+                    <div class="muted-sm" style="font-size:0.8rem;margin-top:4px;line-height:1.4;">${ch.subtitle}</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:0.75rem;" class="muted-sm mono">
+                      <span>${doneCnt}/${secs.length} bài nhỏ</span>
+                      <span>${pct}%</span>
+                    </div>
+                    <div class="mini-progress-track" style="margin-top:5px;">
+                      <div class="mini-progress-fill" style="width:${pct}%;background:${isDone ? "var(--success)" : cTint};"></div>
+                    </div>
+                  </div>
+                `}
               </button>
             `;
           }).join("")}
@@ -122,12 +218,14 @@
       <div class="learn-chapter-detail">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
           <button class="btn btn-ghost btn-sm" id="lp-back-map">${ico("arrowLeft", 15)} Tất cả 6 chương</button>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            ${slidesApi() ? `<button class="btn btn-primary btn-sm" id="lp-present-deck">${ico("presentation", 15)} Chiếu trọn bộ slide</button>` : ""}
+            ${mindmapsApi() && mindmapsApi().has(ch.id) ? `<button class="btn btn-ghost btn-sm" id="lp-scroll-mm">${ico("gitBranch", 14)} Sơ đồ tư duy</button>` : ""}
             ${ch.relatedVisualizer ? `<button class="btn btn-ghost btn-sm" id="lp-open-lab">${ico("sitemap", 14)} Sơ đồ chương</button>` : ""}
             <button class="btn btn-ghost btn-sm" id="lp-quick-read">${ico("list", 14)} Đọc nhanh</button>
           </div>
         </div>
-        <div style="margin-bottom:24px;">
+        <div style="margin-bottom:20px;">
           <div class="mono muted-sm" style="font-weight:700;font-size:0.82rem;margin-bottom:4px;">${ch.code} • ${doneCnt}/${secs.length} bài hoàn thành • ${ch.examWeight || ""}</div>
           <h1 style="font-size:1.95rem;letter-spacing:-0.03em;margin:0 0 8px;">${ch.title}</h1>
           <p class="muted" style="margin:0 0 12px;">${ch.overview}</p>
@@ -135,6 +233,25 @@
             <div class="mini-progress-fill" style="width:${Math.round((doneCnt / Math.max(1, secs.length)) * 100)}%;background:${allDone ? "var(--success)" : "var(--accent)"};"></div>
           </div>
         </div>
+
+        ${slidesApi() ? `
+          <div class="card" style="padding:16px 18px;margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div style="font-weight:800;font-size:0.9rem;display:flex;align-items:center;gap:7px;">
+                ${ico("presentation", 16)} Bộ Slide Giảng Bài ${ch.code} (${secs.length} slide trực quan)
+              </div>
+              <span class="muted-sm" style="font-size:0.8rem;">Bấm vào từng slide để chiếu lớn như trên lớp</span>
+            </div>
+            <div class="slide-strip-grid">
+              ${slidesApi().getAllSectionSlides(ch).map((sl) => `
+                <button class="slide-mini-card" data-open-slide="${sl.secId}" title="Chiếu Slide ${sl.secId}: ${sl.title}">
+                  ${sl.svg}
+                  <div class="slide-mini-lbl">${sl.secId} • ${sl.title}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
 
         <div class="learn-path-list">
           ${secs.map((sec, idx) => {
@@ -171,10 +288,25 @@
             </button>
           </div>
         </div>
+
+        ${mindmapsApi() && mindmapsApi().has(ch.id) ? `<div id="lp-mindmap-slot" style="margin-top:26px;"></div>` : ""}
       </div>
     `;
 
+    const mmSlot = container.querySelector("#lp-mindmap-slot");
+    if (mmSlot && mindmapsApi()) {
+      mindmapsApi().mount(mmSlot, ch.id, { title: `Sơ đồ tư duy tổng kết ${ch.code}: ${ch.title}` });
+    }
+    const scrollMm = container.querySelector("#lp-scroll-mm");
+    if (scrollMm && mmSlot) {
+      scrollMm.addEventListener("click", () => mmSlot.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
     container.querySelector("#lp-back-map").addEventListener("click", () => { studyState.screen = "map"; opts.rerender(); });
+    const pdBtn = container.querySelector("#lp-present-deck");
+    if (pdBtn) pdBtn.addEventListener("click", () => openSlideDeck(ch, secs[0] && secs[0].id));
+    container.querySelectorAll("[data-open-slide]").forEach((btn) => {
+      btn.addEventListener("click", () => openSlideDeck(ch, btn.dataset.openSlide));
+    });
     const labBtn = container.querySelector("#lp-open-lab");
     if (labBtn) labBtn.addEventListener("click", () => opts.onOpenLab(ch.relatedVisualizer));
     container.querySelector("#lp-quick-read").addEventListener("click", () => {
@@ -204,20 +336,32 @@
         <h1 style="font-size:1.85rem;margin:0 0 4px;">Đọc nhanh trọn ${ch.code}: ${ch.title}</h1>
         <p class="muted" style="margin:0 0 18px;font-size:1.02rem;">${ch.subtitle}</p>
         <div class="quick-read-grid">
-          ${secs.map((sec) => `
-            <article class="card" style="padding:20px 22px;">
-              <h3 style="margin:0 0 10px;color:var(--accent);font-size:1.2rem;">${sec.title}</h3>
-              <div class="editorial-prose">${sec.contentHtml}</div>
-              ${(sec.concepts && sec.concepts.length) ? `
-                <div class="concept-grid">
-                  ${sec.concepts.map((c) => `<div class="concept-plaque"><div class="concept-plaque-title">${c.title}</div><div class="concept-plaque-body">${c.body}</div></div>`).join("")}
-                </div>
-              ` : ""}
-            </article>
-          `).join("")}
+          ${secs.map((sec) => {
+            const sl = slidesApi() ? slidesApi().getLessonSlide(sec.id) : null;
+            return `
+              <article class="card" style="padding:20px 22px;">
+                <h3 style="margin:0 0 10px;color:var(--accent);font-size:1.2rem;">${sec.title}</h3>
+                ${sl ? `<div class="slide-compact" data-qr-slide="${sec.id}" title="Bấm để phóng to Slide ${sec.id}">${sl.svg}</div>` : ""}
+                <div class="editorial-prose">${sec.contentHtml}</div>
+                ${(sec.concepts && sec.concepts.length) ? `
+                  <div class="concept-grid">
+                    ${sec.concepts.map((c) => `<div class="concept-plaque"><div class="concept-plaque-title">${c.title}</div><div class="concept-plaque-body">${c.body}</div></div>`).join("")}
+                  </div>
+                ` : ""}
+              </article>
+            `;
+          }).join("")}
         </div>
+        ${mindmapsApi() && mindmapsApi().has(ch.id) ? `<div id="qr-mindmap-slot" style="margin-top:24px;"></div>` : ""}
       </div>
     `;
+    const qrMm = container.querySelector("#qr-mindmap-slot");
+    if (qrMm && mindmapsApi()) {
+      mindmapsApi().mount(qrMm, ch.id, { title: `Sơ đồ tư duy tổng kết ${ch.code}: ${ch.title}` });
+    }
+    container.querySelectorAll("[data-qr-slide]").forEach((el) => {
+      el.addEventListener("click", () => openSlideDeck(ch, el.dataset.qrSlide));
+    });
     container.querySelector("#qr-back").addEventListener("click", () => { studyState.screen = "chapter"; opts.rerender(); });
     container.querySelector("#qr-quiz").addEventListener("click", () => opts.onGoSubTab("quiz"));
   }
@@ -234,6 +378,7 @@
     const revSteps = studyState.exStepsBySec[sec.id] !== undefined ? studyState.exStepsBySec[sec.id] : 1;
     const checks = meta.checks || [];
     const cMap = getCheckMap(sec.id);
+    const curSlide = slidesApi() ? slidesApi().getLessonSlide(sec.id) : null;
 
     container.innerHTML = `
       <div class="focus-lesson-shell">
@@ -268,6 +413,26 @@
             <h1 class="focus-title">${sec.title.replace(/^\d+\.\d+\.\s*/, "")}</h1>
 
             ${stage === 0 ? `
+              ${curSlide ? `
+                <section class="slide-projector" aria-label="Slide giảng bài trực quan mục ${sec.id}">
+                  <div class="slide-projector-bar">
+                    <div class="slide-projector-meta">
+                      <span class="slide-projector-dot" style="background:${curSlide.color};"></span>
+                      <span>Slide minh họa ${curSlide.secId}: ${curSlide.title}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <button class="btn btn-primary btn-sm" id="ply-open-deck" title="Chiếu slide toàn màn hình (← → chuyển slide)">${ico("maximize", 14)} Chiếu toàn màn hình</button>
+                    </div>
+                  </div>
+                  <div class="slide-projector-stage" id="ply-slide-stage" title="Bấm để chiếu slide toàn màn hình">
+                    ${curSlide.svg}
+                  </div>
+                  <div class="slide-projector-caption">
+                    <span><strong>Chốt bằng hình:</strong> ${curSlide.caption}</span>
+                    <span class="mono muted-sm" style="flex-shrink:0;font-size:0.78rem;">${curIdx + 1}/${secs.length} • ${ch.code}</span>
+                  </div>
+                </section>
+              ` : ""}
               ${(meta.intuition || (meta.takeaways && meta.takeaways.length)) ? `
                 <div class="focus-stage-split">
                   <div class="learn-surface">
@@ -362,6 +527,7 @@
                 }).join("")}
                 ${!secMastered ? `<button class="btn btn-success" id="ply-mark-done">${ico("checkCircle", 16)} Đánh dấu đã nắm vững Mục ${sec.id} (+15 XP)</button>` : `<div class="callout callout-tip" style="margin:0;">${ico("checkCircle", 15)} Bạn đã hoàn thành Mục ${sec.id}!</div>`}
               </div>
+              ${curIdx === secs.length - 1 && mindmapsApi() && mindmapsApi().has(ch.id) ? `<div id="ply-mindmap-slot" style="margin-top:20px;"></div>` : ""}
             ` : ""}
           </div>
         </main>
@@ -375,16 +541,32 @@
               ? `<button class="btn btn-primary" id="ply-next">${STAGE_NAMES[stage + 1]} ${ico("arrowRight", 16)}</button>`
               : (curIdx < secs.length - 1
                 ? `<button class="btn btn-primary" id="ply-next-sec">Bài tiếp: Mục ${secs[curIdx + 1].id} ${ico("arrowRight", 16)}</button>`
-                : `<button class="btn btn-primary" id="ply-finish-ch">${ico("target", 16)} Làm Trắc nghiệm ${ch.code}</button>`)}
+                : `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+                     ${mindmapsApi() && mindmapsApi().has(ch.id) ? `<button class="btn btn-ghost" id="ply-open-mm">${ico("gitBranch", 15)} Phóng to Sơ đồ tư duy</button>` : ""}
+                     <button class="btn btn-primary" id="ply-finish-ch">${ico("target", 16)} Làm Trắc nghiệm ${ch.code}</button>
+                   </div>`)}
           </div>
         </footer>
       </div>
     `;
 
+    // Bind inline chapter mind map at end of the final lesson
+    const plyMmSlot = container.querySelector("#ply-mindmap-slot");
+    if (plyMmSlot && mindmapsApi()) {
+      mindmapsApi().mount(plyMmSlot, ch.id, { title: `Sơ đồ tư duy tổng kết ${ch.code}: ${ch.title}` });
+    }
+    const plyOpenMm = container.querySelector("#ply-open-mm");
+    if (plyOpenMm && mindmapsApi()) {
+      plyOpenMm.addEventListener("click", () => mindmapsApi().openModal(ch.id, `Sơ đồ tư duy tổng kết ${ch.code}: ${ch.title}`));
+    }
     // Bind inline diagram on Stage 1
     if (stage === 1 && window.GDH_DIAGRAMS) {
       window.GDH_DIAGRAMS.renderInline(container.querySelector("#ply-inline-diagram"), meta.diagramId || ch.relatedVisualizer || "elements");
     }
+    const openDeckBtn = container.querySelector("#ply-open-deck");
+    if (openDeckBtn) openDeckBtn.addEventListener("click", () => openSlideDeck(ch, sec.id));
+    const slideStageEl = container.querySelector("#ply-slide-stage");
+    if (slideStageEl) slideStageEl.addEventListener("click", () => openSlideDeck(ch, sec.id));
 
     const backToChapter = () => {
       document.body.classList.remove("lesson-focus-mode");
