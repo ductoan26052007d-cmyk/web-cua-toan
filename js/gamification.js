@@ -1,0 +1,654 @@
+/**
+ * GDH Studio — Gamification, Persistence, Sound, Confetti & Customizer Preferences
+ * Uses isolated localStorage key gdh_studio_state_v1 (never collides with Gauss Studio).
+ */
+(function () {
+  const STORAGE_KEY = "gdh_studio_state_v1";
+  const CUSTOM_DATA_KEY = "gdh_studio_custom_items_v1";
+
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  const THEMES = [
+    { id: "ivory",     name: "Giấy Học Thuật",   mode: "light", desc: "Sáng gọn • Cobalt",      bg: "#f7f6f2", card: "#ffffff", c1: "#2563eb", c2: "#0891b2" },
+    { id: "matcha",    name: "Trà Xanh Matcha",  mode: "light", desc: "Dịu mắt • Ngọc lục",     bg: "#f1f5ef", card: "#ffffff", c1: "#0f766e", c2: "#16a34a" },
+    { id: "sakura",    name: "Hoàng Hôn Sakura", mode: "light", desc: "Ấm áp • Hồng tím",       bg: "#fdf6f6", card: "#ffffff", c1: "#e11d48", c2: "#9333ea" },
+    { id: "obsidian",  name: "Vũ Trụ Obsidian",  mode: "dark",  desc: "Tối sâu • Xanh lam",     bg: "#080b14", card: "#111829", c1: "#60a5fa", c2: "#22d3ee" },
+    { id: "cyber",     name: "Neon Sư phạm",     mode: "dark",  desc: "Hiện đại • Tím Cyan",    bg: "#090615", card: "#150f2a", c1: "#c084fc", c2: "#22d3ee" },
+    { id: "espresso",  name: "Thư Viện Cổ Điển", mode: "dark",  desc: "Ấm áp • Hổ phách",       bg: "#110d0a", card: "#201914", c1: "#f59e0b", c2: "#fb7185" },
+    { id: "minecraft", name: "Minecraft Voxel",  mode: "dark",  desc: "Khối vuông 3D • Emerald", bg: "#141a13", card: "#1f291d", c1: "#4ade80", c2: "#38bdf8", voxel: true }
+  ];
+
+  function normalizeTheme(id) {
+    if (id === "light") return "ivory";
+    if (id === "dark") return "obsidian";
+    return THEMES.some((t) => t.id === id) ? id : "ivory";
+  }
+
+  function getThemeMeta(id) {
+    const norm = normalizeTheme(id);
+    return THEMES.find((t) => t.id === norm) || THEMES[0];
+  }
+
+  function defaultPrefs() {
+    return {
+      brandName: "GDH Studio",
+      courseSubtitle: "Giáo dục học (4 tín chỉ) • ĐHSP TP.HCM",
+      examDate: "",
+      fontScale: 100,          // 95 | 100 | 108 | 115
+      showDisputeNotes: true,
+      showSourceBadges: true,
+      shuffleExamOptions: false,
+      defaultInstantFeedback: true,
+      defaultExamMinutes: 45
+    };
+  }
+
+  function defaultState() {
+    return {
+      xp: 0,
+      streak: 1,
+      lastActiveDate: todayStr(),
+      soundEnabled: true,
+      theme: "ivory",
+      chaptersRead: [],
+      sectionsMastered: [],
+      quizzesCorrectIds: [],
+      quizzesAttempted: 0,
+      flashcardsMastered: [],
+      situationsCompleted: [],
+      examsCompleted: [],
+      examBestScores: {},
+      diagramsUsed: [],
+      arenaBestScore: 0,
+      arenaBestCombo: 0,
+      unlockedBadges: [],
+      wrongQuizMap: {},
+      remediatedCount: 0,
+      mockExamsHistory: [],
+      prefs: defaultPrefs(),
+      daily: {
+        date: todayStr(),
+        daily_quiz_correct: 0,
+        daily_flashcard: 0,
+        daily_diagram: 0,
+        daily_exam: 0,
+        claimedQuests: []
+      }
+    };
+  }
+
+  function defaultCustomData() {
+    return {
+      customQuizzes: [],     // { id, chapterId, questionHtml, options, correctIndex, explanationHtml, tip, source }
+      customFlashcards: [],  // { id, chapterId, category, frontHtml, backHtml }
+      customNotes: []        // { id, chapterId, title, body, updatedAt }
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const merged = Object.assign(defaultState(), parsed);
+      merged.daily = Object.assign(defaultState().daily, parsed.daily || {});
+      merged.prefs = Object.assign(defaultPrefs(), parsed.prefs || {});
+      if (!merged.wrongQuizMap || typeof merged.wrongQuizMap !== "object") merged.wrongQuizMap = {};
+      if (!Array.isArray(merged.mockExamsHistory)) merged.mockExamsHistory = [];
+      if (!Array.isArray(merged.sectionsMastered)) merged.sectionsMastered = [];
+      if (!Array.isArray(merged.situationsCompleted)) merged.situationsCompleted = [];
+      if (!Array.isArray(merged.diagramsUsed)) merged.diagramsUsed = [];
+      updateStreakAndDaily(merged);
+      return merged;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function loadCustomData() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_DATA_KEY);
+      if (!raw) return defaultCustomData();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultCustomData(), parsed);
+    } catch (e) {
+      return defaultCustomData();
+    }
+  }
+
+  function updateStreakAndDaily(st) {
+    const today = todayStr();
+    if (st.lastActiveDate !== today) {
+      const prev = new Date(st.lastActiveDate + "T00:00:00");
+      const curr = new Date(today + "T00:00:00");
+      const diffDays = Math.round((curr - prev) / 86400000);
+      if (diffDays === 1) st.streak = (st.streak || 0) + 1;
+      else if (diffDays > 1) st.streak = 1;
+      st.lastActiveDate = today;
+    }
+    if (!st.daily || st.daily.date !== today) {
+      st.daily = {
+        date: today,
+        daily_quiz_correct: 0,
+        daily_flashcard: 0,
+        daily_diagram: 0,
+        daily_exam: 0,
+        claimedQuests: []
+      };
+    }
+  }
+
+  let state = loadState();
+  let customData = loadCustomData();
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function saveCustomData() {
+    try { localStorage.setItem(CUSTOM_DATA_KEY, JSON.stringify(customData)); } catch (e) {}
+  }
+
+  // Merge user-created quizzes & flashcards into window.GDH_DATA seamlessly
+  function syncCustomItemsIntoData() {
+    const d = window.GDH_DATA;
+    if (!d) return;
+    if (!d.quizzes) d.quizzes = {};
+    if (!d.quizById) d.quizById = {};
+    if (!Array.isArray(d.flashcards)) d.flashcards = [];
+
+    // Remove previously injected custom items to prevent duplication
+    Object.keys(d.quizzes).forEach((k) => {
+      d.quizzes[k] = (d.quizzes[k] || []).filter((q) => !q._isCustom);
+    });
+    d.flashcards = d.flashcards.filter((f) => !f._isCustom);
+
+    (customData.customQuizzes || []).forEach((q) => {
+      const cid = Number(q.chapterId) || 1;
+      if (!d.quizzes[cid]) d.quizzes[cid] = [];
+      const item = Object.assign({}, q, { chapterId: cid, _isCustom: true, source: q.source || "Câu hỏi tự tạo" });
+      d.quizzes[cid].push(item);
+      d.quizById[item.id] = item;
+    });
+
+    (customData.customFlashcards || []).forEach((f) => {
+      d.flashcards.push(Object.assign({}, f, { chapterId: Number(f.chapterId) || 1, _isCustom: true }));
+    });
+  }
+
+  // Web Audio Synth (zero external assets)
+  let audioCtx = null;
+  function playTone(type) {
+    if (!state.soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const playNote = (freq, start, dur, wave, gainVal) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave || "sine";
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(gainVal || 0.06, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + dur);
+      };
+      if (type === "correct") {
+        playNote(523.25, now, 0.11, "triangle", 0.08);
+        playNote(659.25, now + 0.07, 0.16, "triangle", 0.08);
+      } else if (type === "wrong") {
+        playNote(220, now, 0.14, "sine", 0.05);
+        playNote(185, now + 0.09, 0.18, "sine", 0.05);
+      } else if (type === "levelup" || type === "victory") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playNote(f, now + i * 0.08, 0.22, "triangle", 0.08));
+      } else if (type === "click") {
+        playNote(640, now, 0.04, "sine", 0.03);
+      }
+    } catch (e) {}
+  }
+
+  function launchConfetti(count) {
+    const canvas = document.getElementById("confetti-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ["#2563eb", "#0891b2", "#059669", "#d97706", "#dc2626", "#7c3aed"];
+    const pieces = [];
+    const total = count || 70;
+    for (let i = 0; i < total; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 5 + Math.random() * 5,
+        h: 7 + Math.random() * 7,
+        vx: (Math.random() - 0.5) * 5.5,
+        vy: 3 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.18,
+        color: colors[i % colors.length],
+        life: 1
+      });
+    }
+    let frame = 0;
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      for (const p of pieces) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vrot;
+        if (frame > 80) p.life -= 0.022;
+        if (p.life > 0 && p.y < canvas.height + 40) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      }
+      frame++;
+      if (alive && frame < 155) requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function showToast(message, variant, iconName) {
+    const stack = document.getElementById("toast-container");
+    if (!stack) return;
+    const el = document.createElement("div");
+    el.className = "toast " + (variant || "");
+    const ico = window.GDH_ICON ? window.GDH_ICON(iconName || "sparkles", 16) : "";
+    el.innerHTML = `<span class="toast-ico">${ico}</span><span>${message}</span>`;
+    stack.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("show"));
+    setTimeout(() => {
+      el.classList.remove("show");
+      setTimeout(() => el.remove(), 260);
+    }, 3000);
+  }
+
+  function getConfig() {
+    const cfg = (window.GDH_DATA && window.GDH_DATA.gamificationConfig) || {};
+    return {
+      ranks: cfg.ranks || [
+        { level: 1, name: "Tân SV Sư phạm", minXp: 0 },
+        { level: 2, name: "Giáo sinh Dự bị", minXp: 150 },
+        { level: 3, name: "Giáo sinh Kiến tập", minXp: 380 },
+        { level: 4, name: "Giáo sinh Thực tập", minXp: 700 },
+        { level: 5, name: "Giáo viên Tập sự", minXp: 1150 },
+        { level: 6, name: "Giáo viên Giỏi", minXp: 1750 },
+        { level: 7, name: "Nhà Sư phạm Mẫu mực", minXp: 2500 },
+        { level: 8, name: "Chuyên gia Giáo dục học", minXp: 3400 }
+      ],
+      badges: cfg.badges || [],
+      dailyQuests: cfg.dailyQuests || []
+    };
+  }
+
+  function getRankInfo() {
+    const ranks = getConfig().ranks;
+    let current = ranks[0];
+    let next = ranks[1] || null;
+    for (let i = 0; i < ranks.length; i++) {
+      if (state.xp >= ranks[i].minXp) {
+        current = ranks[i];
+        next = ranks[i + 1] || null;
+      }
+    }
+    const span = next ? Math.max(1, next.minXp - current.minXp) : 1;
+    const pct = next ? Math.min(100, Math.round(((state.xp - current.minXp) / span) * 100)) : 100;
+    return { current, next, pct };
+  }
+
+  function addXP(amount, reason, silent) {
+    if (!amount) return;
+    const beforeLv = getRankInfo().current.level;
+    state.xp = Math.max(0, (state.xp || 0) + amount);
+    const afterInfo = getRankInfo();
+    checkBadges();
+    saveState();
+    updateProfileUI();
+    if (!silent && reason) {
+      showToast(`+${amount} XP • ${reason}`, "success", "zap");
+    }
+    if (afterInfo.current.level > beforeLv) {
+      playTone("levelup");
+      launchConfetti(90);
+      showToast(`Thăng cấp Lv.${afterInfo.current.level}: ${afterInfo.current.name}!`, "success", "trophy");
+    }
+  }
+
+  function checkBadges() {
+    const cfg = getConfig();
+    const unlock = (id) => {
+      if (!state.unlockedBadges.includes(id)) {
+        state.unlockedBadges.push(id);
+        const b = cfg.badges.find((x) => x.id === id);
+        if (b) {
+          showToast(`Mở huy hiệu: ${b.name}!`, "success", "award");
+        }
+      }
+    };
+    if (state.chaptersRead.length >= 1) unlock("first_chapter");
+    if (state.chaptersRead.length >= 6) unlock("all_chapters");
+    if (state.quizzesCorrectIds.length >= 25) unlock("quiz_25");
+    if (state.quizzesCorrectIds.length >= 100) unlock("quiz_100");
+    if (state.quizzesCorrectIds.length >= 250) unlock("quiz_250");
+    if (state.flashcardsMastered.length >= 20) unlock("fc_20");
+    if (state.situationsCompleted.length >= 5) unlock("case_5");
+    if (state.situationsCompleted.length >= 15) unlock("case_15");
+    if (state.examsCompleted.length >= 1) unlock("first_exam");
+    if (state.examsCompleted.length >= 3) unlock("exam_3");
+    if (state.diagramsUsed.length >= 5) unlock("diagram_5");
+    if (state.arenaBestScore >= 400) unlock("speed_master");
+    if (state.remediatedCount >= 10) unlock("fixer_10");
+  }
+
+  function updateProfileUI() {
+    const rank = getRankInfo();
+    const r = 10, c = 2 * Math.PI * r;
+    const off = c * (1 - rank.pct / 100);
+    const ico = window.GDH_ICON ? window.GDH_ICON("flame", 13) : "";
+    const html = `
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="2.5"/>
+        <circle cx="12" cy="12" r="${r}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"
+          stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 12 12)"/>
+        <text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--text-primary)" font-family="var(--font-mono)">${rank.current.level}</text>
+      </svg>
+      <span class="mono" style="font-size:0.78rem;font-weight:700;">${state.xp}</span>
+      <span class="muted-sm" style="display:inline-flex;align-items:center;gap:2px;font-size:0.74rem;">${ico}${state.streak}</span>
+    `;
+    const pill = document.getElementById("header-profile-pill");
+    if (pill) pill.innerHTML = html;
+    const mSlot = document.getElementById("mobile-profile-slot");
+    if (mSlot) {
+      mSlot.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg-subtle);border-radius:12px;">
+          <div>
+            <div style="font-weight:700;font-size:0.88rem;">Lv.${rank.current.level} • ${rank.current.name}</div>
+            <div class="muted-sm mono" style="font-size:0.76rem;">${state.xp} XP • Chuỗi ${state.streak} ngày</div>
+          </div>
+          <span class="tag accent mono">${rank.pct}%</span>
+        </div>
+      `;
+    }
+  }
+
+  function setTheme(themeId) {
+    const meta = getThemeMeta(themeId);
+    state.theme = meta.id;
+    document.documentElement.setAttribute("data-theme", meta.id);
+    document.documentElement.setAttribute("data-mode", meta.mode);
+    const dot = document.getElementById("active-theme-dot");
+    if (dot) dot.style.background = `linear-gradient(135deg, ${meta.c1}, ${meta.c2})`;
+    saveState();
+    return meta;
+  }
+
+  function applyPrefsToDom() {
+    const p = state.prefs || defaultPrefs();
+    document.documentElement.style.setProperty("--gdh-font-scale", String((Number(p.fontScale) || 100) / 100));
+    document.documentElement.style.fontSize = Math.round(16 * ((Number(p.fontScale) || 100) / 100)) + "px";
+    const bn = document.getElementById("header-brand-name");
+    if (bn) bn.textContent = p.brandName || "GDH Studio";
+  }
+
+  function updatePrefs(patch) {
+    state.prefs = Object.assign(defaultPrefs(), state.prefs || {}, patch);
+    saveState();
+    applyPrefsToDom();
+  }
+
+  function recordSectionMastered(secId, allSecIdsInChapter, chId) {
+    if (!state.sectionsMastered.includes(secId)) {
+      state.sectionsMastered.push(secId);
+      addXP(15, `Hoàn thành mục ${secId}`, false);
+    }
+    if (Array.isArray(allSecIdsInChapter) && allSecIdsInChapter.length && allSecIdsInChapter.every((id) => state.sectionsMastered.includes(id))) {
+      if (!state.chaptersRead.includes(chId)) {
+        state.chaptersRead.push(chId);
+        addXP(40, `Làm chủ trọn Chương ${chId}!`, false);
+        launchConfetti(60);
+      }
+    }
+    saveState();
+  }
+
+  function recordQuizAnswer(qId, isCorrect, chosenIdx, silent) {
+    state.quizzesAttempted = (state.quizzesAttempted || 0) + 1;
+    if (isCorrect) {
+      playTone("correct");
+      state.daily.daily_quiz_correct = (state.daily.daily_quiz_correct || 0) + 1;
+      if (state.wrongQuizMap[qId]) {
+        delete state.wrongQuizMap[qId];
+        state.remediatedCount = (state.remediatedCount || 0) + 1;
+      }
+      if (!state.quizzesCorrectIds.includes(qId)) {
+        state.quizzesCorrectIds.push(qId);
+        addXP(10, silent ? "" : "Trả lời đúng", !!silent);
+      }
+    } else {
+      playTone("wrong");
+      recordMistake(qId, chosenIdx);
+    }
+    saveState();
+  }
+
+  function recordMistake(qId, chosenIdx) {
+    const prev = state.wrongQuizMap[qId];
+    state.wrongQuizMap[qId] = {
+      count: (prev ? prev.count : 0) + 1,
+      lastChosen: chosenIdx,
+      at: new Date().toISOString()
+    };
+    saveState();
+  }
+
+  function toggleFlashcardMastered(fcId) {
+    const idx = state.flashcardsMastered.indexOf(fcId);
+    if (idx === -1) {
+      state.flashcardsMastered.push(fcId);
+      state.daily.daily_flashcard = (state.daily.daily_flashcard || 0) + 1;
+      playTone("correct");
+      addXP(8, "Thuộc thẻ Flashcard", false);
+    } else {
+      state.flashcardsMastered.splice(idx, 1);
+      playTone("click");
+    }
+    saveState();
+  }
+
+  function toggleSituationComplete(sitId) {
+    const idx = state.situationsCompleted.indexOf(sitId);
+    if (idx === -1) {
+      state.situationsCompleted.push(sitId);
+      playTone("correct");
+      addXP(20, "Giải xong tình huống sư phạm", false);
+    } else {
+      state.situationsCompleted.splice(idx, 1);
+    }
+    saveState();
+  }
+
+  function recordDiagramUsed(diagId) {
+    if (!state.diagramsUsed.includes(diagId)) {
+      state.diagramsUsed.push(diagId);
+      state.daily.daily_diagram = (state.daily.daily_diagram || 0) + 1;
+      addXP(10, "Khám phá sơ đồ tương tác", true);
+    }
+    saveState();
+  }
+
+  function recordExamComplete(examId, score10, correctCount, totalCount) {
+    if (!state.examsCompleted.includes(examId)) {
+      state.examsCompleted.push(examId);
+    }
+    const prevBest = state.examBestScores[examId];
+    if (prevBest === undefined || score10 > prevBest) {
+      state.examBestScores[examId] = Number(score10.toFixed(2));
+    }
+    state.daily.daily_exam = (state.daily.daily_exam || 0) + 1;
+    state.mockExamsHistory.unshift({
+      examId,
+      score10: Number(score10.toFixed(2)),
+      correctCount,
+      totalCount,
+      at: new Date().toISOString()
+    });
+    if (state.mockExamsHistory.length > 30) state.mockExamsHistory.length = 30;
+    addXP(Math.max(20, Math.round(score10 * 8)), `Hoàn thành đề thi (${score10.toFixed(2)}/10)`, false);
+    if (score10 >= 8) launchConfetti(90);
+    saveState();
+  }
+
+  function recordArenaFinish(score, maxCombo, correct) {
+    if (score > (state.arenaBestScore || 0)) state.arenaBestScore = score;
+    if (maxCombo > (state.arenaBestCombo || 0)) state.arenaBestCombo = maxCombo;
+    addXP(Math.min(80, Math.max(10, Math.round(score / 15))), `Đấu trường 60s (${correct} câu đúng)`, false);
+    playTone("victory");
+    saveState();
+  }
+
+  function recordPomodoroComplete() {
+    playTone("victory");
+    launchConfetti(60);
+    addXP(30, "Hoàn thành phiên Pomodoro 25 phút!", false);
+  }
+
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    saveState();
+    return state.soundEnabled;
+  }
+
+  // Custom item CRUD
+  function addCustomQuiz(item) {
+    const id = "custom_q_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    customData.customQuizzes.unshift(Object.assign({ id }, item));
+    saveCustomData();
+    syncCustomItemsIntoData();
+    addXP(12, "Tạo câu hỏi tự luyện mới", false);
+    return id;
+  }
+  function deleteCustomQuiz(id) {
+    customData.customQuizzes = customData.customQuizzes.filter((q) => q.id !== id);
+    saveCustomData();
+    syncCustomItemsIntoData();
+  }
+  function addCustomFlashcard(item) {
+    const id = "custom_fc_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    customData.customFlashcards.unshift(Object.assign({ id }, item));
+    saveCustomData();
+    syncCustomItemsIntoData();
+    addXP(8, "Tạo Flashcard mới", false);
+    return id;
+  }
+  function deleteCustomFlashcard(id) {
+    customData.customFlashcards = customData.customFlashcards.filter((f) => f.id !== id);
+    saveCustomData();
+    syncCustomItemsIntoData();
+  }
+  function saveCustomNote(note) {
+    if (note.id) {
+      const idx = customData.customNotes.findIndex((n) => n.id === note.id);
+      if (idx !== -1) {
+        customData.customNotes[idx] = Object.assign(customData.customNotes[idx], note, { updatedAt: new Date().toISOString() });
+      }
+    } else {
+      customData.customNotes.unshift({
+        id: "note_" + Date.now(),
+        chapterId: Number(note.chapterId) || 1,
+        title: note.title || "Ghi chú không tiêu đề",
+        body: note.body || "",
+        updatedAt: new Date().toISOString()
+      });
+    }
+    saveCustomData();
+  }
+  function deleteCustomNote(id) {
+    customData.customNotes = customData.customNotes.filter((n) => n.id !== id);
+    saveCustomData();
+  }
+
+  function exportAllJson() {
+    return JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), state, customData }, null, 2);
+  }
+  function importAllJson(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    if (parsed.state) {
+      state = Object.assign(defaultState(), parsed.state);
+      state.prefs = Object.assign(defaultPrefs(), parsed.state.prefs || {});
+      saveState();
+      setTheme(state.theme || "ivory");
+      applyPrefsToDom();
+    }
+    if (parsed.customData) {
+      customData = Object.assign(defaultCustomData(), parsed.customData);
+      saveCustomData();
+      syncCustomItemsIntoData();
+    }
+    updateProfileUI();
+  }
+
+  function resetProgress() {
+    const theme = state.theme;
+    const prefs = state.prefs;
+    state = defaultState();
+    state.theme = theme;
+    state.prefs = prefs;
+    saveState();
+    updateProfileUI();
+    showToast("Đã đặt lại tiến độ học tập.", "", "rotate");
+  }
+
+  window.GDH_GAMIFICATION = {
+    getState: () => state,
+    getPrefs: () => state.prefs || defaultPrefs(),
+    updatePrefs,
+    applyPrefsToDom,
+    getCustomData: () => customData,
+    syncCustomItemsIntoData,
+    addCustomQuiz,
+    deleteCustomQuiz,
+    addCustomFlashcard,
+    deleteCustomFlashcard,
+    saveCustomNote,
+    deleteCustomNote,
+    exportAllJson,
+    importAllJson,
+    getThemes: () => THEMES,
+    getThemeMeta: (id) => getThemeMeta(id || state.theme),
+    setTheme,
+    getConfig,
+    getRankInfo,
+    updateProfileUI,
+    playTone,
+    launchConfetti,
+    showToast,
+    toggleSound,
+    addXP,
+    getWrongCount: () => Object.keys(state.wrongQuizMap || {}).length,
+    recordSectionMastered,
+    recordQuizAnswer,
+    recordMistake,
+    isSectionMastered: (secId) => state.sectionsMastered.includes(secId),
+    toggleFlashcardMastered,
+    toggleSituationComplete,
+    recordDiagramUsed,
+    recordExamComplete,
+    recordArenaFinish,
+    recordPomodoroComplete,
+    resetProgress
+  };
+})();
