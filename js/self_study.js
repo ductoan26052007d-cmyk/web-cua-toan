@@ -8,12 +8,66 @@
 (function () {
   "use strict";
 
+  const SELF_STUDY_KEY = "gdh_studio_self_study_v1";
+  function loadStudyProgress() {
+    const merged = { stageBySec: {}, exStepsBySec: {}, checksBySec: {} };
+    try {
+      const raw = localStorage.getItem(SELF_STUDY_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          Object.assign(merged.stageBySec, p.stageBySec || {});
+          Object.assign(merged.exStepsBySec, p.exStepsBySec || {});
+          Object.assign(merged.checksBySec, p.checksBySec || {});
+        }
+      }
+    } catch (e) {}
+    try {
+      if (window.GDH_GAMIFICATION && window.GDH_GAMIFICATION.getStudyProgress) {
+        const g = window.GDH_GAMIFICATION.getStudyProgress();
+        if (g && typeof g === "object") {
+          Object.assign(merged.stageBySec, g.stageBySec || {});
+          Object.assign(merged.exStepsBySec, g.exStepsBySec || {});
+          Object.assign(merged.checksBySec, g.checksBySec || {});
+        }
+      }
+    } catch (e) {}
+    return merged;
+  }
+  const savedStudy = loadStudyProgress();
+
   const studyState = {
     screen: "map",       // "map" | "chapter" | "lesson" | "quick-read"
-    stageBySec: {},
-    exStepsBySec: {},
-    checksBySec: {}
+    stageBySec: savedStudy.stageBySec,
+    exStepsBySec: savedStudy.exStepsBySec,
+    checksBySec: savedStudy.checksBySec
   };
+  function saveStudyProgress() {
+    const payload = {
+      stageBySec: studyState.stageBySec,
+      exStepsBySec: studyState.exStepsBySec,
+      checksBySec: studyState.checksBySec
+    };
+    try {
+      localStorage.setItem(SELF_STUDY_KEY, JSON.stringify(payload));
+    } catch (e) {}
+    try {
+      if (window.GDH_GAMIFICATION && window.GDH_GAMIFICATION.saveStudyProgress) {
+        window.GDH_GAMIFICATION.saveStudyProgress(payload);
+      }
+    } catch (e) {}
+  }
+  function clearStudyProgress() {
+    studyState.stageBySec = {};
+    studyState.exStepsBySec = {};
+    studyState.checksBySec = {};
+    try { localStorage.removeItem(SELF_STUDY_KEY); } catch (e) {}
+    try {
+      if (window.GDH_GAMIFICATION && window.GDH_GAMIFICATION.saveStudyProgress) {
+        window.GDH_GAMIFICATION.saveStudyProgress({ stageBySec: {}, exStepsBySec: {}, checksBySec: {} });
+      }
+    } catch (e) {}
+  }
 
   const CH_ICONS = {
     1: ["graduation", "#2563eb"],
@@ -582,23 +636,25 @@
 
     container.querySelectorAll("[data-ply-stage]").forEach((b) => b.addEventListener("click", () => {
       studyState.stageBySec[sec.id] = Number(b.dataset.plyStage);
+      saveStudyProgress();
       opts.rerender();
       window.scrollTo(0, 0);
     }));
     const prev = container.querySelector("#ply-prev");
-    if (prev) prev.addEventListener("click", () => { studyState.stageBySec[sec.id] = stage - 1; opts.rerender(); window.scrollTo(0, 0); });
+    if (prev) prev.addEventListener("click", () => { studyState.stageBySec[sec.id] = stage - 1; saveStudyProgress(); opts.rerender(); window.scrollTo(0, 0); });
     const next = container.querySelector("#ply-next");
-    if (next) next.addEventListener("click", () => { studyState.stageBySec[sec.id] = stage + 1; opts.rerender(); window.scrollTo(0, 0); });
+    if (next) next.addEventListener("click", () => { studyState.stageBySec[sec.id] = stage + 1; saveStudyProgress(); opts.rerender(); window.scrollTo(0, 0); });
 
     const ns = container.querySelector("#ply-next-step");
-    if (ns) ns.addEventListener("click", () => { studyState.exStepsBySec[sec.id] = revSteps + 1; opts.rerender(); });
+    if (ns) ns.addEventListener("click", () => { studyState.exStepsBySec[sec.id] = revSteps + 1; saveStudyProgress(); opts.rerender(); });
     const as = container.querySelector("#ply-all-steps");
-    if (as) as.addEventListener("click", () => { studyState.exStepsBySec[sec.id] = exSteps.length; opts.rerender(); });
+    if (as) as.addEventListener("click", () => { studyState.exStepsBySec[sec.id] = exSteps.length; saveStudyProgress(); opts.rerender(); });
 
     container.querySelectorAll("[data-ck-q]").forEach((b) => b.addEventListener("click", () => {
       const qi = Number(b.dataset.ckQ), oi = Number(b.dataset.ckO);
       const ok = oi === checks[qi].ans;
       cMap[qi] = { chosen: oi, ok };
+      saveStudyProgress();
       gamify().playTone(ok ? "correct" : "wrong");
       if (checks.every((_, idx) => cMap[idx] && cMap[idx].ok)) {
         gamify().recordSectionMastered(sec.id, allSecIds, ch.id);
@@ -626,5 +682,5 @@
     });
   }
 
-  window.GDH_SELF_STUDY = { renderStudio, setScreen, getScreen: () => studyState.screen };
+  window.GDH_SELF_STUDY = { renderStudio, setScreen, getScreen: () => studyState.screen, clearStudyProgress };
 })();

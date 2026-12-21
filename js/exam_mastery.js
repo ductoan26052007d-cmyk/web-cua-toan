@@ -9,8 +9,13 @@
   "use strict";
 
   const mState = {
-    mistakeSubTab: "quiz",     // "quiz" | "diagnostic"
+    mistakeSubTab: "quiz",       // "quiz" | "diagnostic"
+    mistakeScope: "all",         // "all" | "unfixed" | "fixed"
+    mistakeChapter: "all",       // "all" | "1".."6"
+    mistakeSort: "unfixedFirst", // "unfixedFirst" | "mostWrong" | "recent" | "chapter"
+    mistakeMode: "practice",     // "practice" | "list"
     mistakeIdx: 0,
+    mistakeActiveQId: null,
     mistakeAnswered: null,
     diagActive: false,
     diagQuestions: [],
@@ -21,6 +26,9 @@
     mockDuration: 30,
     mockChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true },
     mockOnlyDisputed: false,
+    mockOnlyTraps: false,
+    mockOnlyExpanded: false,
+    mockOnlyWrongHistory: false,
     cheatChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true },
     cheatShowRatios: true,
     cheatShowLaws: true,
@@ -29,8 +37,10 @@
 
   function data() { return window.GDH_DATA || {}; }
   function gamify() { return window.GDH_GAMIFICATION; }
+  function knowledge() { return window.GDH_KNOWLEDGE; }
   function ico(name, size) { return window.GDH_ICON ? window.GDH_ICON(name, size) : ""; }
   function escHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function stripHtml(s) { return String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); }
   function getAllQuizzes() {
     const map = data().quizzes || {};
     const out = [];
@@ -125,27 +135,57 @@
     }));
   }
 
-  function renderMistakeNotebook(container) {
+  function buildWrongHistoryItems() {
     const st = gamify().getState();
     const byId = data().quizById || {};
-    const wrongItems = Object.keys(st.wrongQuizMap || {}).map((id) => ({
-      q: byId[id],
-      meta: st.wrongQuizMap[id]
-    })).filter((x) => !!x.q);
+    const histMap = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
+    const wrongNow = st.wrongQuizMap || {};
+    const idSet = new Set([...Object.keys(histMap), ...Object.keys(wrongNow)]);
+    const items = [];
+    idSet.forEach((id) => {
+      const q = byId[id];
+      if (!q) return;
+      const h = histMap[id] || {};
+      const w = wrongNow[id];
+      const status = w ? "unfixed" : (h.status || "fixed");
+      items.push({
+        q,
+        meta: {
+          count: Math.max(h.count || 0, w ? w.count || 1 : 0, 1),
+          status,
+          lastWrongAt: h.lastWrongAt || (w && w.at) || "",
+          fixedCount: h.fixedCount || 0,
+          lastFixedAt: h.lastFixedAt || ""
+        },
+        loc: knowledge() ? knowledge().resolveSection(q) : null
+      });
+    });
+    return items;
+  }
+
+  function renderMistakeNotebook(container) {
+    const st = gamify().getState();
+    const allItems = buildWrongHistoryItems();
+    const unfixedItems = allItems.filter((x) => x.meta.status === "unfixed");
+    const fixedItems = allItems.filter((x) => x.meta.status !== "unfixed");
 
     container.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
         <div class="seg-tabs">
-          <button class="seg-tab ${mState.mistakeSubTab === "quiz" ? "active" : ""}" data-mtab="quiz">${ico("alert", 14)} Câu hay sai (${wrongItems.length})</button>
+          <button class="seg-tab ${mState.mistakeSubTab === "quiz" ? "active" : ""}" data-mtab="quiz">${ico("alert", 14)} Tổng hợp câu từng sai (${allItems.length})</button>
           <button class="seg-tab ${mState.mistakeSubTab === "diagnostic" ? "active" : ""}" data-mtab="diagnostic">${ico("target", 14)} Chẩn đoán nhanh 6 chương</button>
         </div>
-        <span class="tag success mono">Đã gỡ lỗi: ${st.remediatedCount || 0}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="tag danger mono">Chưa gỡ: ${unfixedItems.length}</span>
+          <span class="tag success mono">Đã gỡ: ${fixedItems.length}</span>
+        </div>
       </div>
       <div id="mistake-body"></div>
     `;
     container.querySelectorAll("[data-mtab]").forEach((b) => b.addEventListener("click", () => {
       mState.mistakeSubTab = b.dataset.mtab;
       mState.mistakeAnswered = null;
+      mState.mistakeActiveQId = null;
       renderMistakeNotebook(container);
     }));
 
@@ -155,12 +195,12 @@
       return;
     }
 
-    if (!wrongItems.length) {
+    if (!allItems.length) {
       body.innerHTML = `
-        <div class="card" style="text-align:center;padding:42px 24px;max-width:600px;margin:0 auto;">
+        <div class="card" style="text-align:center;padding:42px 24px;max-width:640px;margin:0 auto;">
           <div style="color:var(--success);margin-bottom:10px;">${ico("checkCircle", 42)}</div>
-          <h3>Sổ lỗi sai đang trống!</h3>
-          <p class="muted" style="margin:6px 0 18px;">Mỗi khi trả lời sai ở Trắc nghiệm, Đấu trường 60s hoặc Phòng thi, câu hỏi sẽ tự động lưu tại đây để bạn luyện gỡ lỗi.</p>
+          <h3>Chưa có câu hỏi nào từng làm sai!</h3>
+          <p class="muted" style="margin:6px 0 18px;">Mỗi khi trả lời sai ở Trắc nghiệm từng chương, Phòng thi, Chẩn đoán nhanh hay Đấu trường 60s, câu hỏi sẽ được tự động gom vào đây (kèm đúng mục kiến thức để xem lại và làm lại bất cứ lúc nào).</p>
           <button class="btn btn-primary btn-sm" id="go-diag-btn">${ico("target", 14)} Chạy Chẩn đoán nhanh 12 câu</button>
         </div>
       `;
@@ -168,23 +208,183 @@
       return;
     }
 
-    if (mState.mistakeIdx >= wrongItems.length) mState.mistakeIdx = 0;
-    const item = wrongItems[mState.mistakeIdx];
-    const q = item.q;
-    const letters = ["A", "B", "C", "D", "E"];
-    const ans = mState.mistakeAnswered;
+    // Apply scope, chapter, and sort filters
+    let filtered = allItems.filter((x) => {
+      if (mState.mistakeScope === "unfixed" && x.meta.status !== "unfixed") return false;
+      if (mState.mistakeScope === "fixed" && x.meta.status === "unfixed") return false;
+      if (mState.mistakeChapter !== "all" && String(x.q.chapterId) !== String(mState.mistakeChapter)) return false;
+      return true;
+    });
 
-    body.innerHTML = `
-      <div class="card" style="max-width:1060px;margin:0 auto;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <div style="display:flex;gap:6px;align-items:center;">
-            <span class="tag danger mono">Sai ${item.meta.count} lần</span>
+    filtered = filtered.slice().sort((a, b) => {
+      if (mState.mistakeSort === "mostWrong") {
+        return (b.meta.count - a.meta.count) || String(b.meta.lastWrongAt).localeCompare(String(a.meta.lastWrongAt));
+      }
+      if (mState.mistakeSort === "recent") {
+        return String(b.meta.lastWrongAt).localeCompare(String(a.meta.lastWrongAt));
+      }
+      if (mState.mistakeSort === "chapter") {
+        const secA = a.loc ? a.loc.sec.id : String(a.q.chapterId);
+        const secB = b.loc ? b.loc.sec.id : String(b.q.chapterId);
+        return (a.q.chapterId - b.q.chapterId) || secA.localeCompare(secB);
+      }
+      // default: unfixedFirst
+      const sa = a.meta.status === "unfixed" ? 0 : 1;
+      const sb = b.meta.status === "unfixed" ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      return (b.meta.count - a.meta.count) || String(b.meta.lastWrongAt).localeCompare(String(a.meta.lastWrongAt));
+    });
+
+    const toolbarHtml = `
+      <div class="card" style="margin-bottom:16px;padding:16px 20px;border-left:4px solid var(--danger);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <div class="seg-tabs">
+            <button class="seg-tab ${mState.mistakeScope === "all" ? "active" : ""}" data-mscope="all">Tất cả từng sai (${allItems.length})</button>
+            <button class="seg-tab ${mState.mistakeScope === "unfixed" ? "active" : ""}" data-mscope="unfixed">Chưa gỡ (${unfixedItems.length})</button>
+            <button class="seg-tab ${mState.mistakeScope === "fixed" ? "active" : ""}" data-mscope="fixed">Đã gỡ (${fixedItems.length})</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="seg-tabs">
+              <button class="seg-tab ${mState.mistakeMode === "practice" ? "active" : ""}" data-mmode="practice">${ico("play", 13)} Luyện từng câu</button>
+              <button class="seg-tab ${mState.mistakeMode === "list" ? "active" : ""}" data-mmode="list">${ico("layers", 13)} Danh sách (${filtered.length})</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="mk-launch-exam" ${!filtered.length ? "disabled style='opacity:0.45;'" : ""}>${ico("exam", 14)} Vào Phòng thi làm lại bộ này (${filtered.length} câu)</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <label style="font-size:0.84rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+            Chương:
+            <select id="mk-ch-filter" class="form-input" style="width:auto;padding:5px 10px;">
+              <option value="all" ${mState.mistakeChapter === "all" ? "selected" : ""}>Tất cả 6 chương</option>
+              ${[1, 2, 3, 4, 5, 6].map((cid) => {
+                const cnt = allItems.filter((x) => Number(x.q.chapterId) === cid).length;
+                return `<option value="${cid}" ${String(mState.mistakeChapter) === String(cid) ? "selected" : ""}>Chương ${cid} (${cnt} câu)</option>`;
+              }).join("")}
+            </select>
+          </label>
+          <label style="font-size:0.84rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+            Sắp xếp:
+            <select id="mk-sort" class="form-input" style="width:auto;padding:5px 10px;">
+              <option value="unfixedFirst" ${mState.mistakeSort === "unfixedFirst" ? "selected" : ""}>Chưa gỡ lên đầu</option>
+              <option value="mostWrong" ${mState.mistakeSort === "mostWrong" ? "selected" : ""}>Sai nhiều lần nhất</option>
+              <option value="recent" ${mState.mistakeSort === "recent" ? "selected" : ""}>Mới sai gần nhất</option>
+              <option value="chapter" ${mState.mistakeSort === "chapter" ? "selected" : ""}>Theo Chương &amp; Mục</option>
+            </select>
+          </label>
+          <span class="muted-sm" style="margin-left:auto;font-size:0.82rem;">Câu đã gỡ vẫn được lưu tại mục <strong>Tất cả từng sai</strong> để bạn ôn lại trước ngày thi.</span>
+        </div>
+      </div>
+    `;
+
+    // Keep the just-answered question visible even if fixing it moved it out of "unfixed" scope
+    const lockedItem = (mState.mistakeMode === "practice" && mState.mistakeAnswered && mState.mistakeAnswered.qId)
+      ? allItems.find((x) => x.q.id === mState.mistakeAnswered.qId)
+      : null;
+
+    if (!filtered.length && !lockedItem) {
+      body.innerHTML = toolbarHtml + `
+        <div class="card" style="text-align:center;padding:34px 24px;max-width:600px;margin:0 auto;">
+          <div style="color:var(--success);margin-bottom:8px;">${ico("checkCircle", 34)}</div>
+          <h3 style="margin:0 0 6px;">Không còn câu nào khớp bộ lọc này!</h3>
+          <p class="muted" style="margin:0 0 14px;">Bạn có thể chuyển sang tab <strong>Tất cả từng sai (${allItems.length})</strong> hoặc bỏ lọc chương để tiếp tục ôn lại toàn bộ.</p>
+          <button class="btn btn-outline btn-sm" id="mk-reset-filter">Xem tất cả ${allItems.length} câu từng sai</button>
+        </div>
+      `;
+      bindMistakeToolbar(body, container, filtered);
+      const rf = body.querySelector("#mk-reset-filter");
+      if (rf) rf.addEventListener("click", () => {
+        mState.mistakeScope = "all";
+        mState.mistakeChapter = "all";
+        mState.mistakeAnswered = null;
+        mState.mistakeActiveQId = null;
+        renderMistakeNotebook(container);
+      });
+      return;
+    }
+
+    if (mState.mistakeMode === "list") {
+      body.innerHTML = toolbarHtml + `
+        <div style="max-width:1320px;margin:0 auto;">
+          ${filtered.map((item, idx) => {
+            const q = item.q;
+            const loc = item.loc;
+            const isUnfixed = item.meta.status === "unfixed";
+            const cleanSecTitle = loc ? loc.sec.title.replace(/^\d+\.\d+\.\s*/, "") : "";
+            return `
+              <div class="wrong-list-item ${isUnfixed ? "unfixed" : "fixed"}">
+                <div style="flex:1;min-width:260px;">
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+                    <span class="tag mono">#${idx + 1}</span>
+                    <span class="tag ${isUnfixed ? "danger" : "success"} mono">${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần</span>
+                    <span class="tag">Chương ${q.chapterId}</span>
+                    ${loc ? `<span class="tag accent">Mục ${escHtml(loc.sec.id)}: ${escHtml(cleanSecTitle)}</span>` : ""}
+                  </div>
+                  <div style="font-size:1.02rem;font-weight:600;line-height:1.5;color:var(--text-primary);">${escHtml(stripHtml(q.questionHtml))}</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex-shrink:0;">
+                  ${loc ? `<button type="button" class="btn btn-soft btn-sm" data-peek-ch="${loc.ch.id}" data-peek-sec="${escHtml(loc.sec.id)}">${ico("eye", 13)} Kiến thức ${escHtml(loc.sec.id)}</button>` : ""}
+                  <button type="button" class="btn btn-primary btn-sm" data-practice-qid="${escHtml(q.id)}">${ico("play", 13)} Làm câu này</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-remove-hist="${escHtml(q.id)}" title="Xóa câu này khỏi lịch sử từng sai">${ico("trash", 13)}</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      bindMistakeToolbar(body, container, filtered);
+      body.querySelectorAll("[data-practice-qid]").forEach((b) => b.addEventListener("click", () => {
+        const targetId = b.dataset.practiceQid;
+        const foundIdx = filtered.findIndex((x) => x.q.id === targetId);
+        mState.mistakeIdx = foundIdx >= 0 ? foundIdx : 0;
+        mState.mistakeActiveQId = targetId;
+        mState.mistakeAnswered = null;
+        mState.mistakeMode = "practice";
+        renderMistakeNotebook(container);
+      }));
+      body.querySelectorAll("[data-remove-hist]").forEach((b) => b.addEventListener("click", () => {
+        if (confirm("Xóa câu hỏi này khỏi lịch sử câu từng làm sai?")) {
+          if (gamify().removeFromWrongHistory) gamify().removeFromWrongHistory(b.dataset.removeHist);
+          renderMistakeNotebook(container);
+        }
+      }));
+      return;
+    }
+
+    // PRACTICE STEPPER MODE
+    let item = lockedItem;
+    if (!item) {
+      if (mState.mistakeActiveQId) {
+        const foundIdx = filtered.findIndex((x) => x.q.id === mState.mistakeActiveQId);
+        if (foundIdx >= 0) mState.mistakeIdx = foundIdx;
+      }
+      if (mState.mistakeIdx >= filtered.length) mState.mistakeIdx = 0;
+      if (mState.mistakeIdx < 0) mState.mistakeIdx = 0;
+      item = filtered[mState.mistakeIdx];
+      mState.mistakeActiveQId = item.q.id;
+    }
+
+    const q = item.q;
+    const loc = item.loc;
+    const letters = ["A", "B", "C", "D", "E"];
+    const ans = mState.mistakeAnswered && mState.mistakeAnswered.qId === q.id ? mState.mistakeAnswered : null;
+    const curPosInFiltered = filtered.findIndex((x) => x.q.id === q.id);
+    const displayPos = curPosInFiltered >= 0 ? (curPosInFiltered + 1) : Math.min(mState.mistakeIdx + 1, Math.max(1, filtered.length));
+    const isUnfixed = item.meta.status === "unfixed";
+
+    body.innerHTML = toolbarHtml + `
+      <div class="card quiz-main-card" style="max-width:1320px;margin:0 auto;">
+        <div class="quiz-card-head">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="tag ${isUnfixed ? "danger" : "success"} mono">${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần</span>
             <span class="tag">Chương ${q.chapterId}</span>
             ${q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
           </div>
-          <span class="mono muted-sm">${mState.mistakeIdx + 1}/${wrongItems.length}</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            ${ans && loc ? `<button type="button" class="btn btn-soft btn-sm" data-peek-ch="${loc.ch.id}" data-peek-sec="${escHtml(loc.sec.id)}" style="padding:4px 10px;font-size:0.78rem;">${ico("book", 13)} Xem Mục ${escHtml(loc.sec.id)}</button>` : ""}
+            <span class="mono muted-sm">${displayPos}/${Math.max(1, filtered.length)}</span>
+          </div>
         </div>
-        <div style="font-size:1.02rem;font-weight:600;line-height:1.6;margin-bottom:14px;">${q.questionHtml}</div>
+        <div class="quiz-q-stem">${q.questionHtml}</div>
         <div>
           ${q.options.map((opt, oi) => {
             let cls = "";
@@ -192,31 +392,118 @@
               if (oi === q.correctIndex) cls = "correct";
               else if (oi === ans.chosen) cls = "wrong";
             }
-            return `<button class="quiz-option ${cls}" data-mopt="${oi}" ${ans ? "disabled" : ""}><span class="opt-key">${letters[oi]}</span><span style="flex:1;">${opt}</span></button>`;
+            const optExp = ans && q.optionExplanations ? q.optionExplanations[oi] : "";
+            const isRightOpt = ans && oi === q.correctIndex;
+            const isWrongChosen = ans && oi === ans.chosen && oi !== q.correctIndex;
+            return `<button class="quiz-option ${cls} ${optExp ? "has-rationale" : ""}" data-mopt="${oi}" ${ans ? "disabled" : ""}><span class="opt-key">${letters[oi]}</span><span class="opt-body"><span class="opt-text">${opt}</span>${isRightOpt && optExp ? `<span class="opt-status ok">${ico("check", 13)} Đáp án đúng</span>` : ""}${isWrongChosen && optExp ? `<span class="opt-status bad">${ico("x", 13)} Chưa đúng</span>` : ""}${optExp ? `<span class="opt-rationale">${optExp}</span>` : ""}</span></button>`;
           }).join("")}
         </div>
         ${ans ? `
           <div class="callout ${ans.ok ? "callout-tip" : "callout-warn"}" style="margin:12px 0 0;">
-            <strong>${ans.ok ? "Đã gỡ lỗi thành công! Câu này đã được xóa khỏi Sổ lỗi." : "Vẫn chưa đúng — Đáp án đúng là " + letters[q.correctIndex] + ":"}</strong>
+            <strong>${ans.ok ? "Đã gỡ lỗi thành công! Câu này vẫn được lưu ở mục 'Tất cả từng sai' để bạn ôn lại khi cần." : "Vẫn chưa đúng — Đáp án đúng là " + letters[q.correctIndex] + ":"}</strong>
             <div style="margin-top:4px;">${q.explanationHtml}</div>
+            ${q.tip ? `<div style="margin-top:6px;"><strong>Mẹo nhớ:</strong> ${q.tip}</div>` : ""}
           </div>
           ${gamify().getPrefs().showDisputeNotes && q.disputeNote ? `<div class="gdh-dispute-box"><strong>Lưu ý đối chiếu:</strong> ${q.disputeNote}</div>` : ""}
+          ${!ans.ok && knowledge() ? knowledge().renderReviewBoxHtml(q) : ""}
         ` : ""}
-        <div style="display:flex;justify-content:space-between;margin-top:16px;">
-          <button class="btn btn-outline btn-sm" id="mk-prev">${ico("chevronLeft", 14)} Câu trước</button>
-          <button class="btn btn-primary btn-sm" id="mk-next">Câu tiếp ${ico("chevronRight", 14)}</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="mk-prev" ${filtered.length <= 1 && curPosInFiltered >= 0 ? "disabled style='opacity:0.45;'" : ""}>${ico("chevronLeft", 14)} Câu trước</button>
+          <button class="btn btn-ghost btn-sm" id="mk-retry-this" style="${ans ? "" : "display:none;"}">${ico("rotate", 13)} Làm lại câu này</button>
+          <button class="btn btn-primary btn-sm" id="mk-next" ${!filtered.length ? "disabled style='opacity:0.45;'" : ""}>Câu tiếp ${ico("chevronRight", 14)}</button>
         </div>
       </div>
     `;
+
+    bindMistakeToolbar(body, container, filtered);
+
     body.querySelectorAll("[data-mopt]").forEach((b) => b.addEventListener("click", () => {
       const oi = Number(b.dataset.mopt);
       const ok = oi === q.correctIndex;
-      mState.mistakeAnswered = { chosen: oi, ok };
+      mState.mistakeAnswered = { qId: q.id, chosen: oi, ok };
+      mState.mistakeActiveQId = q.id;
       gamify().recordQuizAnswer(q.id, ok, oi);
       renderMistakeNotebook(container);
     }));
-    body.querySelector("#mk-prev").addEventListener("click", () => { mState.mistakeIdx = (mState.mistakeIdx - 1 + wrongItems.length) % wrongItems.length; mState.mistakeAnswered = null; renderMistakeNotebook(container); });
-    body.querySelector("#mk-next").addEventListener("click", () => { mState.mistakeIdx = (mState.mistakeIdx + 1) % wrongItems.length; mState.mistakeAnswered = null; renderMistakeNotebook(container); });
+    const retryThis = body.querySelector("#mk-retry-this");
+    if (retryThis) retryThis.addEventListener("click", () => {
+      mState.mistakeAnswered = null;
+      renderMistakeNotebook(container);
+    });
+    body.querySelector("#mk-prev").addEventListener("click", () => {
+      mState.mistakeAnswered = null;
+      if (!filtered.length) { mState.mistakeActiveQId = null; renderMistakeNotebook(container); return; }
+      const idx = curPosInFiltered >= 0
+        ? (curPosInFiltered - 1 + filtered.length) % filtered.length
+        : Math.max(0, Math.min(filtered.length - 1, mState.mistakeIdx - 1));
+      mState.mistakeIdx = idx;
+      mState.mistakeActiveQId = filtered[idx].q.id;
+      renderMistakeNotebook(container);
+    });
+    body.querySelector("#mk-next").addEventListener("click", () => {
+      mState.mistakeAnswered = null;
+      if (!filtered.length) { mState.mistakeActiveQId = null; renderMistakeNotebook(container); return; }
+      const idx = curPosInFiltered >= 0
+        ? (curPosInFiltered + 1) % filtered.length
+        : Math.min(filtered.length - 1, mState.mistakeIdx);
+      mState.mistakeIdx = idx;
+      mState.mistakeActiveQId = filtered[idx].q.id;
+      renderMistakeNotebook(container);
+    });
+  }
+
+  function bindMistakeToolbar(body, container, filtered) {
+    body.querySelectorAll("[data-mscope]").forEach((b) => b.addEventListener("click", () => {
+      mState.mistakeScope = b.dataset.mscope;
+      mState.mistakeIdx = 0;
+      mState.mistakeActiveQId = null;
+      mState.mistakeAnswered = null;
+      renderMistakeNotebook(container);
+    }));
+    body.querySelectorAll("[data-mmode]").forEach((b) => b.addEventListener("click", () => {
+      mState.mistakeMode = b.dataset.mmode;
+      mState.mistakeAnswered = null;
+      renderMistakeNotebook(container);
+    }));
+    const chSel = body.querySelector("#mk-ch-filter");
+    if (chSel) chSel.addEventListener("change", (e) => {
+      mState.mistakeChapter = e.target.value;
+      mState.mistakeIdx = 0;
+      mState.mistakeActiveQId = null;
+      mState.mistakeAnswered = null;
+      renderMistakeNotebook(container);
+    });
+    const sortSel = body.querySelector("#mk-sort");
+    if (sortSel) sortSel.addEventListener("change", (e) => {
+      mState.mistakeSort = e.target.value;
+      mState.mistakeIdx = 0;
+      mState.mistakeActiveQId = null;
+      mState.mistakeAnswered = null;
+      renderMistakeNotebook(container);
+    });
+    const launchBtn = body.querySelector("#mk-launch-exam");
+    if (launchBtn && filtered.length) {
+      launchBtn.addEventListener("click", () => {
+        const scopeLabel = mState.mistakeScope === "unfixed" ? "Chưa gỡ"
+          : mState.mistakeScope === "fixed" ? "Đã gỡ"
+          : "Tất cả từng sai";
+        const chLabel = mState.mistakeChapter === "all" ? "6 chương" : ("Chương " + mState.mistakeChapter);
+        if (window.GDH_NAVIGATE) {
+          window.GDH_NAVIGATE("exams", {
+            examId: {
+              id: "retry-wrong-" + Date.now(),
+              code: "Ôn Câu Sai",
+              year: "Tổng hợp",
+              title: `Ôn lại ${filtered.length} câu từng làm sai (${scopeLabel} • ${chLabel})`,
+              subtitle: "Bộ đề tổng hợp từ lịch sử các câu bạn từng trả lời sai • Có chấm điểm & xem lại kiến thức từng câu",
+              durationMin: Math.max(10, Math.min(60, Math.ceil(filtered.length * 1.1))),
+              isCustomMock: true,
+              questionIds: filtered.map((x) => x.q.id)
+            }
+          });
+        }
+      });
+    }
   }
 
   function renderDiagnostic(body, parentContainer) {
@@ -278,22 +565,25 @@
     const isOk = isAnswered && chosen === q.correctIndex;
     const isLast = mState.diagIdx >= qs.length - 1;
     body.innerHTML = `
-      <div class="card" style="max-width:1040px;margin:0 auto;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+      <div class="card quiz-main-card" style="max-width:1320px;margin:0 auto;">
+        <div class="quiz-card-head">
           <span class="tag accent mono">Chẩn đoán ${mState.diagIdx + 1}/${qs.length}</span>
-          <div style="display:flex;gap:6px;align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;">
             <span class="tag">Chương ${q.chapterId}</span>
             ${isAnswered ? `<span class="tag ${isOk ? "success" : "danger"}">${isOk ? "Chính xác" : "Chưa đúng"}</span>` : ""}
           </div>
         </div>
-        <div style="font-weight:600;font-size:1.02rem;line-height:1.6;margin-bottom:14px;">${q.questionHtml}</div>
+        <div class="quiz-q-stem">${q.questionHtml}</div>
         ${q.options.map((opt, oi) => {
           let cls = "";
           if (isAnswered) {
             if (oi === q.correctIndex) cls = "correct";
             else if (oi === chosen) cls = "wrong";
           }
-          return `<button class="quiz-option ${cls}" data-dopt="${oi}" ${isAnswered ? "disabled" : ""}><span class="opt-key">${letters[oi]}</span><span style="flex:1;">${opt}</span></button>`;
+          const optExp = isAnswered && q.optionExplanations ? q.optionExplanations[oi] : "";
+          const isRightOpt = isAnswered && oi === q.correctIndex;
+          const isWrongChosen = isAnswered && oi === chosen && oi !== q.correctIndex;
+          return `<button class="quiz-option ${cls} ${optExp ? "has-rationale" : ""}" data-dopt="${oi}" ${isAnswered ? "disabled" : ""}><span class="opt-key">${letters[oi]}</span><span class="opt-body"><span class="opt-text">${opt}</span>${isRightOpt && optExp ? `<span class="opt-status ok">${ico("check", 13)} Đáp án đúng</span>` : ""}${isWrongChosen && optExp ? `<span class="opt-status bad">${ico("x", 13)} Chưa đúng</span>` : ""}${optExp ? `<span class="opt-rationale">${optExp}</span>` : ""}</span></button>`;
         }).join("")}
         ${isAnswered ? `
           <div class="callout ${isOk ? "callout-tip" : "callout-warn"}" style="margin:12px 0 0;padding:11px 14px;font-size:0.88rem;">
@@ -301,6 +591,7 @@
             <div>${q.explanationHtml}</div>
             ${q.tip ? `<div style="margin-top:5px;"><strong>Mẹo nhớ:</strong> ${q.tip}</div>` : ""}
           </div>
+          ${!isOk && knowledge() ? knowledge().renderReviewBoxHtml(q) : ""}
           <div style="display:flex;justify-content:flex-end;margin-top:14px;">
             <button class="btn btn-primary btn-sm" id="diag-next-btn">${isLast ? "Xem kết quả chẩn đoán" : "Câu tiếp theo"} ${ico("arrowRight", 14)}</button>
           </div>
@@ -326,12 +617,16 @@
     if (!container) return;
     const allQs = getAllQuizzes();
     const disputedCnt = allQs.filter((q) => !!q.disputeNote).length;
+    const trapCnt = allQs.filter((q) => !!q.isTrapBank).length;
+    const expCnt = allQs.filter((q) => !!q.isExpandedBank).length;
+    const wrongHist = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
+    const everWrongCnt = allQs.filter((q) => !!wrongHist[q.id]).length;
     container.innerHTML = `
       <div class="card" style="margin-bottom:18px;border-left:4px solid var(--accent);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h3 style="margin:0;">Tạo Đề Thi Thử Tùy Chỉnh (Ma trận riêng)</h3>
-            <p class="muted-sm" style="margin:2px 0 0;">Ngân hàng hiện có <strong class="mono">${allQs.length}</strong> câu hỏi (bao gồm câu bạn tự tạo) • ${disputedCnt} câu có ghi chú đối chiếu pháp lý.</p>
+            <p class="muted-sm" style="margin:2px 0 0;">Ngân hàng hiện có <strong class="mono">${allQs.length}</strong> câu hỏi (${expCnt ? `<strong style="color:var(--accent);">${expCnt} câu tự tạo mở rộng</strong> • ` : ""}<strong style="color:var(--danger);">${trapCnt} câu đánh đố &amp; vận dụng sâu</strong> • ${disputedCnt} câu đính chính pháp lý).</p>
           </div>
           <button class="btn btn-primary" id="mg-launch">${ico("shuffle", 15)} Tạo &amp; Vào Phòng thi</button>
         </div>
@@ -339,14 +634,23 @@
           <label style="font-size:0.84rem;font-weight:600;display:flex;align-items:center;gap:6px;">
             Số câu:
             <select id="mg-count" class="form-input" style="width:auto;padding:5px 9px;">
-              ${[15, 25, 30, 40, 50].map((n) => `<option value="${n}" ${n === mState.mockCount ? "selected" : ""}>${n} câu</option>`).join("")}
+              ${[15, 25, 30, 40, 50, 60, 80, 100].map((n) => `<option value="${n}" ${n === mState.mockCount ? "selected" : ""}>${n} câu</option>`).join("")}
             </select>
           </label>
           <label style="font-size:0.84rem;font-weight:600;display:flex;align-items:center;gap:6px;">
             Thời gian:
             <select id="mg-dur" class="form-input" style="width:auto;padding:5px 9px;">
-              ${[15, 25, 30, 45, 60].map((m) => `<option value="${m}" ${m === mState.mockDuration ? "selected" : ""}>${m} phút</option>`).join("")}
+              ${[15, 25, 30, 45, 60, 90].map((m) => `<option value="${m}" ${m === mState.mockDuration ? "selected" : ""}>${m} phút</option>`).join("")}
             </select>
+          </label>
+          <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--warning);font-weight:700;">
+            <input type="checkbox" id="mg-wrong-hist" ${mState.mockOnlyWrongHistory ? "checked" : ""} /> Chỉ lấy câu từng làm sai (${everWrongCnt})
+          </label>
+          ${expCnt ? `<label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--accent);font-weight:600;">
+            <input type="checkbox" id="mg-expanded" ${mState.mockOnlyExpanded ? "checked" : ""} /> Chỉ ôn bộ câu hỏi mở rộng (${expCnt})
+          </label>` : ""}
+          <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--danger);font-weight:600;">
+            <input type="checkbox" id="mg-traps" ${mState.mockOnlyTraps ? "checked" : ""} /> Chỉ ôn câu đánh đố / vận dụng sâu (${trapCnt})
           </label>
           <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" id="mg-disputed" ${mState.mockOnlyDisputed ? "checked" : ""} /> Chỉ ôn câu bẫy/đính chính (${disputedCnt})
@@ -363,23 +667,39 @@
     `;
     container.querySelector("#mg-count").addEventListener("change", (e) => { mState.mockCount = Number(e.target.value); });
     container.querySelector("#mg-dur").addEventListener("change", (e) => { mState.mockDuration = Number(e.target.value); });
+    container.querySelector("#mg-wrong-hist").addEventListener("change", (e) => { mState.mockOnlyWrongHistory = e.target.checked; });
+    const expCb = container.querySelector("#mg-expanded");
+    if (expCb) expCb.addEventListener("change", (e) => { mState.mockOnlyExpanded = e.target.checked; });
+    container.querySelector("#mg-traps").addEventListener("change", (e) => { mState.mockOnlyTraps = e.target.checked; });
     container.querySelector("#mg-disputed").addEventListener("change", (e) => { mState.mockOnlyDisputed = e.target.checked; });
     container.querySelectorAll("[data-mg-ch]").forEach((cb) => cb.addEventListener("change", () => {
       mState.mockChapters[Number(cb.dataset.mgCh)] = cb.checked;
     }));
     container.querySelector("#mg-launch").addEventListener("click", () => {
+      const latestWrongHist = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
       let pool = getAllQuizzes().filter((q) => mState.mockChapters[q.chapterId]);
+      if (mState.mockOnlyWrongHistory) pool = pool.filter((q) => !!latestWrongHist[q.id]);
+      if (mState.mockOnlyExpanded) pool = pool.filter((q) => !!q.isExpandedBank);
+      if (mState.mockOnlyTraps) pool = pool.filter((q) => !!q.isTrapBank);
       if (mState.mockOnlyDisputed) pool = pool.filter((q) => !!q.disputeNote);
       if (!pool.length) {
-        gamify().showToast("Không có câu hỏi khớp bộ lọc! Hãy chọn thêm chương.", "warning", "alert");
+        gamify().showToast("Không có câu hỏi khớp bộ lọc! Hãy chọn thêm chương hoặc bỏ bớt bộ lọc.", "warning", "alert");
         return;
       }
       pool = pool.slice().sort(() => Math.random() - 0.5).slice(0, mState.mockCount);
       onLaunchMock({
         id: "mock-" + Date.now(),
-        code: mState.mockOnlyDisputed ? "Bộ Đính Chính" : "Đề Tự Tạo",
+        code: mState.mockOnlyWrongHistory ? "Ôn Câu Sai" : mState.mockOnlyTraps ? "Bộ Đánh Đố" : mState.mockOnlyExpanded ? "Bộ Mở Rộng" : mState.mockOnlyDisputed ? "Bộ Đính Chính" : "Đề Tự Tạo",
         year: "Tùy chỉnh",
-        title: mState.mockOnlyDisputed ? `Ôn tập ${pool.length} câu Bẫy & Đính chính Pháp lý` : `Đề Thi Thử Tùy Chỉnh (${pool.length} câu)`,
+        title: mState.mockOnlyWrongHistory
+          ? `Làm lại ${pool.length} câu Từng Làm Sai`
+          : mState.mockOnlyTraps
+            ? `Luyện ${pool.length} câu Đánh đố & Vận dụng sâu`
+            : mState.mockOnlyExpanded
+              ? `Luyện ${pool.length} câu Mở rộng Tự tạo`
+              : mState.mockOnlyDisputed
+                ? `Ôn tập ${pool.length} câu Bẫy & Đính chính Pháp lý`
+                : `Đề Thi Thử Tùy Chỉnh (${pool.length} câu)`,
         subtitle: `Tạo ngẫu nhiên từ các chương đang chọn • Thời lượng ${mState.mockDuration} phút`,
         durationMin: mState.mockDuration,
         isCustomMock: true,

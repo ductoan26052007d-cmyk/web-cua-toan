@@ -749,12 +749,74 @@ body.exam-room-active .studio-main { padding-top: 22px; }
   line-height: 1.58;
 }
 .quiz-option {
-  font-size: 1.03rem;
-  line-height: 1.54;
-  padding: 13px 16px;
+  font-size: 1.09rem;
+  line-height: 1.56;
+  padding: 17px 22px;
+  gap: 16px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+}
+.quiz-option .opt-key {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.quiz-stage {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+.quiz-segments {
+  grid-template-columns: repeat(auto-fit, minmax(12px, 1fr));
+  gap: 5px;
+  margin-bottom: 18px;
+}
+.quiz-seg {
+  height: 8px;
+}
+.quiz-main-card {
+  padding: 30px 36px;
+  border-radius: 20px;
+}
+.quiz-q-stem {
+  font-size: clamp(1.24rem, 1.48vw, 1.46rem);
+  font-weight: 700;
+  line-height: 1.56;
+  margin-bottom: 22px;
+  color: var(--text-primary);
+}
+.quiz-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.quiz-card-head .tag,
+.quiz-card-head .gdh-source-chip {
+  font-size: 0.84rem;
+  padding: 4px 11px;
+}
+.quiz-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.quiz-nav-bar .btn {
+  padding: 10px 20px;
+  font-size: 0.94rem;
 }
 .mcq-q-card {
-  padding: 20px 24px;
+  padding: 26px 30px;
+  border-radius: 18px;
+}
+.mcq-q-card .quiz-q-stem {
+  font-size: clamp(1.18rem, 1.35vw, 1.34rem);
+  margin-bottom: 18px;
 }
 .gdh-table {
   font-size: 0.95rem;
@@ -799,6 +861,11 @@ body.exam-room-active .studio-main { padding-top: 22px; }
   .focus-footer-inner { padding: 10px 12px; }
   .learn-surface { padding: 16px 14px; }
   .editorial-prose { font-size: 1.02rem; }
+  .quiz-main-card { padding: 18px 16px; border-radius: 16px; }
+  .quiz-q-stem { font-size: 1.1rem; margin-bottom: 16px; }
+  .quiz-option { font-size: 0.98rem; padding: 13px 14px; gap: 11px; }
+  .quiz-option .opt-key { width: 30px; height: 30px; font-size: 0.82rem; }
+  .mcq-q-card { padding: 18px 16px; }
 }
 
 /* ==========================================================================
@@ -1138,4 +1205,372 @@ body.exam-room-active .studio-main { padding-top: 22px; }
   min-height: 46px;
   display: flex;
   align-items: center;
+}
+
+/* Per-Option Inline Rationales (NotebookLM-style A/B/C/D feedback) */
+.quiz-option.has-rationale {
+  align-items: flex-start;
+}
+.quiz-option.has-rationale .opt-key {
+  margin-top: 2px;
+}
+.opt-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+.opt-text {
+  line-height: 1.54;
+}
+.opt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-top: 3px;
+}
+.opt-status.ok {
+  color: var(--success);
+}
+.opt-status.bad {
+  color: var(--danger);
+}
+.opt-rationale {
+  font-size: 0.96rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.quiz-option.correct .opt-rationale {
+  color: var(--text-primary);
+}
+.quiz-option.wrong .opt-rationale {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   KNOWLEDGE REVIEW BOX (Xem lại kiến thức khi làm sai) & QUICK PEEK MODAL
+   ========================================================================== */
+.gdh-review-box {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+}
+.gdh-review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gdh-review-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.gdh-review-loc {
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+.gdh-review-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.gdh-review-points {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+.gdh-review-points li {
+  margin-bottom: 4px;
+}
+
+.kpeek-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.kpeek-modal {
+  width: 100%;
+  max-width: 860px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.kpeek-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+.kpeek-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+.kpeek-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+/* Wrong-Question Retry Hub */
+.wrong-hub-card {
+  margin-bottom: 18px;
+  border-left: 4px solid var(--danger);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.wrong-list-item {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.wrong-list-item.unfixed {
+  border-left: 3.5px solid var(--danger);
+}
+.wrong-list-item.fixed {
+  border-left: 3.5px solid var(--success);
+}
+@media (max-width: 640px) {
+  .kpeek-backdrop { padding: 10px; }
+  .kpeek-head, .kpeek-body, .kpeek-foot { padding: 14px 16px; }
+  .gdh-review-box { padding: 12px 14px; }
+}
+
+/* ==========================================================================
+   FOCUS BACKGROUND MUSIC PLAYER (Header Pill, Popover & Focus/Exam Mini-Dock)
+   ========================================================================== */
+.music-picker-wrap {
+  position: relative;
+}
+.music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  max-width: 190px;
+}
+.music-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.music-pill.playing {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.music-pill-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.music-eq span {
+  width: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: gdhEqBounce 0.95s ease-in-out infinite;
+}
+.music-eq span:nth-child(1) { height: 5px; animation-delay: 0s; }
+.music-eq span:nth-child(2) { height: 11px; animation-delay: 0.22s; }
+.music-eq span:nth-child(3) { height: 7px; animation-delay: 0.44s; }
+@keyframes gdhEqBounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+.music-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 326px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  z-index: 1100;
+}
+.music-pop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.music-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.music-track-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.music-track-btn:hover {
+  border-color: var(--accent);
+}
+.music-track-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.music-vol-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  margin-bottom: 8px;
+}
+.music-vol-slider {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 5px;
+}
+.music-pomo-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+/* Floating Focus Music Mini-Dock (auto-shown in Lesson Focus Mode, Exam Room, Mobile, or while playing) */
+.music-fab-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1050;
+  display: none;
+}
+body.lesson-focus-mode .music-fab-dock,
+body.exam-room-active .music-fab-dock,
+body.music-is-playing .music-fab-dock {
+  display: block;
+}
+.music-fab-bar {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.music-fab-dock.playing .music-fab-bar {
+  border-color: var(--accent);
+}
+.music-fab-playbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+.music-fab-openbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px 0 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.music-fab-pop {
+  top: auto;
+  bottom: calc(100% + 10px);
+  right: 0;
+}
+@media (max-width: 820px) {
+  .music-picker-wrap { display: none; }
+  .music-fab-dock { display: block; right: 12px; bottom: 12px; }
+  .music-popover { width: min(316px, calc(100vw - 24px)); }
+}
+@media print {
+  .music-fab-dock, .music-picker-wrap { display: none !important; }
 }

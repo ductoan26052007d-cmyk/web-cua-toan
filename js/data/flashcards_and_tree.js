@@ -21,6 +21,7 @@
       { id: "quiz_25", name: "Ấm máy Trắc nghiệm", desc: "Trả lời đúng 25 câu trắc nghiệm" },
       { id: "quiz_100", name: "Bách chiến Bách thắng", desc: "Trả lời đúng 100 câu trắc nghiệm" },
       { id: "quiz_250", name: "Cao thủ Ngân hàng", desc: "Trả lời đúng 250 câu trắc nghiệm" },
+      { id: "quiz_500", name: "Đại kiện tướng GDH", desc: "Trả lời đúng 500 câu trắc nghiệm" },
       { id: "fc_20", name: "Trí nhớ Siêu phàm", desc: "Thuộc ít nhất 20 thẻ Flashcard" },
       { id: "case_5", name: "Người gỡ rối Lớp học", desc: "Giải xong 5 tình huống sư phạm 5 bước" },
       { id: "case_15", name: "Bản lĩnh Sư phạm", desc: "Giải xong 15 tình huống sư phạm" },

@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GDH Studio — Ôn tập &amp; Thực chiến Giáo dục học ĐHSP TP.HCM</title>
-  <meta name="description" content="Không gian học tập tương tác chuẩn học thuật cho học phần Giáo dục học (4 tín chỉ) ĐHSP TP.HCM: 6 chương tự học, 330+ câu trắc nghiệm đã kiểm chứng pháp lý, 7 bộ đề tổng ôn, 24 tình huống sư phạm 5 bước, 7 phòng sơ đồ trực quan và tùy chỉnh đề cá nhân." />
+  <meta name="description" content="Không gian học tập tương tác chuẩn học thuật cho học phần Giáo dục học (4 tín chỉ) ĐHSP TP.HCM: 6 chương tự học, 685 câu trắc nghiệm đã kiểm chứng pháp lý (gồm 300 câu tự tạo mở rộng và 122 câu đánh đố vận dụng sâu), 14 bộ đề thực chiến &amp; tổng ôn, 24 tình huống sư phạm 5 bước, 7 phòng sơ đồ trực quan và tùy chỉnh đề cá nhân." />
 
   <!-- Typography: Plus Jakarta Sans + Be Vietnam Pro + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/gdh_addons.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261221g" />
+  <link rel="stylesheet" href="css/gdh_addons.css?v=20261221g" />
 </head>
 <body>
   <!-- Confetti Canvas -->
@@ -52,6 +52,15 @@
           <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
         </button>
 
+        <!-- Focus Background Music Pill & Popover -->
+        <div id="music-picker-wrap" class="music-picker-wrap">
+          <button id="music-pill" class="music-pill ghost-util" type="button" title="Nhạc nền tập trung học tập (Piano &amp; Mưa, Ambient, Alpha 10Hz)" aria-label="Nhạc nền tập trung">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="music-pill-txt">Nhạc tập trung</span>
+          </button>
+          <div id="music-popover" class="music-popover hidden" role="dialog" aria-label="Chọn nhạc nền tập trung"></div>
+        </div>
+
         <!-- Quiet Pomodoro Focus Timer -->
         <button id="pomodoro-pill" class="pomo-pill ghost-util" title="Đồng hồ tập trung 25 phút (+30 XP khi xong)">
           <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
@@ -72,6 +81,7 @@
               <button id="sound-toggle-btn" class="icon-btn" style="width:28px;height:28px;border-radius:8px;" title="Bật/tắt âm thanh hiệu ứng" aria-label="Bật tắt âm thanh"></button>
             </div>
             <div id="theme-popover-grid" class="theme-grid"></div>
+            <div id="sound-style-slot" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-color);"></div>
           </div>
         </div>
       </div>
@@ -158,16 +168,25 @@
   <script src="js/data/situations.js"></script>
   <script src="js/data/quizzes_part1.js"></script>
   <script src="js/data/quizzes_part2.js"></script>
-  <script src="js/data/exams.js"></script>
-  <script src="js/data/flashcards_and_tree.js"></script>
-  <script src="js/gamification.js"></script>
+  <script src="js/data/quizzes_part3_traps.js"></script>
+  <script src="js/data/quizzes_extra_ch1.js"></script>
+  <script src="js/data/quizzes_extra_ch2.js"></script>
+  <script src="js/data/quizzes_extra_ch3.js"></script>
+  <script src="js/data/quizzes_extra_ch4.js"></script>
+  <script src="js/data/quizzes_extra_ch5.js"></script>
+  <script src="js/data/quizzes_extra_ch6.js"></script>
+  <script src="js/data/exams.js?v=20261221g"></script>
+  <script src="js/data/flashcards_and_tree.js?v=20261221g"></script>
+  <script src="js/gamification.js?v=20261221g"></script>
+  <script src="js/focus_music.js?v=20261221g"></script>
+  <script src="js/knowledge_guide.js?v=20261221g"></script>
   <script src="js/diagrams.js"></script>
   <script src="js/slides.js"></script>
   <script src="js/mindmaps.js"></script>
-  <script src="js/exam_mastery.js"></script>
-  <script src="js/planner.js"></script>
-  <script src="js/self_study.js"></script>
-  <script src="js/exam_room.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/exam_mastery.js?v=20261221g"></script>
+  <script src="js/planner.js?v=20261221g"></script>
+  <script src="js/self_study.js?v=20261221g"></script>
+  <script src="js/exam_room.js?v=20261221g"></script>
+  <script src="js/app.js?v=20261221g"></script>
 </body>
 </html>

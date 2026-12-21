@@ -4,9 +4,13 @@
  *   1. briefing — Sealed Exam Envelope (time, shuffle option, instant feedback toggle)
  *   2. taking   — Full-page Exam Room (A4 masthead, live timer, flag question, bubble grid)
  *   3. grading  — Instant Auto-Grading Scoreboard, per-chapter breakdown & review
+ * Auto-saves in-progress attempts to localStorage so exiting, switching tabs, or refreshing
+ * never wipes progress; users resume right where they left off or explicitly restart.
  */
 (function () {
   "use strict";
+
+  const EXAM_DRAFTS_KEY = "gdh_studio_exam_drafts_v1";
 
   const roomState = {
     activeExam: null,
@@ -16,6 +20,7 @@
     remainingSec: 45 * 60,
     elapsedSec: 0,
     timerId: null,
+    tickCounter: 0,
     paused: false,
     shuffleQuestions: false,
     shuffleOptions: false,
@@ -36,11 +41,151 @@
     return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
   }
 
+  // ---- Draft Persistence Helpers (synced with both gdh_studio_state_v1 & standalone key) ----
+  function loadAllDrafts() {
+    const merged = {};
+    try {
+      const raw = localStorage.getItem(EXAM_DRAFTS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") Object.assign(merged, parsed);
+      }
+    } catch (e) {}
+    try {
+      if (gamify() && gamify().getExamDrafts) {
+        const g = gamify().getExamDrafts();
+        if (g && typeof g === "object") Object.assign(merged, g);
+      }
+    } catch (e) {}
+    return merged;
+  }
+
+  function saveAllDrafts(map) {
+    try {
+      localStorage.setItem(EXAM_DRAFTS_KEY, JSON.stringify(map));
+    } catch (e) {}
+    try {
+      if (gamify() && gamify().saveExamDrafts) {
+        gamify().saveExamDrafts(map);
+      }
+    } catch (e) {}
+  }
+
+  function getDraft(examId) {
+    if (!examId) return null;
+    const all = loadAllDrafts();
+    return all[examId] || null;
+  }
+
+  function getLatestCustomDraft() {
+    const all = loadAllDrafts();
+    let best = null;
+    Object.keys(all).forEach((k) => {
+      const d = all[k];
+      if (d && d.isCustomMock && d.examMeta && (!best || (d.savedAt || 0) > (best.savedAt || 0))) {
+        best = d;
+      }
+    });
+    return best;
+  }
+
+  function clearDraft(examId) {
+    if (!examId) return;
+    const all = loadAllDrafts();
+    if (all[examId]) {
+      delete all[examId];
+      saveAllDrafts(all);
+    }
+  }
+
+  function clearAllDrafts() {
+    try { localStorage.removeItem(EXAM_DRAFTS_KEY); } catch (e) {}
+    try { if (gamify() && gamify().saveExamDrafts) gamify().saveExamDrafts({}); } catch (e) {}
+  }
+
+  function saveCurrentDraft() {
+    if (!roomState.activeExam || roomState.phase !== "taking" || roomState.saved) return;
+    if (!roomState.questions || !roomState.questions.length) return;
+    const ex = roomState.activeExam;
+    const all = loadAllDrafts();
+    // Keep only the single latest custom mock draft so localStorage stays lean
+    if (ex.isCustomMock) {
+      Object.keys(all).forEach((k) => {
+        if (k !== ex.id && all[k] && all[k].isCustomMock) delete all[k];
+      });
+    }
+    all[ex.id] = {
+      examId: ex.id,
+      isCustomMock: !!ex.isCustomMock,
+      examMeta: ex.isCustomMock ? {
+        id: ex.id,
+        code: ex.code,
+        year: ex.year,
+        title: ex.title,
+        subtitle: ex.subtitle,
+        durationMin: ex.durationMin,
+        isCustomMock: true,
+        questionIds: ex.questionIds
+      } : null,
+      savedAt: Date.now(),
+      durationMin: roomState.durationMin,
+      remainingSec: roomState.remainingSec,
+      elapsedSec: roomState.elapsedSec,
+      shuffleQuestions: roomState.shuffleQuestions,
+      shuffleOptions: roomState.shuffleOptions,
+      instantFeedback: roomState.instantFeedback,
+      questionPlan: roomState.questions.map((q) => ({
+        id: q.id,
+        optOrder: Array.isArray(q._optOrder) ? q._optOrder : null
+      })),
+      answers: roomState.answers,
+      gradedIds: roomState.gradedIds,
+      flagged: roomState.flagged,
+      answeredCount: Object.keys(roomState.answers).length,
+      totalCount: roomState.questions.length,
+      scrollY: window.scrollY || 0
+    };
+    saveAllDrafts(all);
+  }
+
+  function restoreQuestionsFromPlan(plan) {
+    const byId = (window.GDH_DATA && window.GDH_DATA.quizById) || {};
+    const out = [];
+    (plan || []).forEach((entry) => {
+      const orig = byId[entry && entry.id];
+      if (!orig) return;
+      const order = Array.isArray(entry.optOrder) && entry.optOrder.length === orig.options.length
+        ? entry.optOrder
+        : null;
+      if (order) {
+        const exps = Array.isArray(orig.optionExplanations) ? orig.optionExplanations : null;
+        out.push(Object.assign({}, orig, {
+          options: order.map((idx) => orig.options[idx]),
+          optionExplanations: exps ? order.map((idx) => exps[idx]) : undefined,
+          correctIndex: order.indexOf(orig.correctIndex),
+          _optOrder: order.slice()
+        }));
+      } else {
+        out.push(Object.assign({}, orig));
+      }
+    });
+    return out;
+  }
+
+  window.addEventListener("beforeunload", () => {
+    saveCurrentDraft();
+  });
+
   function stopTimer() {
     if (roomState.timerId) { clearInterval(roomState.timerId); roomState.timerId = null; }
   }
 
-  function reset() {
+  function reset(discardDraft) {
+    if (discardDraft && roomState.activeExam) {
+      clearDraft(roomState.activeExam.id);
+    } else {
+      saveCurrentDraft();
+    }
     stopTimer();
     document.body.classList.remove("exam-room-active");
     roomState.activeExam = null;
@@ -63,19 +208,59 @@
     if (roomState.shuffleQuestions) qs = shuffleArr(qs);
     if (roomState.shuffleOptions) {
       qs = qs.map((q) => {
-        const pairs = q.options.map((text, idx) => ({ text, isRight: idx === q.correctIndex }));
-        const sh = shuffleArr(pairs);
+        const exps = Array.isArray(q.optionExplanations) ? q.optionExplanations : null;
+        const indices = q.options.map((_, idx) => idx);
+        const order = shuffleArr(indices);
         return Object.assign({}, q, {
-          options: sh.map((p) => p.text),
-          correctIndex: sh.findIndex((p) => p.isRight)
+          options: order.map((idx) => q.options[idx]),
+          optionExplanations: exps ? order.map((idx) => exps[idx]) : undefined,
+          correctIndex: order.indexOf(q.correctIndex),
+          _optOrder: order
         });
       });
     }
     return qs;
   }
 
-  function start(container, exam, onExit) {
+  function start(container, exam, onExit, opts) {
+    const forceFresh = !!(opts && opts.fresh);
+    if (forceFresh) clearDraft(exam.id);
+
     roomState.activeExam = exam;
+    roomState.reviewFilter = "all";
+    roomState.paused = false;
+    roomState.tickCounter = 0;
+
+    const draft = !forceFresh ? getDraft(exam.id) : null;
+    const restoredQs = draft ? restoreQuestionsFromPlan(draft.questionPlan) : [];
+
+    if (draft && restoredQs.length > 0) {
+      roomState.phase = "taking";
+      roomState.questions = restoredQs;
+      roomState.durationMin = draft.durationMin || exam.durationMin || 45;
+      roomState.remainingSec = Math.max(10, Number(draft.remainingSec) || roomState.durationMin * 60);
+      roomState.elapsedSec = Math.max(0, Number(draft.elapsedSec) || 0);
+      roomState.shuffleQuestions = !!draft.shuffleQuestions;
+      roomState.shuffleOptions = !!draft.shuffleOptions;
+      roomState.instantFeedback = draft.instantFeedback !== undefined
+        ? !!draft.instantFeedback
+        : gamify().getPrefs().defaultInstantFeedback !== false;
+      roomState.answers = Object.assign({}, draft.answers || {});
+      roomState.gradedIds = Object.assign({}, draft.gradedIds || {});
+      roomState.flagged = Object.assign({}, draft.flagged || {});
+      roomState.currentIdx = 0;
+      roomState.saved = false;
+
+      const ansCnt = Object.keys(roomState.answers).length;
+      render(container, onExit);
+      startTimer(container, onExit);
+      if (draft.scrollY > 0) {
+        setTimeout(() => window.scrollTo(0, draft.scrollY), 30);
+      }
+      gamify().showToast(`Đã tiếp tục bài đang làm dở (${ansCnt}/${restoredQs.length} câu)!`, "success", "play");
+      return;
+    }
+
     roomState.phase = "briefing";
     roomState.durationMin = exam.durationMin || (gamify().getPrefs().defaultExamMinutes || 45);
     roomState.shuffleOptions = !!gamify().getPrefs().shuffleExamOptions;
@@ -86,8 +271,6 @@
     roomState.flagged = {};
     roomState.currentIdx = 0;
     roomState.saved = false;
-    roomState.paused = false;
-    roomState.reviewFilter = "all";
     render(container, onExit);
   }
 
@@ -97,10 +280,14 @@
       if (roomState.paused || roomState.phase !== "taking") return;
       roomState.remainingSec--;
       roomState.elapsedSec++;
+      roomState.tickCounter++;
       const el = document.getElementById("gdh-exam-timer");
       if (el) {
         el.textContent = fmtMMSS(roomState.remainingSec);
         el.style.color = roomState.remainingSec <= 300 ? "var(--danger)" : "var(--text-primary)";
+      }
+      if (roomState.tickCounter % 5 === 0) {
+        saveCurrentDraft();
       }
       if (roomState.remainingSec <= 0) {
         submitExam(container, onExit);
@@ -128,6 +315,7 @@
       roomState.saved = true;
       gamify().recordExamComplete(roomState.activeExam.id, score10, correct, qs.length);
     }
+    if (roomState.activeExam) clearDraft(roomState.activeExam.id);
     render(container, onExit);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -141,7 +329,7 @@
       const qCount = (exam.questionIds || []).length;
       const best = gamify().getState().examBestScores[exam.id];
       container.innerHTML = `
-        <div style="max-width:860px;margin:8px auto;">
+        <div style="max-width:1080px;margin:8px auto;">
           <button class="btn btn-ghost btn-sm" id="er-back" style="margin-bottom:16px;">${ico("arrowLeft", 15)} Quay lại danh sách đề</button>
           <div class="card" style="padding:32px 28px;border-top:4px solid var(--accent);">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -155,7 +343,7 @@
               <div class="gdh-field">
                 <label>Thời gian làm bài (phút)</label>
                 <select class="form-input" id="er-duration">
-                  ${[15, 25, 30, 45, 60].map((m) => `<option value="${m}" ${m === roomState.durationMin ? "selected" : ""}>${m} phút</option>`).join("")}
+                  ${[15, 25, 30, 40, 45, 50, 60, 90].map((m) => `<option value="${m}" ${m === roomState.durationMin ? "selected" : ""}>${m} phút</option>`).join("")}
                 </select>
               </div>
               <div class="gdh-field" style="display:flex;flex-direction:column;justify-content:flex-end;gap:8px;">
@@ -178,8 +366,8 @@
 
             <div class="callout callout-tip" style="margin:0 0 22px;padding:12px 14px;font-size:0.86rem;">
               ${roomState.instantFeedback
-                ? `<strong>Chế độ chấm ngay:</strong> Chọn đáp án câu nào sẽ <strong>biết đúng/sai, hiện giải thích &amp; mẹo nhớ liền</strong> (không cần nộp bài trước). Có thể chuyển sang chế độ thi thật bất kỳ lúc nào.`
-                : `<strong>Chế độ thi thật:</strong> Không hiện đáp án trong lúc làm bài. Có thể gắn cờ xem lại những câu chưa chắc. Nộp bài hệ thống tự chấm thang 10, phân tích theo chương và đưa câu sai vào <strong>Sổ lỗi sai</strong>.`}
+                ? `<strong>Chế độ chấm ngay:</strong> Chọn đáp án câu nào sẽ <strong>biết đúng/sai, hiện giải thích &amp; mẹo nhớ liền</strong>. Tiến độ được <strong>tự động lưu</strong> — thoát ra quay lại vẫn làm tiếp đúng chỗ đang dở.`
+                : `<strong>Chế độ thi thật:</strong> Không hiện đáp án trong lúc làm bài. Có thể gắn cờ xem lại những câu chưa chắc. Tiến độ &amp; thời gian được <strong>tự động lưu</strong> nếu bạn tạm thoát ra ngoài.`}
             </div>
 
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -208,6 +396,7 @@
         roomState.remainingSec = roomState.durationMin * 60;
         roomState.elapsedSec = 0;
         roomState.phase = "taking";
+        saveCurrentDraft();
         render(container, onExit);
         startTimer(container, onExit);
         window.scrollTo(0, 0);
@@ -240,7 +429,7 @@
             <div>
               <div style="font-weight:800;font-size:0.98rem;">${escHtml(exam.title)}</div>
               <div class="muted-sm mono" style="font-size:0.78rem;">
-                Đã làm ${answeredCnt}/${qs.length} câu${instant ? ` • <strong style="color:var(--success);">Đúng ${liveCorrect}</strong> / <strong style="color:var(--danger);">Sai ${answeredCnt - liveCorrect}</strong>` : " • ĐHSP TP.HCM"}
+                Đã làm ${answeredCnt}/${qs.length} câu${instant ? ` • <strong style="color:var(--success);">Đúng ${liveCorrect}</strong> / <strong style="color:var(--danger);">Sai ${answeredCnt - liveCorrect}</strong>` : " • ĐHSP TP.HCM"} • <span style="color:var(--accent);">Tự động lưu</span>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -251,15 +440,16 @@
                 ${ico("clock", 15)} <span id="gdh-exam-timer">${fmtMMSS(roomState.remainingSec)}</span>
               </div>
               <button class="btn btn-outline btn-sm" id="er-pause-btn">${roomState.paused ? ico("play", 14) + " Tiếp tục" : ico("pause", 14) + " Tạm dừng"}</button>
+              <button class="btn btn-ghost btn-sm" id="er-restart-btn" title="Xóa tiến độ hiện tại và làm lại từ đầu">${ico("rotate", 14)} Làm lại</button>
               <button class="btn btn-primary btn-sm" id="er-submit-btn">${ico("checkCircle", 14)} Nộp bài</button>
-              <button class="btn btn-ghost btn-sm" id="er-exit-btn">${ico("x", 15)}</button>
+              <button class="btn btn-outline btn-sm" id="er-exit-btn" title="Lưu tạm tiến độ và thoát về danh sách đề">${ico("arrowLeft", 14)} Lưu &amp; Thoát</button>
             </div>
           </div>
 
           ${roomState.paused ? `
             <div class="card" style="text-align:center;padding:56px 24px;">
               <h2>Đang tạm dừng bài thi</h2>
-              <p class="muted" style="margin-bottom:18px;">Đồng hồ đã dừng. Nhấn tiếp tục khi bạn sẵn sàng quay lại.</p>
+              <p class="muted" style="margin-bottom:18px;">Đồng hồ đã dừng và tiến độ đã được lưu tự động. Nhấn tiếp tục khi bạn sẵn sàng quay lại.</p>
               <button class="btn btn-primary btn-lg" id="er-resume-btn">${ico("play", 16)} Tiếp tục làm bài</button>
             </div>
           ` : `
@@ -284,7 +474,7 @@
                           ${ico("flag", 14)} ${flg ? "Đã gắn cờ" : "Xem lại"}
                         </button>
                       </div>
-                      <div style="font-size:1.08rem;font-weight:600;line-height:1.6;margin-bottom:14px;">${q.questionHtml}</div>
+                      <div class="quiz-q-stem">${q.questionHtml}</div>
                       <div>
                         ${q.options.map((opt, oIdx) => {
                           let cls = "";
@@ -298,10 +488,18 @@
                             btnStyle = "border-color:var(--accent);background:var(--accent-soft);";
                             keyStyle = "background:var(--accent);color:#fff;border-color:var(--accent);";
                           }
+                          const optExp = showInstant && q.optionExplanations ? q.optionExplanations[oIdx] : "";
+                          const isRightOpt = showInstant && oIdx === q.correctIndex;
+                          const isWrongChosen = showInstant && oIdx === chosen && oIdx !== q.correctIndex;
                           return `
-                            <button class="quiz-option ${cls}" data-ans-q="${idx}" data-ans-o="${oIdx}" style="${btnStyle}" ${showInstant ? "disabled" : ""}>
+                            <button class="quiz-option ${cls} ${optExp ? "has-rationale" : ""}" data-ans-q="${idx}" data-ans-o="${oIdx}" style="${btnStyle}" ${showInstant ? "disabled" : ""}>
                               <span class="opt-key" style="${keyStyle}">${letters[oIdx]}</span>
-                              <span style="flex:1;">${opt}</span>
+                              <span class="opt-body">
+                                <span class="opt-text">${opt}</span>
+                                ${isRightOpt && optExp ? `<span class="opt-status ok">${ico("check", 13)} Đáp án đúng</span>` : ""}
+                                ${isWrongChosen && optExp ? `<span class="opt-status bad">${ico("x", 13)} Chưa đúng</span>` : ""}
+                                ${optExp ? `<span class="opt-rationale">${optExp}</span>` : ""}
+                              </span>
                             </button>
                           `;
                         }).join("")}
@@ -315,6 +513,7 @@
                           ${q.tip ? `<div style="margin-top:5px;"><strong>Mẹo nhớ:</strong> ${q.tip}</div>` : ""}
                         </div>
                         ${prefs.showDisputeNotes && q.disputeNote ? `<div class="gdh-dispute-box"><strong>Lưu ý đối chiếu:</strong> ${q.disputeNote}</div>` : ""}
+                        ${!isOk && window.GDH_KNOWLEDGE ? window.GDH_KNOWLEDGE.renderReviewBoxHtml(q) : ""}
                       ` : ""}
                     </article>
                   `;
@@ -354,12 +553,22 @@
       `;
 
       container.querySelector("#er-exit-btn").addEventListener("click", () => {
-        if (confirm("Thoát khỏi phòng thi? Tiến độ bài đang làm sẽ không được lưu.")) { reset(); onExit(); }
+        saveCurrentDraft();
+        const cnt = Object.keys(roomState.answers).length;
+        reset(false);
+        gamify().showToast(`Đã lưu tiến độ (${cnt}/${qs.length} câu). Vào lại đề này sẽ tiếp tục ngay!`, "success", "checkCircle");
+        onExit();
+      });
+      container.querySelector("#er-restart-btn").addEventListener("click", () => {
+        if (confirm("Xóa tiến độ đang làm dở của đề này và bắt đầu lại từ đầu?")) {
+          stopTimer();
+          clearDraft(exam.id);
+          start(container, exam, onExit, { fresh: true });
+        }
       });
       container.querySelector("#er-toggle-instant").addEventListener("click", () => {
         roomState.instantFeedback = !roomState.instantFeedback;
         gamify().updatePrefs({ defaultInstantFeedback: roomState.instantFeedback });
-        // If turning ON instant feedback mid-exam, mark already-answered questions graded smoothly
         if (roomState.instantFeedback) {
           qs.forEach((q, idx) => {
             const c = roomState.answers[idx];
@@ -369,6 +578,7 @@
             }
           });
         }
+        saveCurrentDraft();
         gamify().showToast(
           roomState.instantFeedback ? "Đã bật chấm ngay từng câu!" : "Đã chuyển sang chế độ thi thật (nộp mới chấm).",
           roomState.instantFeedback ? "success" : "",
@@ -378,9 +588,17 @@
         render(container, onExit);
         window.scrollTo(0, scrollY);
       });
-      container.querySelector("#er-pause-btn").addEventListener("click", () => { roomState.paused = !roomState.paused; render(container, onExit); });
+      container.querySelector("#er-pause-btn").addEventListener("click", () => {
+        roomState.paused = !roomState.paused;
+        saveCurrentDraft();
+        render(container, onExit);
+      });
       const resBtn = container.querySelector("#er-resume-btn");
-      if (resBtn) resBtn.addEventListener("click", () => { roomState.paused = false; render(container, onExit); });
+      if (resBtn) resBtn.addEventListener("click", () => {
+        roomState.paused = false;
+        saveCurrentDraft();
+        render(container, onExit);
+      });
 
       const doSubmit = () => {
         const unanswered = qs.length - Object.keys(roomState.answers).length;
@@ -407,6 +625,7 @@
         } else {
           gamify().playTone("click");
         }
+        saveCurrentDraft();
         const scrollY = window.scrollY;
         render(container, onExit);
         window.scrollTo(0, scrollY);
@@ -414,6 +633,7 @@
       container.querySelectorAll("[data-flag-q]").forEach((b) => b.addEventListener("click", () => {
         const qi = Number(b.dataset.flagQ);
         roomState.flagged[qi] = !roomState.flagged[qi];
+        saveCurrentDraft();
         const scrollY = window.scrollY;
         render(container, onExit);
         window.scrollTo(0, scrollY);
@@ -440,16 +660,20 @@
     const score10 = qs.length ? (correct / qs.length) * 10 : 0;
     const prefs = gamify().getPrefs();
     const letters = ["A", "B", "C", "D", "E"];
+    const wrongIdsInExam = !isPreview
+      ? qs.filter((q, idx) => roomState.answers[idx] !== q.correctIndex).map((q) => q.id)
+      : [];
     const visibleItems = qs.map((q, idx) => ({ q, idx })).filter(({ q, idx }) => {
       if (roomState.reviewFilter === "wrong") return roomState.answers[idx] !== q.correctIndex;
       return true;
     });
 
     container.innerHTML = `
-      <div style="max-width:1280px;margin:0 auto;">
+      <div style="max-width:1360px;margin:0 auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
           <button class="btn btn-ghost btn-sm" id="gr-back">${ico("arrowLeft", 15)} Danh sách đề thi</button>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            ${wrongIdsInExam.length ? `<button class="btn btn-primary btn-sm" id="gr-retry-wrong">${ico("alert", 14)} Làm lại ${wrongIdsInExam.length} câu sai</button>` : ""}
             <button class="btn btn-outline btn-sm" id="gr-retake">${ico("rotate", 14)} Làm lại đề này</button>
             <div class="seg-tabs">
               <button class="seg-tab ${roomState.reviewFilter === "all" ? "active" : ""}" data-rf="all">Tất cả (${qs.length})</button>
@@ -494,31 +718,50 @@
                 </div>
                 ${!isPreview ? `<span class="tag ${ok ? "success" : "danger"}">${ok ? "Đúng" : (chosen === undefined ? "Bỏ trống" : "Chọn sai " + letters[chosen])}</span>` : ""}
               </div>
-              <div style="font-weight:600;font-size:0.99rem;line-height:1.58;margin-bottom:12px;">${q.questionHtml}</div>
+              <div class="quiz-q-stem">${q.questionHtml}</div>
               <div>
                 ${q.options.map((opt, oi) => {
                   const cls = oi === q.correctIndex ? "correct" : (oi === chosen && !ok ? "wrong" : "");
-                  return `<div class="quiz-option ${cls}" style="cursor:default;"><span class="opt-key">${letters[oi]}</span><span style="flex:1;">${opt}</span></div>`;
+                  const optExp = q.optionExplanations ? q.optionExplanations[oi] : "";
+                  const isRightOpt = oi === q.correctIndex;
+                  const isWrongChosen = !isPreview && oi === chosen && !ok;
+                  return `<div class="quiz-option ${cls} ${optExp ? "has-rationale" : ""}" style="cursor:default;"><span class="opt-key">${letters[oi]}</span><span class="opt-body"><span class="opt-text">${opt}</span>${isRightOpt && optExp ? `<span class="opt-status ok">${ico("check", 13)} Đáp án đúng</span>` : ""}${isWrongChosen && optExp ? `<span class="opt-status bad">${ico("x", 13)} Chưa đúng</span>` : ""}${optExp ? `<span class="opt-rationale">${optExp}</span>` : ""}</span></div>`;
                 }).join("")}
               </div>
-              <div class="callout callout-tip" style="margin:10px 0 0;padding:11px 14px;font-size:0.88rem;">
+              <div class="callout callout-tip" style="margin:14px 0 0;padding:14px 18px;font-size:1rem;">
                 <strong>Giải thích:</strong> ${q.explanationHtml}
                 ${q.tip ? `<div style="margin-top:5px;"><strong>Mẹo nhớ:</strong> ${q.tip}</div>` : ""}
               </div>
               ${prefs.showDisputeNotes && q.disputeNote ? `<div class="gdh-dispute-box"><strong>Lưu ý đối chiếu:</strong> ${q.disputeNote}</div>` : ""}
+              ${!isPreview && !ok && window.GDH_KNOWLEDGE ? window.GDH_KNOWLEDGE.renderReviewBoxHtml(q) : ""}
             </div>
           `;
         }).join("")}
       </div>
     `;
 
-    container.querySelector("#gr-back").addEventListener("click", () => { reset(); onExit(); });
-    container.querySelector("#gr-retake").addEventListener("click", () => start(container, exam, onExit));
+    container.querySelector("#gr-back").addEventListener("click", () => { reset(false); onExit(); });
+    container.querySelector("#gr-retake").addEventListener("click", () => start(container, exam, onExit, { fresh: true }));
+    const retryWrongBtn = container.querySelector("#gr-retry-wrong");
+    if (retryWrongBtn && wrongIdsInExam.length) {
+      retryWrongBtn.addEventListener("click", () => {
+        start(container, {
+          id: "retry-exam-wrong-" + Date.now(),
+          code: "Ôn Câu Sai",
+          year: exam.code || "Tổng hợp",
+          title: `Làm lại ${wrongIdsInExam.length} câu sai (${exam.code || exam.title})`,
+          subtitle: "Tập trung gỡ lỗi các câu làm sai hoặc bỏ trống từ đề vừa thi",
+          durationMin: Math.max(10, Math.min(45, Math.ceil(wrongIdsInExam.length * 1.2))),
+          isCustomMock: true,
+          questionIds: wrongIdsInExam
+        }, onExit, { fresh: true });
+      });
+    }
     container.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => {
       roomState.reviewFilter = b.dataset.rf;
       render(container, onExit);
     }));
   }
 
-  window.GDH_EXAM_ROOM = { start, reset };
+  window.GDH_EXAM_ROOM = { start, reset, getDraft, getLatestCustomDraft, clearDraft, clearAllDrafts };
 })();

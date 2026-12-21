@@ -32,12 +32,23 @@
     return THEMES.find((t) => t.id === norm) || THEMES[0];
   }
 
+  const SOUND_STYLES = [
+    { id: "marimba", name: "Mộc cầm ấm" },
+    { id: "crystal", name: "Chuông pha lê" },
+    { id: "piano",   name: "Piano dịu" },
+    { id: "bubble",  name: "Giọt nước" }
+  ];
+
   function defaultPrefs() {
     return {
       brandName: "GDH Studio",
       courseSubtitle: "Giáo dục học (4 tín chỉ) • ĐHSP TP.HCM",
       examDate: "",
       fontScale: 100,          // 95 | 100 | 108 | 115
+      correctSound: "marimba", // "marimba" | "crystal" | "piano" | "bubble"
+      musicTrack: "lofi_rain", // "lofi_rain" | "deep_ambient" | "kalimba_zen" | "alpha_focus" | "brown_rain"
+      musicVolume: 45,         // 0..100
+      autoMusicOnPomodoro: false,
       showDisputeNotes: true,
       showSourceBadges: true,
       shuffleExamOptions: false,
@@ -66,8 +77,12 @@
       arenaBestCombo: 0,
       unlockedBadges: [],
       wrongQuizMap: {},
+      wrongHistoryMap: {},
       remediatedCount: 0,
       mockExamsHistory: [],
+      chapterQuizState: {},
+      examDrafts: {},
+      selfStudyProgress: { stageBySec: {}, exStepsBySec: {}, checksBySec: {} },
       prefs: defaultPrefs(),
       daily: {
         date: todayStr(),
@@ -97,6 +112,26 @@
       merged.daily = Object.assign(defaultState().daily, parsed.daily || {});
       merged.prefs = Object.assign(defaultPrefs(), parsed.prefs || {});
       if (!merged.wrongQuizMap || typeof merged.wrongQuizMap !== "object") merged.wrongQuizMap = {};
+      if (!merged.wrongHistoryMap || typeof merged.wrongHistoryMap !== "object") merged.wrongHistoryMap = {};
+      // Backfill wrongHistoryMap from any existing wrongQuizMap entries
+      Object.keys(merged.wrongQuizMap).forEach((qid) => {
+        const w = merged.wrongQuizMap[qid];
+        if (w && !merged.wrongHistoryMap[qid]) {
+          merged.wrongHistoryMap[qid] = {
+            count: w.count || 1,
+            lastChosen: typeof w.lastChosen === "number" ? w.lastChosen : -1,
+            firstAt: w.at || new Date().toISOString(),
+            lastWrongAt: w.at || new Date().toISOString(),
+            fixedCount: 0,
+            status: "unfixed"
+          };
+        }
+      });
+      if (!merged.chapterQuizState || typeof merged.chapterQuizState !== "object") merged.chapterQuizState = {};
+      if (!merged.examDrafts || typeof merged.examDrafts !== "object") merged.examDrafts = {};
+      if (!merged.selfStudyProgress || typeof merged.selfStudyProgress !== "object") {
+        merged.selfStudyProgress = { stageBySec: {}, exStepsBySec: {}, checksBySec: {} };
+      }
       if (!Array.isArray(merged.mockExamsHistory)) merged.mockExamsHistory = [];
       if (!Array.isArray(merged.sectionsMastered)) merged.sectionsMastered = [];
       if (!Array.isArray(merged.situationsCompleted)) merged.situationsCompleted = [];
@@ -178,38 +213,98 @@
     });
   }
 
-  // Web Audio Synth (zero external assets)
+  // Web Audio Synth (zero external assets — warm acoustic envelope, click-free)
   let audioCtx = null;
-  function playTone(type) {
-    if (!state.soundEnabled) return;
+  let masterFilter = null;
+  function playTone(type, previewStyle) {
+    if (!state.soundEnabled && !previewStyle) return;
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      if (!audioCtx) audioCtx = new AudioCtx();
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+        masterFilter = audioCtx.createBiquadFilter();
+        masterFilter.type = "lowpass";
+        masterFilter.frequency.value = 2100;
+        masterFilter.Q.value = 0.6;
+        masterFilter.connect(audioCtx.destination);
+      }
       if (audioCtx.state === "suspended") audioCtx.resume();
       const now = audioCtx.currentTime;
-      const playNote = (freq, start, dur, wave, gainVal) => {
+      const outNode = masterFilter || audioCtx.destination;
+
+      // Smooth attack + natural exponential decay bell/marimba note (zero pop/click)
+      const playBell = (freq, start, dur, gainVal, overtoneMult, overtoneShare) => {
+        const peak = gainVal || 0.045;
+        const attack = Math.min(0.012, dur * 0.25);
+
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = wave || "sine";
+        osc.type = "sine";
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(gainVal || 0.06, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(peak, start + attack);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(outNode);
         osc.start(start);
-        osc.stop(start + dur);
+        osc.stop(start + dur + 0.02);
+
+        if (overtoneMult && overtoneShare) {
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          const dur2 = dur * 0.55;
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(freq * overtoneMult, start);
+          gain2.gain.setValueAtTime(0.0001, start);
+          gain2.gain.linearRampToValueAtTime(peak * overtoneShare, start + attack);
+          gain2.gain.exponentialRampToValueAtTime(0.0001, start + dur2);
+          osc2.connect(gain2);
+          gain2.connect(outNode);
+          osc2.start(start);
+          osc2.stop(start + dur2 + 0.02);
+        }
       };
+
       if (type === "correct") {
-        playNote(523.25, now, 0.11, "triangle", 0.08);
-        playNote(659.25, now + 0.07, 0.16, "triangle", 0.08);
+        const style = previewStyle || (state.prefs && state.prefs.correctSound) || "marimba";
+        if (style === "crystal") {
+          // Airy glass fifth: E5 -> B5
+          playBell(659.25, now, 0.26, 0.038, 2, 0.16);
+          playBell(987.77, now + 0.072, 0.42, 0.042, 2, 0.12);
+        } else if (style === "piano") {
+          // Soft rolled C-major warm chord: C5 -> E5 -> G5
+          playBell(523.25, now, 0.38, 0.034, 2, 0.10);
+          playBell(659.25, now + 0.045, 0.36, 0.032, 2, 0.09);
+          playBell(783.99, now + 0.090, 0.44, 0.038, 2, 0.08);
+        } else if (style === "bubble") {
+          // Minimal soft water-droplet pitch glide
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.095);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.145);
+          osc.connect(gain);
+          gain.connect(outNode);
+          osc.start(now);
+          osc.stop(now + 0.165);
+        } else {
+          // Default "marimba": Warm wooden chime D5 -> (F#5 + A5)
+          playBell(587.33, now, 0.24, 0.044, 2, 0.14);
+          playBell(739.99, now + 0.066, 0.32, 0.020, 0, 0);
+          playBell(880.00, now + 0.066, 0.38, 0.048, 2, 0.11);
+        }
       } else if (type === "wrong") {
-        playNote(220, now, 0.14, "sine", 0.05);
-        playNote(185, now + 0.09, 0.18, "sine", 0.05);
+        // Gentle muted low wood-tap (non-harsh, non-buzzy)
+        playBell(246.94, now, 0.15, 0.036, 0, 0);
+        playBell(207.65, now + 0.085, 0.21, 0.034, 0, 0);
       } else if (type === "levelup" || type === "victory") {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playNote(f, now + i * 0.08, 0.22, "triangle", 0.08));
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playBell(f, now + i * 0.075, 0.34, 0.042, 2, 0.12));
       } else if (type === "click") {
-        playNote(640, now, 0.04, "sine", 0.03);
+        playBell(580, now, 0.045, 0.022, 0, 0);
       }
     } catch (e) {}
   }
@@ -344,6 +439,7 @@
     if (state.quizzesCorrectIds.length >= 25) unlock("quiz_25");
     if (state.quizzesCorrectIds.length >= 100) unlock("quiz_100");
     if (state.quizzesCorrectIds.length >= 250) unlock("quiz_250");
+    if (state.quizzesCorrectIds.length >= 500) unlock("quiz_500");
     if (state.flashcardsMastered.length >= 20) unlock("fc_20");
     if (state.situationsCompleted.length >= 5) unlock("case_5");
     if (state.situationsCompleted.length >= 15) unlock("case_15");
@@ -430,9 +526,16 @@
     if (isCorrect) {
       playTone("correct");
       state.daily.daily_quiz_correct = (state.daily.daily_quiz_correct || 0) + 1;
+      const now = new Date().toISOString();
       if (state.wrongQuizMap[qId]) {
         delete state.wrongQuizMap[qId];
         state.remediatedCount = (state.remediatedCount || 0) + 1;
+      }
+      if (state.wrongHistoryMap && state.wrongHistoryMap[qId]) {
+        const h = state.wrongHistoryMap[qId];
+        h.status = "fixed";
+        h.fixedCount = (h.fixedCount || 0) + 1;
+        h.lastFixedAt = now;
       }
       if (!state.quizzesCorrectIds.includes(qId)) {
         state.quizzesCorrectIds.push(qId);
@@ -446,13 +549,40 @@
   }
 
   function recordMistake(qId, chosenIdx) {
+    const now = new Date().toISOString();
     const prev = state.wrongQuizMap[qId];
     state.wrongQuizMap[qId] = {
       count: (prev ? prev.count : 0) + 1,
       lastChosen: chosenIdx,
-      at: new Date().toISOString()
+      at: now
+    };
+    if (!state.wrongHistoryMap || typeof state.wrongHistoryMap !== "object") state.wrongHistoryMap = {};
+    const hPrev = state.wrongHistoryMap[qId];
+    state.wrongHistoryMap[qId] = {
+      count: (hPrev ? hPrev.count : 0) + 1,
+      lastChosen: chosenIdx,
+      firstAt: (hPrev && hPrev.firstAt) || now,
+      lastWrongAt: now,
+      fixedCount: (hPrev && hPrev.fixedCount) || 0,
+      lastFixedAt: (hPrev && hPrev.lastFixedAt) || "",
+      status: "unfixed"
     };
     saveState();
+  }
+
+  function getWrongHistoryMap() {
+    if (!state.wrongHistoryMap || typeof state.wrongHistoryMap !== "object") state.wrongHistoryMap = {};
+    return state.wrongHistoryMap;
+  }
+  function getEverWrongCount() {
+    return Object.keys(getWrongHistoryMap()).length;
+  }
+  function removeFromWrongHistory(qId) {
+    if (state.wrongHistoryMap && state.wrongHistoryMap[qId]) {
+      delete state.wrongHistoryMap[qId];
+      if (state.wrongQuizMap && state.wrongQuizMap[qId]) delete state.wrongQuizMap[qId];
+      saveState();
+    }
   }
 
   function toggleFlashcardMastered(fcId) {
@@ -601,6 +731,35 @@
     updateProfileUI();
   }
 
+  function getChapterQuizState() {
+    if (!state.chapterQuizState || typeof state.chapterQuizState !== "object") state.chapterQuizState = {};
+    return state.chapterQuizState;
+  }
+  function saveChapterQuizState(map) {
+    state.chapterQuizState = map && typeof map === "object" ? map : {};
+    saveState();
+  }
+  function getExamDrafts() {
+    if (!state.examDrafts || typeof state.examDrafts !== "object") state.examDrafts = {};
+    return state.examDrafts;
+  }
+  function saveExamDrafts(map) {
+    state.examDrafts = map && typeof map === "object" ? map : {};
+    saveState();
+  }
+  function getStudyProgress() {
+    if (!state.selfStudyProgress || typeof state.selfStudyProgress !== "object") {
+      state.selfStudyProgress = { stageBySec: {}, exStepsBySec: {}, checksBySec: {} };
+    }
+    return state.selfStudyProgress;
+  }
+  function saveStudyProgress(obj) {
+    state.selfStudyProgress = obj && typeof obj === "object"
+      ? obj
+      : { stageBySec: {}, exStepsBySec: {}, checksBySec: {} };
+    saveState();
+  }
+
   function resetProgress() {
     const theme = state.theme;
     const prefs = state.prefs;
@@ -628,6 +787,7 @@
     exportAllJson,
     importAllJson,
     getThemes: () => THEMES,
+    getSoundStyles: () => SOUND_STYLES,
     getThemeMeta: (id) => getThemeMeta(id || state.theme),
     setTheme,
     getConfig,
@@ -639,6 +799,15 @@
     toggleSound,
     addXP,
     getWrongCount: () => Object.keys(state.wrongQuizMap || {}).length,
+    getWrongHistoryMap,
+    getEverWrongCount,
+    removeFromWrongHistory,
+    getChapterQuizState,
+    saveChapterQuizState,
+    getExamDrafts,
+    saveExamDrafts,
+    getStudyProgress,
+    saveStudyProgress,
     recordSectionMastered,
     recordQuizAnswer,
     recordMistake,

@@ -162,6 +162,15 @@
               ${[15, 30, 45, 60].map((m) => `<option value="${m}" ${Number(prefs.defaultExamMinutes) === m ? "selected" : ""}>${m} phút</option>`).join("")}
             </select>
           </div>
+          <div class="gdh-field">
+            <label>Âm thanh khi làm đúng</label>
+            <div style="display:flex;gap:8px;">
+              <select class="form-input" id="pref-sound-style" style="flex:1;">
+                ${(gamify().getSoundStyles ? gamify().getSoundStyles() : [{ id: "marimba", name: "Mộc cầm ấm" }]).map((s) => `<option value="${s.id}" ${(prefs.correctSound || "marimba") === s.id ? "selected" : ""}>${escHtml(s.name)}</option>`).join("")}
+              </select>
+              <button type="button" class="btn btn-soft btn-sm" id="pref-sound-preview" style="flex-shrink:0;">${ico("volume", 14)} Nghe thử</button>
+            </div>
+          </div>
           <div class="gdh-field" style="display:flex;flex-direction:column;justify-content:center;gap:8px;padding-top:16px;">
             <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
               <input type="checkbox" id="pref-dispute" ${prefs.showDisputeNotes ? "checked" : ""} /> Hiện cảnh báo đối chiếu đáp án/pháp lý
@@ -183,6 +192,14 @@
           <label class="btn btn-outline" style="cursor:pointer;">${ico("upload", 15)} Nhập file JSON<input type="file" id="pref-import-file" accept="application/json" style="display:none;" /></label>
         </div>
       `;
+      const soundSel = body.querySelector("#pref-sound-style");
+      const soundPrev = body.querySelector("#pref-sound-preview");
+      if (soundSel) soundSel.addEventListener("change", () => {
+        gamify().playTone("correct", soundSel.value);
+      });
+      if (soundPrev && soundSel) soundPrev.addEventListener("click", () => {
+        gamify().playTone("correct", soundSel.value);
+      });
       body.querySelector("#pref-save-btn").addEventListener("click", () => {
         gamify().updatePrefs({
           brandName: body.querySelector("#pref-brand").value.trim() || "GDH Studio",
@@ -190,6 +207,7 @@
           examDate: body.querySelector("#pref-date").value,
           fontScale: Number(body.querySelector("#pref-font").value),
           defaultExamMinutes: Number(body.querySelector("#pref-dur").value),
+          correctSound: soundSel ? soundSel.value : (prefs.correctSound || "marimba"),
           showDisputeNotes: body.querySelector("#pref-dispute").checked,
           showSourceBadges: body.querySelector("#pref-source").checked,
           shuffleExamOptions: body.querySelector("#pref-shuffle").checked,
