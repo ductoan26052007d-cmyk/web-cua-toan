@@ -81,6 +81,8 @@
     arenaFeedback: null,
     fcChapterFilter: "all",
     fcCategoryFilter: "all",
+    fcRatingFilter: "all",      // "all" | "need_review" | "unseen" | "mastered"
+    fcShuffledIds: null,
     fcOnlyUnmastered: false,
     fcIndex: 0,
     fcFlipped: false,
@@ -123,6 +125,24 @@
       }
       if (opts.sectionIdx !== undefined) appState.theorySectionIdx = Number(opts.sectionIdx);
       if (opts.theorySubTab) appState.theorySubTab = opts.theorySubTab;
+      if (opts.quizId) {
+        const targetChId = Number(opts.chapterId) || appState.selectedChapterId || 1;
+        const chObj = (data().chapters || []).find((c) => c.id === targetChId);
+        const chQs = (data().quizzes && data().quizzes[targetChId]) || [];
+        if (chObj && chQs.length) {
+          const qs = ensureChapterQuizState(chObj, chQs);
+          const qIdx = chQs.findIndex((q) => q.id === opts.quizId);
+          if (qIdx !== -1) {
+            qs.filter = "all";
+            qs.secFilter = "all";
+            qs.search = "";
+            qs.currentIdx = qIdx;
+            qs.idxByFilter.all = qIdx;
+            appState.quizViewMode = "stepper";
+            saveChapterQuizState();
+          }
+        }
+      }
       if (opts.diagramTab) appState.diagramTab = opts.diagramTab;
       if (opts.examId !== undefined) appState.selectedExamId = opts.examId;
       if (opts.arenaSubTab) appState.arenaSubTab = opts.arenaSubTab;
@@ -220,6 +240,29 @@
     const nextCh = chapters.find((c) => !st.chaptersRead.includes(c.id)) || chapters[0];
     const wrongCnt = gamify().getWrongCount();
     const everWrongCnt = gamify().getEverWrongCount ? gamify().getEverWrongCount() : wrongCnt;
+    const starCnt = gamify().getBookmarkCount ? gamify().getBookmarkCount() : 0;
+    const dailyQuests = gamify().getDailyQuestsStatus ? gamify().getDailyQuestsStatus() : [];
+    const analytics = window.GDH_MASTERY && window.GDH_MASTERY.computeAnalytics ? window.GDH_MASTERY.computeAnalytics() : null;
+    const weakSecs = (analytics && analytics.weakestSections) || [];
+    const lastAct = gamify().getLastActivity ? gamify().getLastActivity() : null;
+
+    // Detect any active in-progress exam draft to prioritize in "Continue Where You Left Off"
+    let activeExamDraft = null;
+    if (window.GDH_EXAM_ROOM) {
+      const cd = window.GDH_EXAM_ROOM.getLatestCustomDraft ? window.GDH_EXAM_ROOM.getLatestCustomDraft() : null;
+      if (cd && cd.examMeta) {
+        activeExamDraft = { label: cd.examMeta.title, sub: `Đang làm dở ${cd.answeredCount || 0}/${cd.totalCount || 0} câu`, examTarget: cd.examMeta };
+      } else if (window.GDH_EXAM_ROOM.getDraft) {
+        for (const ex of (data().exams || [])) {
+          const d = window.GDH_EXAM_ROOM.getDraft(ex.id);
+          if (d) {
+            const cnt = d.answeredCount || Object.keys(d.answers || {}).length;
+            activeExamDraft = { label: `${ex.code}: ${ex.title}`, sub: `Đang làm dở ${cnt}/${(ex.questionIds || []).length} câu`, examTarget: ex.id };
+            break;
+          }
+        }
+      }
+    }
     const countdown = getCountdownText();
     const hdtn = data().reference && data().reference.hdtnRatios;
     const lv = hdtn ? (hdtn.levels.find((x) => x.id === appState.heroLevel) || hdtn.levels[2]) : null;
@@ -276,6 +319,20 @@
         </div>
       </section>
 
+      ${(activeExamDraft || lastAct) ? `
+        <section class="continue-study-banner">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+            <span class="continue-ico">${ico(activeExamDraft ? "exam" : "play", 18)}</span>
+            <div style="min-width:0;flex:1;">
+              <div class="continue-kicker">${activeExamDraft ? "Phòng thi đang làm dở • Tự động lưu" : "Học tiếp nơi đang dở"}</div>
+              <div class="continue-title">${escHtml(activeExamDraft ? activeExamDraft.label : lastAct.label)}</div>
+              <div class="muted-sm" style="font-size:0.8rem;">${escHtml(activeExamDraft ? activeExamDraft.sub : (lastAct.sublabel || ""))}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="home-continue-btn">${ico("play", 14)} Tiếp tục ngay</button>
+        </section>
+      ` : ""}
+
       <section>
         <div class="home-section-head">
           <h2>Tự học 6 Chương</h2>
@@ -312,20 +369,92 @@
         </div>
       </section>
 
+      <section class="grid-2" style="gap:16px;margin-top:4px;">
+        <div class="card" style="padding:18px 20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0;font-size:1.04rem;">${ico("flame", 16)} Nhiệm vụ Hằng ngày</h3>
+              <p class="muted-sm" style="margin:2px 0 0;font-size:0.8rem;">Duy trì nhịp ôn tập đều đặn mỗi ngày • Chuỗi <strong class="mono">${st.streak} ngày</strong></p>
+            </div>
+            <span class="tag accent mono">${dailyQuests.filter((q) => q.done).length}/${dailyQuests.length} xong</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            ${dailyQuests.map((dq) => {
+              const qPct = Math.round((dq.progress / Math.max(1, dq.target)) * 100);
+              return `
+                <div class="daily-quest-row ${dq.done ? "done" : ""}">
+                  <span class="dq-ico">${ico(dq.icon, 15)}</span>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.85rem;font-weight:600;">
+                      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(dq.title)}</span>
+                      <span class="mono muted-sm" style="font-size:0.75rem;">${dq.progress}/${dq.target}</span>
+                    </div>
+                    <div class="mini-progress-track" style="height:5px;margin-top:5px;">
+                      <div class="mini-progress-fill" style="width:${qPct}%;background:${dq.done ? "var(--success)" : "var(--accent)"};"></div>
+                    </div>
+                  </div>
+                  ${dq.claimed
+                    ? `<span class="tag success mono" style="font-size:0.7rem;">Đã nhận</span>`
+                    : dq.done
+                      ? `<button type="button" class="btn btn-primary btn-sm" data-claim-dq="${dq.id}" style="padding:4px 10px;font-size:0.75rem;">Nhận +${dq.xp} XP</button>`
+                      : `<span class="tag mono" style="font-size:0.7rem;">+${dq.xp} XP</span>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0;font-size:1.04rem;">${ico("compass", 16)} Gợi ý Mục Kiến thức Cần Ôn</h3>
+                <p class="muted-sm" style="margin:2px 0 0;font-size:0.8rem;">Tự động phân tích từ các câu bạn hay nhầm &amp; lộ trình chưa học</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="home-open-analytics" style="font-size:0.76rem;padding:4px 8px;">Xem Radar ${ico("chevronRight", 12)}</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${weakSecs.map((ws) => `
+                <div class="weak-sec-row">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px;">
+                      <span class="tag ${ws.unfixedCnt > 0 ? "danger" : ws.totalWrongHits > 0 ? "warning" : "accent"} mono" style="font-size:0.7rem;">Mục ${escHtml(ws.secId)}</span>
+                      <span class="muted-sm" style="font-size:0.74rem;">${ws.unfixedCnt > 0 ? `${ws.unfixedCnt} lỗi chưa gỡ` : ws.totalWrongHits > 0 ? `Từng sai ${ws.totalWrongHits} lần` : "Bài tiếp theo nên học"}</span>
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(ws.title)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-shrink:0;">
+                    <button type="button" class="btn btn-soft btn-sm" data-peek-ch="${ws.chId}" data-peek-sec="${escHtml(ws.secId)}" style="padding:4px 9px;font-size:0.75rem;">${ico("eye", 12)} Xem</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-goto-ch="${ws.chId}" data-goto-sec-idx="${ws.secIdx}" style="padding:4px 9px;font-size:0.75rem;">Học</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-color);gap:8px;flex-wrap:wrap;font-size:0.8rem;">
+            <span class="muted-sm">${ico("lock", 12)} Ra/vào phiên này: <strong class="mono">${window.GDH_FOCUS_LOCK ? window.GDH_FOCUS_LOCK.getSessionLeaves() : 0}</strong> lần • ${ico("starFill", 12)} Lưu Sao: <strong class="mono">${starCnt}</strong></span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="home-open-flock" style="padding:4px 10px;font-size:0.76rem;">${ico("lock", 13)} Khóa tập trung</button>
+              <button type="button" class="btn btn-soft btn-sm" id="home-open-cloze" style="padding:4px 10px;font-size:0.76rem;">${ico("keyboard", 13)} Điền khuyết</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="home-tools-row">
         <button class="home-tool-link" id="hub-mistakes">
           <span style="color:var(--danger);display:inline-flex;">${ico("alert", 18)}</span>
-          <span style="flex:1;">Làm lại câu từng sai</span>
-          <span class="mono muted-sm" style="font-size:0.78rem;">${wrongCnt ? `${wrongCnt}/${everWrongCnt}` : everWrongCnt}</span>
+          <span style="flex:1;">Câu từng sai &amp; Lưu sao</span>
+          <span class="mono muted-sm" style="font-size:0.78rem;">${wrongCnt ? `${wrongCnt}/${everWrongCnt}` : (everWrongCnt || starCnt)}</span>
+        </button>
+        <button class="home-tool-link" id="hub-cloze">
+          <span style="color:var(--accent);display:inline-flex;">${ico("layers", 18)}</span>
+          <span style="flex:1;">Điền khuyết Nhớ sâu</span>
+          <span class="muted">${ico("chevronRight", 15)}</span>
         </button>
         <button class="home-tool-link" id="hub-speed">
           <span style="color:var(--warning);display:inline-flex;">${ico("zap", 18)}</span>
           <span style="flex:1;">Đấu trường 60s</span>
-          <span class="muted">${ico("chevronRight", 15)}</span>
-        </button>
-        <button class="home-tool-link" id="hub-custom">
-          <span style="color:var(--accent);display:inline-flex;">${ico("settings", 18)}</span>
-          <span style="flex:1;">Tùy chỉnh &amp; Tự tạo đề</span>
           <span class="muted">${ico("chevronRight", 15)}</span>
         </button>
         <button class="home-tool-link" id="hub-pdf">
@@ -342,9 +471,28 @@
     main.querySelectorAll("[data-hl]").forEach((b) => b.addEventListener("click", () => { appState.heroLevel = b.dataset.hl; renderDashboard(main); }));
     const openHdtn = main.querySelector("#hero-open-hdtn");
     if (openHdtn) openHdtn.addEventListener("click", () => navigate("diagrams", { diagramTab: "hdtn" }));
+    const contBtn = main.querySelector("#home-continue-btn");
+    if (contBtn) contBtn.addEventListener("click", () => {
+      if (activeExamDraft) {
+        navigate("exams", { examId: activeExamDraft.examTarget });
+      } else if (lastAct && lastAct.routeView) {
+        navigate(lastAct.routeView, lastAct.routeOpts || {});
+      }
+    });
+    main.querySelectorAll("[data-claim-dq]").forEach((b) => b.addEventListener("click", () => {
+      if (gamify().claimDailyQuest && gamify().claimDailyQuest(b.dataset.claimDq)) {
+        renderDashboard(main);
+      }
+    }));
+    const openAna = main.querySelector("#home-open-analytics");
+    if (openAna) openAna.addEventListener("click", () => navigate("arena", { arenaSubTab: "badges" }));
+    const openCloze = main.querySelector("#home-open-cloze");
+    if (openCloze) openCloze.addEventListener("click", () => navigate("arena", { arenaSubTab: "cloze" }));
+    const openFlock = main.querySelector("#home-open-flock");
+    if (openFlock) openFlock.addEventListener("click", () => { if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.openModal(); });
     main.querySelector("#hub-mistakes").addEventListener("click", () => navigate("arena", { arenaSubTab: "mistakes" }));
+    main.querySelector("#hub-cloze").addEventListener("click", () => navigate("arena", { arenaSubTab: "cloze" }));
     main.querySelector("#hub-speed").addEventListener("click", () => navigate("arena", { arenaSubTab: "speed" }));
-    main.querySelector("#hub-custom").addEventListener("click", () => navigate("tools", { toolsSubTab: "customizer" }));
     main.querySelector("#hub-pdf").addEventListener("click", () => navigate("tools", { toolsSubTab: "cheatsheet" }));
   }
 
@@ -436,6 +584,8 @@
     if (!qs.answers || typeof qs.answers !== "object") qs.answers = {};
     if (!qs.idxByFilter || typeof qs.idxByFilter !== "object") qs.idxByFilter = {};
     if (!qs.filter) qs.filter = qs.onlyTraps ? "traps" : "all";
+    if (!qs.secFilter) qs.secFilter = "all";
+    if (typeof qs.search !== "string") qs.search = "";
 
     // One-time hydration from gdh_studio_state_v1 so previously solved questions immediately appear
     if (!qs._hydrated && gamify()) {
@@ -465,32 +615,73 @@
     return qs;
   }
 
+  function getFilteredChapterQuizzes(allQuizzes, qs) {
+    const qStr = (qs.search || "").trim().toLowerCase();
+    return allQuizzes.filter((q) => {
+      if (qs.filter === "traps" && !q.isTrapBank) return false;
+      if (qs.filter === "expanded" && !q.isExpandedBank) return false;
+      if (qs.filter === "starred" && !(gamify().isQuizBookmarked && gamify().isQuizBookmarked(q.id))) return false;
+      if (qs.secFilter && qs.secFilter !== "all" && window.GDH_KNOWLEDGE) {
+        const loc = window.GDH_KNOWLEDGE.resolveSection(q);
+        if (!loc || loc.sec.id !== qs.secFilter) return false;
+      }
+      if (qStr) {
+        const hay = [q.questionHtml, (q.options || []).join(" "), q.explanationHtml, q.source || ""].join(" ").toLowerCase();
+        if (!hay.includes(qStr)) return false;
+      }
+      return true;
+    });
+  }
+
   function renderChapterQuizHtml(ch, allQuizzes) {
     if (!allQuizzes.length) return `<div class="card"><p>Chưa có câu hỏi cho chương này.</p></div>`;
     const qs = ensureChapterQuizState(ch, allQuizzes);
     const trapCnt = allQuizzes.filter((q) => !!q.isTrapBank).length;
     const expCnt = allQuizzes.filter((q) => !!q.isExpandedBank).length;
-    const quizzes = qs.filter === "traps"
-      ? allQuizzes.filter((q) => !!q.isTrapBank)
-      : qs.filter === "expanded"
-        ? allQuizzes.filter((q) => !!q.isExpandedBank)
-        : allQuizzes;
+    const starCnt = allQuizzes.filter((q) => gamify().isQuizBookmarked && gamify().isQuizBookmarked(q.id)).length;
+    const quizzes = getFilteredChapterQuizzes(allQuizzes, qs);
     const answeredCnt = quizzes.filter((q) => qs.answers[q.id] !== undefined).length;
     let okCnt = 0;
     quizzes.forEach((q) => { if (qs.answers[q.id] === q.correctIndex) okCnt++; });
     const letters = ["A", "B", "C", "D", "E"];
     const diffMap = { easy: ["Cơ bản", "success"], medium: ["Vận dụng", "warning"], hard: ["Đánh đố • Vận dụng", "danger"] };
-    const filterTabsHtml = (expCnt || trapCnt) ? `
+    const filterTabsHtml = `
       <div class="seg-tabs" style="padding:3px;">
         <button class="seg-tab ${qs.filter === "all" ? "active" : ""}" data-qfilter="all" style="padding:4px 10px;font-size:0.78rem;">Tất cả (${allQuizzes.length})</button>
         ${expCnt ? `<button class="seg-tab ${qs.filter === "expanded" ? "active" : ""}" data-qfilter="expanded" style="padding:4px 10px;font-size:0.78rem;">Mở rộng mới (${expCnt})</button>` : ""}
         ${trapCnt ? `<button class="seg-tab ${qs.filter === "traps" ? "active" : ""}" data-qfilter="traps" style="padding:4px 10px;font-size:0.78rem;">Đánh đố (${trapCnt})</button>` : ""}
+        <button class="seg-tab ${qs.filter === "starred" ? "active" : ""}" data-qfilter="starred" style="padding:4px 10px;font-size:0.78rem;">${ico("starFill", 12)} Đã lưu (${starCnt})</button>
       </div>
-    ` : "";
+    `;
+    const subFilterBarHtml = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+        <select id="q-sec-filter" class="form-input" style="width:auto;padding:6px 10px;font-size:0.84rem;">
+          <option value="all" ${qs.secFilter === "all" ? "selected" : ""}>Mọi mục của ${escHtml(ch.code)}</option>
+          ${(ch.sections || []).map((s) => `<option value="${escHtml(s.id)}" ${qs.secFilter === s.id ? "selected" : ""}>Mục ${escHtml(s.id)}: ${escHtml(s.title.replace(/^\d+\.\d+\.\s*/, ""))}</option>`).join("")}
+        </select>
+        <input type="text" id="q-kw-search" class="form-input" placeholder="Tìm nhanh từ khóa trong ${escHtml(ch.code)}..." value="${escHtml(qs.search || "")}" style="flex:1;min-width:200px;padding:6px 12px;font-size:0.85rem;" />
+        ${(qs.filter !== "all" || qs.secFilter !== "all" || (qs.search || "").trim()) ? `<button type="button" class="btn btn-ghost btn-sm" id="q-clear-filters">${ico("x", 13)} Bỏ lọc</button>` : ""}
+      </div>
+    `;
+
+    if (!quizzes.length) {
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div class="muted-sm">Không tìm thấy câu hỏi khớp bộ lọc hiện tại.</div>
+          ${filterTabsHtml}
+        </div>
+        ${subFilterBarHtml}
+        <div class="card" style="text-align:center;padding:34px 20px;">
+          <h3 style="margin:0 0 8px;">Chưa có câu hỏi nào trong mục lọc này</h3>
+          <p class="muted-sm" style="margin:0 0 14px;">${qs.filter === "starred" ? "Hãy bấm nút Lưu sao ở góc trên câu hỏi bất kỳ để gom câu khó vào đây." : "Thử chọn mục khác hoặc xóa từ khóa tìm kiếm."}</p>
+          <button type="button" class="btn btn-primary btn-sm" id="q-clear-filters-empty">Xem lại tất cả ${allQuizzes.length} câu</button>
+        </div>
+      `;
+    }
 
     if (appState.quizViewMode === "list") {
       return `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
           <div class="muted-sm">Tiến độ: <strong class="mono">${answeredCnt}/${quizzes.length}</strong> • Đúng: <strong class="mono" style="color:var(--success);">${okCnt}</strong> ${answeredCnt > 0 ? `• <span style="color:var(--success);font-weight:600;">Đã lưu tự động</span>` : ""}</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             ${filterTabsHtml}
@@ -498,19 +689,21 @@
             <button class="btn btn-outline btn-sm" id="q-reset">${ico("rotate", 14)} Làm lại</button>
           </div>
         </div>
+        ${subFilterBarHtml}
         ${quizzes.map((q, i) => renderQuizCardHtml(q, i, quizzes.length, qs.answers[q.id], letters, diffMap)).join("")}
       `;
     }
 
-    const rawIdx = qs.idxByFilter[qs.filter] !== undefined ? qs.idxByFilter[qs.filter] : (qs.currentIdx || 0);
+    const filterKey = `${qs.filter}__${qs.secFilter || "all"}`;
+    const rawIdx = qs.idxByFilter[filterKey] !== undefined ? qs.idxByFilter[filterKey] : (qs.idxByFilter[qs.filter] !== undefined ? qs.idxByFilter[qs.filter] : (qs.currentIdx || 0));
     const cur = Math.min(Math.max(0, rawIdx), Math.max(0, quizzes.length - 1));
     qs.currentIdx = cur;
-    qs.idxByFilter[qs.filter] = cur;
+    qs.idxByFilter[filterKey] = cur;
     const q = quizzes[cur];
     const chosen = qs.answers[q.id];
     return `
       <div class="quiz-stage">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
           <div style="font-size:0.95rem;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span>Câu <span class="mono">${cur + 1}/${quizzes.length}</span> • Đúng <strong class="mono" style="color:var(--success);">${okCnt}</strong>/${answeredCnt}</span>
             ${answeredCnt > 0 ? `<span class="tag success" style="font-size:0.74rem;padding:2px 8px;">Đã tự động lưu</span>` : ""}
@@ -521,6 +714,7 @@
             <button class="btn btn-ghost btn-sm" id="q-reset">${ico("rotate", 14)} Làm lại</button>
           </div>
         </div>
+        ${subFilterBarHtml}
         <div class="quiz-segments" style="max-height:48px;overflow-y:auto;padding:2px 0;">
           ${quizzes.map((item, i) => {
             const ans = qs.answers[item.id];
@@ -532,7 +726,7 @@
         ${renderQuizCardHtml(q, cur, quizzes.length, chosen, letters, diffMap)}
         <div class="quiz-nav-bar">
           <button class="btn btn-outline" id="q-prev" ${cur === 0 ? "disabled style='opacity:0.45;'" : ""}>${ico("chevronLeft", 16)} Câu trước</button>
-          <span class="muted-sm hide-md" style="font-size:0.88rem;">Phím tắt: <kbd class="kbd-hint">1</kbd>–<kbd class="kbd-hint">4</kbd> chọn • <kbd class="kbd-hint">Enter</kbd> tiếp</span>
+          <span class="muted-sm hide-md" style="font-size:0.88rem;">Phím tắt: <kbd class="kbd-hint">1</kbd>–<kbd class="kbd-hint">4</kbd> chọn • <kbd class="kbd-hint">←</kbd>/<kbd class="kbd-hint">→</kbd> chuyển • <kbd class="kbd-hint">S</kbd> sao</span>
           <button class="btn ${chosen !== undefined ? "btn-primary" : "btn-outline"}" id="q-next" ${cur === quizzes.length - 1 ? "disabled style='opacity:0.45;'" : ""}>Câu tiếp ${ico("chevronRight", 16)}</button>
         </div>
       </div>
@@ -543,15 +737,20 @@
     const isAns = chosen !== undefined;
     const prefs = gamify().getPrefs();
     const [dLbl, dCls] = diffMap[q.difficulty] || ["Ôn tập", "accent"];
+    const loc = window.GDH_KNOWLEDGE ? window.GDH_KNOWLEDGE.resolveSection(q) : null;
     return `
       <div class="card quiz-main-card" style="margin-bottom:16px;">
         <div class="quiz-card-head">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span class="tag accent mono">Câu ${idx + 1}/${total}</span>
+            ${loc ? `<span class="tag">Mục ${escHtml(loc.sec.id)}</span>` : ""}
             ${prefs.showSourceBadges && q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
             ${q.disputeNote && prefs.showDisputeNotes ? `<span class="tag warning">Có đính chính</span>` : ""}
           </div>
-          <span class="tag ${dCls}">${dLbl}</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            ${window.GDH_KNOWLEDGE && window.GDH_KNOWLEDGE.renderBookmarkBtnHtml ? window.GDH_KNOWLEDGE.renderBookmarkBtnHtml(q.id, true) : ""}
+            <span class="tag ${dCls}">${dLbl}</span>
+          </div>
         </div>
         <div class="quiz-q-stem">${q.questionHtml}</div>
         <div>
@@ -583,14 +782,12 @@
   function bindChapterQuizEvents(main, ch, allQuizzes) {
     const key = String(ch.id);
     const qs = ensureChapterQuizState(ch, allQuizzes);
-    const quizzes = qs.filter === "traps"
-      ? allQuizzes.filter((q) => !!q.isTrapBank)
-      : qs.filter === "expanded"
-        ? allQuizzes.filter((q) => !!q.isExpandedBank)
-        : allQuizzes;
+    const quizzes = getFilteredChapterQuizzes(allQuizzes, qs);
+    const filterKey = `${qs.filter}__${qs.secFilter || "all"}`;
     const setCur = (idx) => {
       qs.currentIdx = idx;
       qs.idxByFilter[qs.filter] = idx;
+      qs.idxByFilter[filterKey] = idx;
       saveChapterQuizState();
     };
     main.querySelectorAll(".quiz-option").forEach((b) => b.addEventListener("click", () => {
@@ -600,6 +797,15 @@
       qs.answers[q.id] = oi;
       setCur(qi);
       gamify().recordQuizAnswer(q.id, oi === q.correctIndex, oi);
+      if (gamify().recordLastActivity) {
+        gamify().recordLastActivity({
+          type: "quiz",
+          label: `Trắc nghiệm ${ch.code}: ${ch.shortTitle || ch.title}`,
+          sublabel: `Đã làm ${Object.keys(qs.answers).length}/${allQuizzes.length} câu`,
+          routeView: "theory",
+          routeOpts: { chapterId: ch.id, theorySubTab: "quiz" }
+        });
+      }
       renderCurrentView();
     }));
     main.querySelectorAll("[data-jump-q]").forEach((b) => b.addEventListener("click", () => { setCur(Number(b.dataset.jumpQ)); renderCurrentView(); }));
@@ -609,26 +815,55 @@
     main.querySelectorAll("[data-qfilter]").forEach((b) => b.addEventListener("click", () => {
       const nextFilter = b.dataset.qfilter;
       qs.filter = nextFilter;
-      const savedIdx = qs.idxByFilter[nextFilter];
+      const nextKey = `${nextFilter}__${qs.secFilter || "all"}`;
+      const savedIdx = qs.idxByFilter[nextKey];
       if (savedIdx !== undefined) {
         qs.currentIdx = savedIdx;
       } else {
-        const sub = nextFilter === "traps"
-          ? allQuizzes.filter((q) => !!q.isTrapBank)
-          : nextFilter === "expanded"
-            ? allQuizzes.filter((q) => !!q.isExpandedBank)
-            : allQuizzes;
+        const sub = getFilteredChapterQuizzes(allQuizzes, qs);
         const firstOpen = sub.findIndex((q) => qs.answers[q.id] === undefined);
         qs.currentIdx = firstOpen >= 0 ? firstOpen : 0;
-        qs.idxByFilter[nextFilter] = qs.currentIdx;
+        qs.idxByFilter[nextKey] = qs.currentIdx;
       }
       saveChapterQuizState();
       renderCurrentView();
     }));
-    main.querySelector("#q-toggle-mode").addEventListener("click", () => { appState.quizViewMode = appState.quizViewMode === "stepper" ? "list" : "stepper"; renderCurrentView(); });
-    main.querySelector("#q-reset").addEventListener("click", () => {
+    const secSel = main.querySelector("#q-sec-filter");
+    if (secSel) secSel.addEventListener("change", (e) => {
+      qs.secFilter = e.target.value;
+      qs.currentIdx = 0;
+      saveChapterQuizState();
+      renderCurrentView();
+    });
+    const kwInp = main.querySelector("#q-kw-search");
+    if (kwInp) kwInp.addEventListener("input", (e) => {
+      const pos = e.target.selectionStart;
+      qs.search = e.target.value;
+      qs.currentIdx = 0;
+      saveChapterQuizState();
+      renderCurrentView();
+      const afterInp = main.querySelector("#q-kw-search");
+      if (afterInp) {
+        afterInp.focus();
+        try { afterInp.setSelectionRange(pos, pos); } catch (err) {}
+      }
+    });
+    [main.querySelector("#q-clear-filters"), main.querySelector("#q-clear-filters-empty")].forEach((btn) => {
+      if (btn) btn.addEventListener("click", () => {
+        qs.filter = "all";
+        qs.secFilter = "all";
+        qs.search = "";
+        qs.currentIdx = 0;
+        saveChapterQuizState();
+        renderCurrentView();
+      });
+    });
+    const togMode = main.querySelector("#q-toggle-mode");
+    if (togMode) togMode.addEventListener("click", () => { appState.quizViewMode = appState.quizViewMode === "stepper" ? "list" : "stepper"; renderCurrentView(); });
+    const resetBtn = main.querySelector("#q-reset");
+    if (resetBtn) resetBtn.addEventListener("click", () => {
       if (Object.keys(qs.answers || {}).length > 0 && !confirm("Làm lại toàn bộ câu hỏi của chương này từ đầu?")) return;
-      appState.chapterQuizState[key] = { currentIdx: 0, answers: {}, filter: qs.filter, idxByFilter: { all: 0, expanded: 0, traps: 0 }, _hydrated: true };
+      appState.chapterQuizState[key] = { currentIdx: 0, answers: {}, filter: qs.filter, secFilter: qs.secFilter, search: qs.search, idxByFilter: { all: 0, expanded: 0, traps: 0 }, _hydrated: true };
       saveChapterQuizState();
       renderCurrentView();
     });
@@ -918,15 +1153,17 @@
   function renderArenaView(main) {
     const wrongCnt = gamify().getWrongCount();
     const everWrongCnt = gamify().getEverWrongCount ? gamify().getEverWrongCount() : wrongCnt;
+    const clozeCnt = window.GDH_RECALL && window.GDH_RECALL.getCount ? window.GDH_RECALL.getCount() : 40;
     main.innerHTML = `
       ${renderPracticeHubBar("arena")}
       <div class="page-head" style="margin-bottom:18px;">
-        <h1 class="page-title">Luyện tập &amp; Tiến độ</h1>
+        <h1 class="page-title">Luyện tập &amp; Ghi nhớ Chủ động</h1>
         <div class="seg-tabs">
           <button class="seg-tab ${appState.arenaSubTab === "speed" ? "active" : ""}" data-atab="speed">${ico("zap", 14)} Đấu trường 60s</button>
-          <button class="seg-tab ${appState.arenaSubTab === "mistakes" ? "active" : ""}" data-atab="mistakes">${ico("alert", 14)} Câu từng sai ${everWrongCnt ? `<span class="tag ${wrongCnt ? "danger" : "accent"} mono" style="padding:0 5px;font-size:0.7rem;">${wrongCnt ? `${wrongCnt}/${everWrongCnt}` : everWrongCnt}</span>` : ""}</button>
-          <button class="seg-tab ${appState.arenaSubTab === "flashcards" ? "active" : ""}" data-atab="flashcards">${ico("layers", 14)} Flashcards</button>
-          <button class="seg-tab ${appState.arenaSubTab === "badges" ? "active" : ""}" data-atab="badges">${ico("activity", 14)} Radar &amp; Huy hiệu</button>
+          <button class="seg-tab ${appState.arenaSubTab === "mistakes" ? "active" : ""}" data-atab="mistakes">${ico("alert", 14)} Câu từng sai &amp; Sao ${everWrongCnt ? `<span class="tag ${wrongCnt ? "danger" : "accent"} mono" style="padding:0 5px;font-size:0.7rem;">${wrongCnt ? `${wrongCnt}/${everWrongCnt}` : everWrongCnt}</span>` : ""}</button>
+          <button class="seg-tab ${appState.arenaSubTab === "cloze" ? "active" : ""}" data-atab="cloze">${ico("keyboard", 14)} Điền khuyết (${clozeCnt})</button>
+          <button class="seg-tab ${appState.arenaSubTab === "flashcards" ? "active" : ""}" data-atab="flashcards">${ico("layers", 14)} Flashcards 3 mức</button>
+          <button class="seg-tab ${appState.arenaSubTab === "badges" ? "active" : ""}" data-atab="badges">${ico("activity", 14)} Thống kê &amp; Huy hiệu</button>
         </div>
       </div>
       <div id="arena-body"></div>
@@ -941,6 +1178,7 @@
     const body = main.querySelector("#arena-body");
     if (appState.arenaSubTab === "speed") renderSpeedArena(body);
     else if (appState.arenaSubTab === "mistakes" && window.GDH_MASTERY) window.GDH_MASTERY.renderMistakeNotebook(body);
+    else if (appState.arenaSubTab === "cloze" && window.GDH_RECALL) window.GDH_RECALL.render(body);
     else if (appState.arenaSubTab === "flashcards") renderFlashcards(body);
     else renderBadgesShowcase(body);
   }
@@ -1091,19 +1329,34 @@
   }
 
   function renderFlashcards(container) {
-    const all = data().flashcards || [];
+    const allRaw = data().flashcards || [];
+    const all = Array.isArray(appState.fcShuffledIds)
+      ? appState.fcShuffledIds.map((id) => allRaw.find((f) => f.id === id)).filter(Boolean)
+      : allRaw;
     const mastered = gamify().getState().flashcardsMastered || [];
-    const cats = [...new Set(all.map((f) => f.category))];
+    const getLv = (id) => (gamify().getFlashcardRating ? gamify().getFlashcardRating(id) : (mastered.includes(id) ? 3 : 0));
+    const cats = [...new Set(allRaw.map((f) => f.category))];
+    const needReviewCnt = allRaw.filter((f) => { const lv = getLv(f.id); return lv === 1 || lv === 2; }).length;
+
     const filtered = all.filter((c) => {
       if (appState.fcChapterFilter !== "all" && String(c.chapterId) !== appState.fcChapterFilter) return false;
       if (appState.fcCategoryFilter !== "all" && c.category !== appState.fcCategoryFilter) return false;
-      if (appState.fcOnlyUnmastered && mastered.includes(c.id)) return false;
+      const lv = getLv(c.id);
+      if (appState.fcRatingFilter === "need_review" && !(lv === 1 || lv === 2)) return false;
+      if (appState.fcRatingFilter === "unseen" && lv !== 0) return false;
+      if (appState.fcRatingFilter === "mastered" && lv !== 3) return false;
       return true;
     });
     if (appState.fcIndex >= filtered.length) appState.fcIndex = 0;
     const card = filtered[appState.fcIndex];
-    const isMastered = card && mastered.includes(card.id);
-    const pct = Math.round((mastered.length / Math.max(1, all.length)) * 100);
+    const cardLv = card ? getLv(card.id) : 0;
+    const pct = Math.round((mastered.length / Math.max(1, allRaw.length)) * 100);
+    const lvMeta = {
+      0: ["Chưa đánh giá", ""],
+      1: ["Chưa nhớ • Ôn lại", "danger"],
+      2: ["Hơi nhớ • Củng cố", "warning"],
+      3: ["Đã nhớ kỹ", "success"]
+    }[cardLv] || ["Chưa đánh giá", ""];
 
     container.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px;">
@@ -1116,53 +1369,76 @@
             <option value="all">Mọi nhóm thẻ</option>
             ${cats.map((c) => `<option value="${escHtml(c)}" ${appState.fcCategoryFilter === c ? "selected" : ""}>${escHtml(c)}</option>`).join("")}
           </select>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;">
-            <input type="checkbox" id="fc-unm" ${appState.fcOnlyUnmastered ? "checked" : ""} /> Chưa thuộc
-          </label>
+          <select id="fc-rating" class="form-input" style="width:auto;">
+            <option value="all" ${appState.fcRatingFilter === "all" ? "selected" : ""}>Mọi mức độ nhớ (${allRaw.length})</option>
+            <option value="need_review" ${appState.fcRatingFilter === "need_review" ? "selected" : ""}>Cần ôn lại: Chưa &amp; Hơi nhớ (${needReviewCnt})</option>
+            <option value="unseen" ${appState.fcRatingFilter === "unseen" ? "selected" : ""}>Chưa đánh giá lần nào</option>
+            <option value="mastered" ${appState.fcRatingFilter === "mastered" ? "selected" : ""}>Đã nhớ kỹ (${mastered.length})</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="fc-shuffle">${ico("shuffle", 13)} Trộn thẻ</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="mini-progress-track" style="width:110px;margin:0;"><div class="mini-progress-fill" style="width:${pct}%;background:var(--success);"></div></div>
-          <span class="mono muted-sm" style="font-weight:700;">${mastered.length}/${all.length} thuộc</span>
+          <span class="mono muted-sm" style="font-weight:700;">${mastered.length}/${allRaw.length} nhớ kỹ</span>
         </div>
       </div>
 
       ${!card ? `
         <div class="card" style="text-align:center;padding:42px;max-width:520px;margin:0 auto;">
           <h3>Không còn thẻ trong bộ lọc này</h3>
-          <button class="btn btn-primary btn-sm" id="fc-clear" style="margin-top:12px;">Hiện tất cả</button>
+          <button class="btn btn-primary btn-sm" id="fc-clear" style="margin-top:12px;">Hiện tất cả thẻ</button>
         </div>
       ` : `
         <div class="flashcard-stage">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
             <span class="mono muted-sm" style="font-weight:700;">THẺ ${appState.fcIndex + 1} / ${filtered.length}</span>
-            <div style="display:flex;gap:6px;"><span class="tag">Ch.${card.chapterId}</span><span class="tag accent">${escHtml(card.category)}</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag ${lvMeta[1]}">${lvMeta[0]}</span>
+              <span class="tag">Ch.${card.chapterId}</span>
+              <span class="tag accent">${escHtml(card.category)}</span>
+            </div>
           </div>
           <div class="flashcard-3d ${appState.fcFlipped ? "flipped" : ""}" id="fc-3d">
             <div class="flashcard-face flashcard-front">
-              <div class="muted-sm" style="margin-bottom:12px;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;">Mặt trước • Nhấn hoặc Space để lật</div>
-              <div style="font-size:1.14rem;font-weight:700;line-height:1.52;">${card.frontHtml}</div>
+              <div class="muted-sm" style="margin-bottom:12px;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;">Mặt trước • Nhấn hoặc Space để lật xem đáp án</div>
+              <div style="font-size:1.18rem;font-weight:700;line-height:1.54;">${card.frontHtml}</div>
             </div>
             <div class="flashcard-face flashcard-back">
-              <div style="margin-bottom:10px;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;">Mặt sau • Đáp án &amp; Ghi nhớ</div>
-              <div style="font-size:0.98rem;line-height:1.6;">${card.backHtml}</div>
+              <div style="margin-bottom:10px;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;">Mặt sau • Đánh giá mức nhớ bên dưới (1 – 2 – 3)</div>
+              <div style="font-size:1.02rem;line-height:1.62;">${card.backHtml}</div>
             </div>
           </div>
-          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;">
-            <button class="btn btn-outline" id="fc-prev">${ico("chevronLeft", 15)} Trước</button>
-            <button class="btn btn-soft" id="fc-flip">${ico("rotate", 15)} Lật thẻ</button>
-            <button class="btn ${isMastered ? "btn-success" : "btn-primary"}" id="fc-master">${ico("checkCircle", 15)} ${isMastered ? "Đã thuộc" : "Đã thuộc (+8 XP)"}</button>
-            <button class="btn btn-outline" id="fc-next">Tiếp ${ico("chevronRight", 15)}</button>
+
+          <div class="fc-srs-bar">
+            <button type="button" class="btn btn-outline btn-sm" id="fc-prev">${ico("chevronLeft", 15)} Trước</button>
+            <button type="button" class="btn btn-soft btn-sm" id="fc-flip">${ico("rotate", 14)} Lật thẻ</button>
+            <button type="button" class="fc-rate-btn lv1 ${cardLv === 1 ? "active" : ""}" data-fc-rate="1"><span class="mono">1</span> Chưa nhớ</button>
+            <button type="button" class="fc-rate-btn lv2 ${cardLv === 2 ? "active" : ""}" data-fc-rate="2"><span class="mono">2</span> Hơi nhớ</button>
+            <button type="button" class="fc-rate-btn lv3 ${cardLv === 3 ? "active" : ""}" data-fc-rate="3"><span class="mono">3</span> Nhớ kỹ (+8 XP)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="fc-next">Tiếp ${ico("chevronRight", 15)}</button>
           </div>
-          <div class="muted-sm hide-md" style="text-align:center;margin-top:10px;font-size:0.78rem;">Phím tắt: <kbd class="kbd-hint">Space</kbd> lật • <kbd class="kbd-hint">←</kbd> <kbd class="kbd-hint">→</kbd> chuyển • <kbd class="kbd-hint">M</kbd> thuộc</div>
+          <div class="muted-sm hide-md" style="text-align:center;margin-top:10px;font-size:0.78rem;">Phím tắt: <kbd class="kbd-hint">Space</kbd> lật • <kbd class="kbd-hint">1</kbd> Chưa nhớ • <kbd class="kbd-hint">2</kbd> Hơi nhớ • <kbd class="kbd-hint">3</kbd> Nhớ kỹ • <kbd class="kbd-hint">←</kbd>/<kbd class="kbd-hint">→</kbd> chuyển</div>
         </div>
       `}
     `;
 
     container.querySelector("#fc-ch").addEventListener("change", (e) => { appState.fcChapterFilter = e.target.value; appState.fcIndex = 0; appState.fcFlipped = false; renderCurrentView(); });
     container.querySelector("#fc-cat").addEventListener("change", (e) => { appState.fcCategoryFilter = e.target.value; appState.fcIndex = 0; appState.fcFlipped = false; renderCurrentView(); });
-    container.querySelector("#fc-unm").addEventListener("change", (e) => { appState.fcOnlyUnmastered = e.target.checked; appState.fcIndex = 0; appState.fcFlipped = false; renderCurrentView(); });
+    container.querySelector("#fc-rating").addEventListener("change", (e) => { appState.fcRatingFilter = e.target.value; appState.fcIndex = 0; appState.fcFlipped = false; renderCurrentView(); });
+    container.querySelector("#fc-shuffle").addEventListener("click", () => {
+      const ids = allRaw.map((f) => f.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      appState.fcShuffledIds = ids;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      gamify().playTone("click");
+      renderCurrentView();
+    });
     const clr = container.querySelector("#fc-clear");
-    if (clr) clr.addEventListener("click", () => { appState.fcChapterFilter = "all"; appState.fcCategoryFilter = "all"; appState.fcOnlyUnmastered = false; renderCurrentView(); });
+    if (clr) clr.addEventListener("click", () => { appState.fcChapterFilter = "all"; appState.fcCategoryFilter = "all"; appState.fcRatingFilter = "all"; renderCurrentView(); });
 
     if (card) {
       const flip = () => { appState.fcFlipped = !appState.fcFlipped; document.getElementById("fc-3d")?.classList.toggle("flipped", appState.fcFlipped); gamify().playTone("click"); };
@@ -1170,7 +1446,14 @@
       container.querySelector("#fc-flip").addEventListener("click", flip);
       container.querySelector("#fc-prev").addEventListener("click", () => { appState.fcIndex = (appState.fcIndex - 1 + filtered.length) % filtered.length; appState.fcFlipped = false; renderCurrentView(); });
       container.querySelector("#fc-next").addEventListener("click", () => { appState.fcIndex = (appState.fcIndex + 1) % filtered.length; appState.fcFlipped = false; renderCurrentView(); });
-      container.querySelector("#fc-master").addEventListener("click", () => { gamify().toggleFlashcardMastered(card.id); renderCurrentView(); });
+      container.querySelectorAll("[data-fc-rate]").forEach((b) => b.addEventListener("click", () => {
+        const lv = Number(b.dataset.fcRate);
+        if (gamify().rateFlashcard) gamify().rateFlashcard(card.id, lv);
+        else if (lv === 3) gamify().toggleFlashcardMastered(card.id);
+        appState.fcFlipped = false;
+        if (filtered.length > 1) appState.fcIndex = (appState.fcIndex + 1) % filtered.length;
+        renderCurrentView();
+      }));
     }
   }
 
@@ -1179,21 +1462,24 @@
     const cfg = gamify().getConfig();
     const rank = gamify().getRankInfo();
     container.innerHTML = `
-      <div class="bento-5-7" style="margin:0 0 22px;align-items:start;">
+      <div class="bento-5-7" style="margin:0 0 18px;align-items:start;">
         <div id="radar-slot"></div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-            <div>
-              <h3 style="margin:0;">Lv.${rank.current.level} — ${rank.current.name}</h3>
-              <p class="muted-sm" style="margin:3px 0 0;">Tổng XP: <strong class="mono">${st.xp}</strong> • Chuỗi: <strong class="mono">${st.streak} ngày</strong> • Huy hiệu: <strong class="mono">${st.unlockedBadges.length}/${cfg.badges.length}</strong></p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div id="exam-history-slot"></div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;">Lv.${rank.current.level} — ${rank.current.name}</h3>
+                <p class="muted-sm" style="margin:3px 0 0;">Tổng XP: <strong class="mono">${st.xp}</strong> • Chuỗi: <strong class="mono">${st.streak} ngày</strong> • Huy hiệu: <strong class="mono">${st.unlockedBadges.length}/${cfg.badges.length}</strong></p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="reset-progress-btn">${ico("rotate", 14)} Đặt lại</button>
             </div>
-            <button class="btn btn-outline btn-sm" id="reset-progress-btn">${ico("rotate", 14)} Đặt lại</button>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
-            ${cfg.ranks.map((r) => {
-              const ok = st.xp >= r.minXp;
-              return `<div class="card-subtle" style="padding:11px;border-color:${ok ? "var(--accent)" : "var(--border-color)"};opacity:${ok ? 1 : 0.5};"><div class="mono" style="font-size:0.72rem;font-weight:700;color:${ok ? "var(--accent)" : "var(--text-muted)"};">LV.${r.level}</div><div style="font-weight:700;font-size:0.84rem;">${r.name}</div><div class="mono muted-sm" style="font-size:0.72rem;">${r.minXp} XP</div></div>`;
-            }).join("")}
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
+              ${cfg.ranks.map((r) => {
+                const ok = st.xp >= r.minXp;
+                return `<div class="card-subtle" style="padding:11px;border-color:${ok ? "var(--accent)" : "var(--border-color)"};opacity:${ok ? 1 : 0.5};"><div class="mono" style="font-size:0.72rem;font-weight:700;color:${ok ? "var(--accent)" : "var(--text-muted)"};">LV.${r.level}</div><div style="font-weight:700;font-size:0.84rem;">${r.name}</div><div class="mono muted-sm" style="font-size:0.72rem;">${r.minXp} XP</div></div>`;
+              }).join("")}
+            </div>
           </div>
         </div>
       </div>
@@ -1205,7 +1491,12 @@
         }).join("")}
       </div>
     `;
-    if (window.GDH_MASTERY) window.GDH_MASTERY.renderRadarCard(container.querySelector("#radar-slot"));
+    if (window.GDH_MASTERY) {
+      window.GDH_MASTERY.renderRadarCard(container.querySelector("#radar-slot"));
+      if (window.GDH_MASTERY.renderExamHistoryCard) {
+        window.GDH_MASTERY.renderExamHistoryCard(container.querySelector("#exam-history-slot"));
+      }
+    }
     container.querySelector("#reset-progress-btn").addEventListener("click", () => {
       if (confirm("Đặt lại toàn bộ điểm XP, huy hiệu và tiến độ học tập? (Câu hỏi/ghi chú tự tạo vẫn được giữ!)")) {
         gamify().resetProgress();
@@ -1403,12 +1694,15 @@
 
     if (!q) {
       items.push(
-        { group: "Lối tắt", tag: "Tạo đề", title: "Tạo Đề Thi Thử Tùy Chỉnh (chọn chương, số câu, câu đính chính)", action: () => navigate("exams") },
+        { group: "Lối tắt", tag: "Khóa tập trung", title: "Khóa Màn Hình Học Tập chống thoát web & Xem nhật ký ra/vào (Phím L)", action: () => { if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.openModal(); } },
+        { group: "Lối tắt", tag: "Thú cưng", title: "Mở Thú Cưng Giám Thị (Mèo, Cú, Shiba, Rồng • Thanh nộ khí 1–10)", action: () => { if (window.GDH_PET) window.GDH_PET.openPanel(); } },
+        { group: "Lối tắt", tag: "Điền khuyết", title: "Điền Từ Khuyết Nhớ Sâu: 40 mốc Pháp lý, Số liệu HĐTN & Tác giả", action: () => navigate("arena", { arenaSubTab: "cloze" }) },
+        { group: "Lối tắt", tag: "Tạo đề", title: "Tạo Đề Thi Thử Tùy Chỉnh (chọn chương, câu từng sai, câu lưu Sao)", action: () => navigate("exams") },
+        { group: "Lối tắt", tag: "Gỡ lỗi", title: "Tổng hợp Câu Từng Làm Sai & Câu Đã Lưu Sao", action: () => navigate("arena", { arenaSubTab: "mistakes" }) },
         { group: "Lối tắt", tag: "Nhạc nền", title: "Bật / Đổi Nhạc nền Tập trung (Piano & Mưa, Ambient, Mộc cầm, Alpha 10Hz)", action: () => { if (window.GDH_MUSIC) { if (!window.GDH_MUSIC.isPlaying()) window.GDH_MUSIC.play(); window.GDH_MUSIC.openPopover(); } } },
-        { group: "Lối tắt", tag: "Tùy chỉnh", title: "Tự thêm câu hỏi, Flashcard, ghi chú & ngày thi", action: () => navigate("tools", { toolsSubTab: "customizer" }) },
         { group: "Lối tắt", tag: "Sơ đồ", title: "Biểu đồ Tỷ trọng HĐTN-HN (TH 60/20/10/10 • THCS 40/25/15/20 • THPT 30/25/15/30)", action: () => navigate("diagrams", { diagramTab: "hdtn" }) },
         { group: "Lối tắt", tag: "In PDF", title: "Tờ Ôn Tập Nhanh A4 chuẩn in PDF", action: () => navigate("tools", { toolsSubTab: "cheatsheet" }) },
-        { group: "Lối tắt", tag: "Gỡ lỗi", title: "Mở Sổ Lỗi Sai & Chẩn đoán 6 Chương", action: () => navigate("arena", { arenaSubTab: "mistakes" }) },
+        { group: "Lối tắt", tag: "Phím tắt", title: "Xem Bảng Phím Tắt Nhanh toàn hệ thống (Phím ?)", action: () => openShortcutsModal() },
         { group: "Chủ đề", tag: "Voxel", title: "Chuyển sang chủ đề Minecraft Voxel", action: () => applyThemeChoice("minecraft") }
       );
     } else {
@@ -1416,6 +1710,17 @@
         if ((ch.code + " " + ch.title + " " + ch.subtitle + " " + ch.overview).toLowerCase().includes(q)) {
           items.push({ group: "Tự học 6 Chương", tag: ch.code, title: ch.title, action: () => navigate("theory", { chapterId: ch.id, selfStudyScreen: "chapter" }) });
         }
+        (ch.sections || []).forEach((sec, sIdx) => {
+          const plain = (sec.id + " " + sec.title + " " + (sec.contentHtml || "").replace(/<[^>]+>/g, " ")).toLowerCase();
+          if (plain.includes(q)) {
+            items.push({
+              group: "Bài học chi tiết (Mục X.Y)",
+              tag: `Mục ${sec.id}`,
+              title: `${ch.code} → ${sec.title}`,
+              action: () => navigate("theory", { chapterId: ch.id, theorySubTab: "lessons", selfStudyScreen: "lesson", sectionIdx: sIdx })
+            });
+          }
+        });
       });
       (data().exams || []).forEach((ex) => {
         if ((ex.code + " " + ex.title + " " + ex.subtitle).toLowerCase().includes(q)) {
@@ -1429,7 +1734,13 @@
       });
       getAllQuizzes().forEach((item) => {
         if ((item.questionHtml + " " + item.explanationHtml + " " + (item.source || "")).toLowerCase().includes(q)) {
-          items.push({ group: "Câu hỏi trắc nghiệm", tag: `Ch.${item.chapterId}`, title: item.questionHtml.replace(/<[^>]+>/g, "").slice(0, 76) + "…", action: () => navigate("theory", { chapterId: item.chapterId, theorySubTab: "quiz" }) });
+          const loc = window.GDH_KNOWLEDGE ? window.GDH_KNOWLEDGE.resolveSection(item) : null;
+          items.push({
+            group: "Câu hỏi trắc nghiệm (nhảy tới đúng câu)",
+            tag: loc ? `Mục ${loc.sec.id}` : `Ch.${item.chapterId}`,
+            title: item.questionHtml.replace(/<[^>]+>/g, "").slice(0, 78) + "…",
+            action: () => navigate("theory", { chapterId: item.chapterId, theorySubTab: "quiz", quizId: item.id })
+          });
         }
       });
       ((data().reference && data().reference.laws) || []).forEach((l) => {
@@ -1439,7 +1750,7 @@
       });
     }
 
-    const top = items.slice(0, 12);
+    const top = items.slice(0, 14);
     if (!top.length) {
       box.innerHTML = `<div style="padding:26px;text-align:center;" class="muted-sm">Không tìm thấy kết quả cho "${escHtml(query)}".</div>`;
       return;
@@ -1454,6 +1765,84 @@
       closeCmdPalette();
       top[Number(b.dataset.cmdI)].action();
     }));
+  }
+
+  function closeShortcutsModal() {
+    const el = document.getElementById("gdh-shortcuts-backdrop");
+    if (el) el.remove();
+  }
+
+  function openShortcutsModal() {
+    closeShortcutsModal();
+    const backdrop = document.createElement("div");
+    backdrop.id = "gdh-shortcuts-backdrop";
+    backdrop.className = "kpeek-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "Bảng phím tắt nhanh");
+    const groups = [
+      {
+        title: "Điều hướng Toàn cục",
+        rows: [
+          ["Ctrl + K", "Mở Tìm kiếm nhanh bài học, câu hỏi, điều luật"],
+          ["L", "Mở Khóa màn hình học tập & Nhật ký ra/vào"],
+          ["?", "Mở / Đóng Bảng phím tắt này"],
+          ["ESC", "Đóng hộp thoại, sổ tay tra cứu hoặc slide"]
+        ]
+      },
+      {
+        title: "Trắc nghiệm Chương & Phòng Thi (Chế độ 1 câu)",
+        rows: [
+          ["1 – 4 / A – D", "Chọn nhanh phương án A, B, C, D"],
+          ["← / → / Enter", "Chuyển câu trước / câu tiếp theo"],
+          ["S", "Đánh dấu Sao (Lưu sao) câu hỏi đang xem"],
+          ["F", "Gắn cờ xem lại câu hỏi (trong Phòng thi)"]
+        ]
+      },
+      {
+        title: "Flashcards 3 mức & Điền từ khuyết",
+        rows: [
+          ["Space", "Lật thẻ Flashcard 3D"],
+          ["1 / 2 / 3", "Đánh giá thẻ: 1 Chưa nhớ • 2 Hơi nhớ • 3 Nhớ kỹ"],
+          ["1 – 4", "Chọn mảnh ghép trong Điền từ khuyết"],
+          ["← / →", "Chuyển thẻ hoặc câu trước / sau"]
+        ]
+      }
+    ];
+    backdrop.innerHTML = `
+      <div class="kpeek-modal" style="max-width:680px;">
+        <div class="kpeek-head">
+          <div>
+            <span class="tag accent mono" style="margin-bottom:4px;">Tăng tốc ôn tập</span>
+            <h3 style="margin:0;font-size:1.18rem;">${ico("keyboard", 18)} Bảng Phím Tắt Nhanh GDH Studio</h3>
+          </div>
+          <button type="button" class="icon-btn" id="sc-modal-close" aria-label="Đóng">${ico("x", 18)}</button>
+        </div>
+        <div class="kpeek-body">
+          ${groups.map((g) => `
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent);margin-bottom:8px;">${escHtml(g.title)}</div>
+              <div class="gdh-shortcuts-grid">
+                ${g.rows.map(([k, desc]) => `
+                  <div class="gdh-shortcut-item">
+                    <span>${escHtml(desc)}</span>
+                    <kbd class="kbd-hint">${escHtml(k)}</kbd>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="kpeek-foot">
+          <span class="muted-sm" style="font-size:0.8rem;">Mẹo: Trong Phòng thi, chuyển sang chế độ <strong>1 câu</strong> trên thanh đỉnh để làm bài hoàn toàn bằng bàn phím.</span>
+          <button type="button" class="btn btn-primary btn-sm" id="sc-modal-ok">Đã hiểu</button>
+        </div>
+      </div>
+    `;
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeShortcutsModal(); });
+    backdrop.querySelector("#sc-modal-close").addEventListener("click", closeShortcutsModal);
+    backdrop.querySelector("#sc-modal-ok").addEventListener("click", closeShortcutsModal);
+    document.body.appendChild(backdrop);
   }
 
   function openQuickDrawer(tab) {
@@ -1578,6 +1967,8 @@
     updateSoundIcon();
     renderThemePopover();
     if (window.GDH_MUSIC) window.GDH_MUSIC.init();
+    if (window.GDH_PET) window.GDH_PET.init();
+    if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.init();
 
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.view === "theory" && window.GDH_SELF_STUDY) {
@@ -1591,13 +1982,18 @@
     document.getElementById("cmd-modal-backdrop").addEventListener("click", closeCmdPalette);
     document.getElementById("cmd-search-input").addEventListener("input", (e) => renderCmdResults(e.target.value));
     document.getElementById("quick-ref-btn").addEventListener("click", () => openQuickDrawer());
+    const scHelpBtn = document.getElementById("shortcuts-help-btn");
+    if (scHelpBtn) scHelpBtn.addEventListener("click", openShortcutsModal);
     document.getElementById("close-drawer-btn").addEventListener("click", closeQuickDrawer);
     document.getElementById("quick-drawer-backdrop").addEventListener("click", closeQuickDrawer);
     document.querySelectorAll("#drawer-tabs .seg-tab").forEach((b) => b.addEventListener("click", () => {
       appState.drawerTab = b.dataset.dtab;
       renderDrawer();
     }));
-    document.getElementById("pomodoro-pill").addEventListener("click", togglePomodoro);
+    document.getElementById("pomodoro-pill").addEventListener("click", () => {
+      if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.openModal();
+      else togglePomodoro();
+    });
     document.getElementById("header-profile-pill").addEventListener("click", () => navigate("arena", { arenaSubTab: "badges" }));
     document.getElementById("mobile-menu-btn").addEventListener("click", openMobileNav);
     document.getElementById("mobile-close-btn").addEventListener("click", closeMobileNav);
@@ -1631,6 +2027,7 @@
         closeCmdPalette();
         closeQuickDrawer();
         closeMobileNav();
+        closeShortcutsModal();
         document.getElementById("theme-popover").classList.add("hidden");
         const mPop = document.getElementById("music-popover");
         if (mPop) mPop.classList.add("hidden");
@@ -1640,15 +2037,37 @@
       }
       if (inInput) return;
 
-      // Quiz stepper keys 1-4 / Enter
+      if (e.key === "?") {
+        e.preventDefault();
+        if (document.getElementById("gdh-shortcuts-backdrop")) closeShortcutsModal();
+        else openShortcutsModal();
+        return;
+      }
+      if (e.key.toLowerCase() === "l" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (!document.getElementById("gdh-focus-shield")) {
+          e.preventDefault();
+          if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.openModal();
+          return;
+        }
+      }
+
+      // Quiz stepper keys 1-4 / A-D / Arrows / Enter / S (Star)
       if (appState.currentView === "theory" && appState.theorySubTab === "quiz" && appState.quizViewMode === "stepper") {
-        const idx = ["1", "2", "3", "4", "5"].indexOf(e.key);
-        if (idx !== -1) {
-          const btn = document.querySelector(`.quiz-option[data-opt-idx="${idx}"]`);
-          if (btn && !btn.disabled) btn.click();
-        } else if (e.key === "Enter") {
+        if (document.getElementById("gdh-kpeek-backdrop")) return;
+        const k = e.key.toLowerCase();
+        const optMap = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "a": 0, "b": 1, "c": 2, "d": 3 };
+        if (optMap[k] !== undefined) {
+          const btn = document.querySelector(`.quiz-option[data-opt-idx="${optMap[k]}"]`);
+          if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+        } else if (e.key === "Enter" || e.key === "ArrowRight") {
           const nxt = document.getElementById("q-next");
-          if (nxt && !nxt.disabled) nxt.click();
+          if (nxt && !nxt.disabled) { e.preventDefault(); nxt.click(); }
+        } else if (e.key === "ArrowLeft") {
+          const prv = document.getElementById("q-prev");
+          if (prv && !prv.disabled) { e.preventDefault(); prv.click(); }
+        } else if (k === "s") {
+          const star = document.querySelector(".quiz-main-card [data-bookmark-qid]");
+          if (star) { e.preventDefault(); star.click(); }
         }
       }
       // Speed Arena keys 1-4
@@ -1659,12 +2078,17 @@
           if (btn) btn.click();
         }
       }
-      // Flashcards keys Space / Arrows / M
+      // Flashcards keys Space / Arrows / 1-2-3 SRS Rating / M
       if (appState.currentView === "arena" && appState.arenaSubTab === "flashcards") {
         if (e.code === "Space") { e.preventDefault(); document.getElementById("fc-flip")?.click(); }
         else if (e.key === "ArrowRight") document.getElementById("fc-next")?.click();
         else if (e.key === "ArrowLeft") document.getElementById("fc-prev")?.click();
-        else if (e.key.toLowerCase() === "m") document.getElementById("fc-master")?.click();
+        else if (["1", "2", "3"].includes(e.key)) {
+          const rBtn = document.querySelector(`[data-fc-rate="${e.key}"]`);
+          if (rBtn) { e.preventDefault(); rBtn.click(); }
+        } else if (e.key.toLowerCase() === "m") {
+          document.querySelector(`[data-fc-rate="3"]`)?.click();
+        }
       }
     });
 

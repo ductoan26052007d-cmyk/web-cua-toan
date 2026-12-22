@@ -1574,3 +1574,686 @@ body.music-is-playing .music-fab-dock {
 @media print {
   .music-fab-dock, .music-picker-wrap { display: none !important; }
 }
+
+/* ==========================================================================
+   FULL-SUITE UPGRADE: STICKY EXAM MASTHEAD, BOOKMARKS, ACTIVE RECALL,
+   SMART DASHBOARD HUB, 3-LEVEL SRS FLASHCARDS & MICRO-POLISH
+   ========================================================================== */
+
+/* Smooth view entrance */
+#app-main > * {
+  animation: gdhViewFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes gdhViewFadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sticky Exam Room Masthead */
+.exam-room-masthead {
+  position: sticky;
+  top: 10px;
+  z-index: 90;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Star Bookmark Button on Quiz Cards */
+.gdh-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.gdh-star-btn:hover {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+.gdh-star-btn.is-starred {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+/* Dashboard "Continue Where You Left Off" Banner */
+.continue-study-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.continue-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.continue-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+.continue-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Daily Quests & Weak Sections Rows on Dashboard */
+.daily-quest-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+.daily-quest-row.done {
+  border-color: rgba(5, 150, 105, 0.35);
+}
+.dq-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.daily-quest-row.done .dq-ico {
+  color: var(--success);
+}
+.weak-sec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+/* Active Recall Cloze Fill-in-the-Blank Studio */
+.cloze-stem {
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.62;
+  color: var(--text-primary);
+  margin: 10px 0 20px;
+}
+.cloze-blank {
+  display: inline-block;
+  padding: 2px 12px;
+  margin: 0 3px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+.cloze-blank.pending {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: 2.5px dashed var(--accent);
+}
+.cloze-blank.ok {
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+.cloze-blank.bad {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+.cloze-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 3-Level Spaced-Repetition Flashcard Bar */
+.fc-srs-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.fc-rate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.fc-rate-btn span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  font-size: 0.75rem;
+}
+.fc-rate-btn.lv1:hover, .fc-rate-btn.lv1.active {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(220, 38, 38, 0.08);
+}
+.fc-rate-btn.lv2:hover, .fc-rate-btn.lv2.active {
+  border-color: var(--warning);
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+.fc-rate-btn.lv3:hover, .fc-rate-btn.lv3.active {
+  border-color: var(--success);
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+/* Keyboard Shortcuts Cheat Sheet Modal */
+.gdh-shortcuts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gdh-shortcut-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 720px) {
+  .cloze-chips-grid { grid-template-columns: 1fr; }
+  .cloze-stem { font-size: 1.1rem; }
+  .exam-room-masthead { top: 6px; padding: 10px 12px; }
+  .gdh-star-btn span { display: none; }
+  .seg-tabs { max-width: 100%; overflow-x: auto; }
+}
+
+/* ==========================================================================
+   STUDY SCREEN LOCK (FOCUS SHIELD) & LEAVE/RETURN PRESENCE TRACKER
+   ========================================================================== */
+.flock-exit-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.flock-exit-chip.clean {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.flock-exit-chip.warn {
+  background: rgba(220, 38, 38, 0.14);
+  color: var(--danger);
+}
+
+/* Full-Viewport Anti-Exit Focus Shield */
+.focus-shield-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(9, 13, 24, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.focus-shield-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--danger);
+  border-radius: 22px;
+  padding: 28px 26px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.focus-shield-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.focus-shield-timer {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  margin: 4px 0 8px;
+}
+.focus-metrics-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.focus-metric-box {
+  padding: 11px 10px;
+  border-radius: 13px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+.focus-metric-box .num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-top: 3px;
+}
+.focus-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.focus-log-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+/* 3-Second Press-and-Hold Emergency Unlock Button */
+.hold-unlock-btn {
+  position: relative;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.hold-unlock-btn:hover,
+.hold-unlock-btn.holding {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.hold-unlock-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: rgba(220, 38, 38, 0.18);
+  pointer-events: none;
+}
+.hold-unlock-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Bottom-Left Floating Focus Lock & Leave/Return Status Pill */
+.focus-fab-dock {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1050;
+  display: none;
+}
+body.focus-lock-active .focus-fab-dock,
+body.lesson-focus-mode .focus-fab-dock,
+body.exam-room-active .focus-fab-dock {
+  display: block;
+}
+.focus-fab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.focus-fab-btn:hover {
+  border-color: var(--accent);
+}
+.focus-fab-btn.locked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+@media (max-width: 820px) {
+  .focus-fab-dock { display: block; left: 12px; bottom: 12px; }
+  .focus-metrics-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .focus-fab-dock, .focus-shield-backdrop { display: none !important; }
+}
+
+/* ==========================================================================
+   STUDY PET COMPANION ("THÚ CƯNG GIÁM THỊ" — ANGER 1..10 & ROAST BUBBLES)
+   ========================================================================== */
+.study-pet-root {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  transition: bottom 0.2s ease;
+}
+body.focus-lock-active .study-pet-root,
+body.lesson-focus-mode .study-pet-root,
+body.exam-room-active .study-pet-root {
+  bottom: 62px;
+}
+
+.study-pet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px 5px 7px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.study-pet-root.is-min .study-pet-pill {
+  padding: 4px;
+}
+.study-pet-pill:hover {
+  transform: translateY(-2px);
+}
+.study-pet-root.anger-lv-8 .study-pet-pill,
+.study-pet-root.anger-lv-9 .study-pet-pill,
+.study-pet-root.anger-lv-10 .study-pet-pill {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25), var(--shadow-lg);
+}
+
+.study-pet-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.study-pet-lv-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.63rem;
+  font-weight: 800;
+  line-height: 1.2;
+  border: 1.5px solid var(--bg-surface);
+}
+.study-pet-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 84px;
+}
+.study-pet-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.study-pet-bar-mini {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+.study-pet-bar-mini > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+/* Roast Speech Bubble */
+.study-pet-bubble {
+  max-width: min(350px, calc(100vw - 36px));
+  padding: 12px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-lg);
+  animation: gdhPetBubblePop 0.26s cubic-bezier(0.18, 1.25, 0.4, 1);
+}
+.study-pet-bubble.fury {
+  background: var(--bg-surface);
+  box-shadow: 0 12px 34px rgba(220, 38, 38, 0.28);
+}
+@keyframes gdhPetBubblePop {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.study-pet-bubble-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+.pet-bubble-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 3px;
+}
+.study-pet-bubble-text {
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.48;
+}
+
+/* Interactive Pet Popover Panel */
+.study-pet-panel {
+  width: min(356px, calc(100vw - 32px));
+  padding: 14px 15px;
+  border-radius: 18px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  animation: gdhPetBubblePop 0.2s ease-out;
+}
+.pet-anger-segments {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.pet-anger-seg {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+.pet-anger-seg.filled {
+  border-color: transparent;
+}
+.pet-sp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.pet-sp-btn:hover {
+  border-color: var(--accent);
+}
+.pet-sp-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Pet Roast Card embedded inside Fullscreen Focus Shield */
+.pet-shield-roast {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--danger);
+}
+.pet-shield-avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+/* Pet Animations across Anger Tiers */
+.pet-shake-idle .gdh-pet-svg {
+  animation: gdhPetBreathe 2.8s ease-in-out infinite;
+}
+.pet-shake-mid .gdh-pet-svg {
+  animation: gdhPetAngryBob 0.75s ease-in-out infinite;
+}
+.pet-shake-hard .gdh-pet-svg {
+  animation: gdhPetRageShake 0.36s linear infinite;
+}
+.pet-shake-demon {
+  animation: gdhPetRageShake 0.22s linear infinite;
+}
+.pet-svg-flames {
+  transform-origin: 50% 75%;
+  animation: gdhPetFlameFlicker 0.32s ease-in-out infinite alternate;
+}
+@keyframes gdhPetBreathe {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2.5px); }
+}
+@keyframes gdhPetAngryBob {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+@keyframes gdhPetRageShake {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-2px, 1px) rotate(-3deg); }
+  50%  { transform: translate(2px, -1px) rotate(3deg); }
+  75%  { transform: translate(-1.5px, -1px) rotate(-2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes gdhPetFlameFlicker {
+  from { transform: scaleY(0.92) scaleX(0.97); }
+  to   { transform: scaleY(1.07) scaleX(1.03); }
+}
+
+@media (max-width: 820px) {
+  .study-pet-root { left: 12px; bottom: 56px; }
+  body.focus-lock-active .study-pet-root,
+  body.lesson-focus-mode .study-pet-root,
+  body.exam-room-active .study-pet-root {
+    bottom: 56px;
+  }
+}
+@media print {
+  .study-pet-root { display: none !important; }
+}

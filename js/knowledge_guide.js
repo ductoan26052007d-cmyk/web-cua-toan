@@ -383,8 +383,29 @@
     document.body.appendChild(backdrop);
   }
 
-  // Global delegated click handler so every [data-peek-sec] and [data-goto-ch] button works across all views
+  // Render compact Star Bookmark button for any quiz card across all views
+  function renderBookmarkBtnHtml(qId, compact) {
+    const starred = !!(window.GDH_GAMIFICATION && window.GDH_GAMIFICATION.isQuizBookmarked && window.GDH_GAMIFICATION.isQuizBookmarked(qId));
+    return `<button type="button" class="gdh-star-btn ${starred ? "is-starred" : ""} ${compact ? "compact" : ""}" data-bookmark-qid="${escHtml(qId)}" aria-pressed="${starred ? "true" : "false"}" title="${starred ? "Bỏ đánh dấu Sao" : "Đánh dấu Sao để ôn kỹ câu này (Phím S)"}">${ico(starred ? "starFill" : "star", 14)}<span>${starred ? "Đã lưu" : "Lưu sao"}</span></button>`;
+  }
+
+  // Global delegated click handler so every [data-peek-sec], [data-goto-ch] and [data-bookmark-qid] button works across all views
   document.addEventListener("click", (e) => {
+    const starBtn = e.target.closest("[data-bookmark-qid]");
+    if (starBtn && window.GDH_GAMIFICATION && window.GDH_GAMIFICATION.toggleQuizBookmark) {
+      e.preventDefault();
+      e.stopPropagation();
+      const qid = starBtn.dataset.bookmarkQid;
+      const nowStarred = window.GDH_GAMIFICATION.toggleQuizBookmark(qid);
+      document.querySelectorAll(`[data-bookmark-qid="${CSS && CSS.escape ? CSS.escape(qid) : qid}"]`).forEach((btn) => {
+        btn.classList.toggle("is-starred", nowStarred);
+        btn.setAttribute("aria-pressed", nowStarred ? "true" : "false");
+        btn.setAttribute("title", nowStarred ? "Bỏ đánh dấu Sao" : "Đánh dấu Sao để ôn kỹ câu này (Phím S)");
+        btn.innerHTML = `${ico(nowStarred ? "starFill" : "star", 14)}<span>${nowStarred ? "Đã lưu" : "Lưu sao"}</span>`;
+      });
+      window.dispatchEvent(new CustomEvent("gdh:bookmark-changed", { detail: { qid, starred: nowStarred } }));
+      return;
+    }
     const peekBtn = e.target.closest("[data-peek-sec]");
     if (peekBtn) {
       e.preventDefault();
@@ -405,5 +426,5 @@
     }
   });
 
-  window.GDH_KNOWLEDGE = { resolveSection, renderReviewBoxHtml, openPeekModal };
+  window.GDH_KNOWLEDGE = { resolveSection, renderReviewBoxHtml, renderBookmarkBtnHtml, openPeekModal };
 })();

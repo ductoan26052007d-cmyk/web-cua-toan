@@ -78,6 +78,20 @@
       unlockedBadges: [],
       wrongQuizMap: {},
       wrongHistoryMap: {},
+      bookmarkedQuizIds: [],
+      flashcardRatings: {},
+      clozeSolvedCount: 0,
+      lastActivity: null,
+      focusStats: {
+        completedSessions: 0,
+        zeroExitSessions: 0,
+        totalFocusedMinutes: 0,
+        todayDate: todayStr(),
+        todayFocusedMinutes: 0,
+        todayLeaveCount: 0,
+        todayAwaySec: 0,
+        recentSessions: []
+      },
       remediatedCount: 0,
       mockExamsHistory: [],
       chapterQuizState: {},
@@ -136,6 +150,28 @@
       if (!Array.isArray(merged.sectionsMastered)) merged.sectionsMastered = [];
       if (!Array.isArray(merged.situationsCompleted)) merged.situationsCompleted = [];
       if (!Array.isArray(merged.diagramsUsed)) merged.diagramsUsed = [];
+      if (!Array.isArray(merged.bookmarkedQuizIds)) merged.bookmarkedQuizIds = [];
+      if (!merged.flashcardRatings || typeof merged.flashcardRatings !== "object") merged.flashcardRatings = {};
+      if (Array.isArray(merged.flashcardsMastered)) {
+        merged.flashcardsMastered.forEach((fcId) => {
+          if (!merged.flashcardRatings[fcId]) {
+            merged.flashcardRatings[fcId] = { level: 3, count: 1, updatedAt: "" };
+          }
+        });
+      }
+      if (typeof merged.clozeSolvedCount !== "number") merged.clozeSolvedCount = 0;
+      if (!merged.focusStats || typeof merged.focusStats !== "object") {
+        merged.focusStats = defaultState().focusStats;
+      } else {
+        merged.focusStats = Object.assign(defaultState().focusStats, merged.focusStats);
+        if (!Array.isArray(merged.focusStats.recentSessions)) merged.focusStats.recentSessions = [];
+      }
+      if (merged.focusStats.todayDate !== todayStr()) {
+        merged.focusStats.todayDate = todayStr();
+        merged.focusStats.todayFocusedMinutes = 0;
+        merged.focusStats.todayLeaveCount = 0;
+        merged.focusStats.todayAwaySec = 0;
+      }
       updateStreakAndDaily(merged);
       return merged;
     } catch (e) {
@@ -448,6 +484,9 @@
     if (state.diagramsUsed.length >= 5) unlock("diagram_5");
     if (state.arenaBestScore >= 400) unlock("speed_master");
     if (state.remediatedCount >= 10) unlock("fixer_10");
+    if ((state.bookmarkedQuizIds || []).length >= 10) unlock("bookmark_10");
+    if ((state.clozeSolvedCount || 0) >= 30) unlock("cloze_30");
+    if (state.focusStats && (state.focusStats.zeroExitSessions || 0) >= 1) unlock("deep_focus");
   }
 
   function updateProfileUI() {
@@ -509,6 +548,7 @@
   function recordSectionMastered(secId, allSecIdsInChapter, chId) {
     if (!state.sectionsMastered.includes(secId)) {
       state.sectionsMastered.push(secId);
+      state.daily.daily_diagram = (state.daily.daily_diagram || 0) + 1;
       addXP(15, `Hoàn thành mục ${secId}`, false);
     }
     if (Array.isArray(allSecIdsInChapter) && allSecIdsInChapter.length && allSecIdsInChapter.every((id) => state.sectionsMastered.includes(id))) {
@@ -540,6 +580,9 @@
       if (!state.quizzesCorrectIds.includes(qId)) {
         state.quizzesCorrectIds.push(qId);
         addXP(10, silent ? "" : "Trả lời đúng", !!silent);
+      }
+      if (window.GDH_PET && window.GDH_PET.onCorrectStudyAction) {
+        window.GDH_PET.onCorrectStudyAction();
       }
     } else {
       playTone("wrong");
@@ -581,6 +624,223 @@
     if (state.wrongHistoryMap && state.wrongHistoryMap[qId]) {
       delete state.wrongHistoryMap[qId];
       if (state.wrongQuizMap && state.wrongQuizMap[qId]) delete state.wrongQuizMap[qId];
+      saveState();
+    }
+  }
+
+  // Bookmarked / Starred Quizzes
+  function isQuizBookmarked(qId) {
+    return Array.isArray(state.bookmarkedQuizIds) && state.bookmarkedQuizIds.includes(qId);
+  }
+  function toggleQuizBookmark(qId) {
+    if (!qId) return false;
+    if (!Array.isArray(state.bookmarkedQuizIds)) state.bookmarkedQuizIds = [];
+    const idx = state.bookmarkedQuizIds.indexOf(qId);
+    let added = false;
+    if (idx === -1) {
+      state.bookmarkedQuizIds.unshift(qId);
+      added = true;
+      playTone("click");
+      checkBadges();
+    } else {
+      state.bookmarkedQuizIds.splice(idx, 1);
+      playTone("click");
+    }
+    saveState();
+    return added;
+  }
+  function getBookmarkedQuizIds() {
+    return Array.isArray(state.bookmarkedQuizIds) ? state.bookmarkedQuizIds.slice() : [];
+  }
+  function getBookmarkCount() {
+    return Array.isArray(state.bookmarkedQuizIds) ? state.bookmarkedQuizIds.length : 0;
+  }
+
+  // 3-Level Spaced-Repetition Flashcard Rating (1: Chưa nhớ, 2: Hơi nhớ, 3: Nhớ kỹ)
+  function getFlashcardRating(fcId) {
+    if (state.flashcardRatings && state.flashcardRatings[fcId]) {
+      return state.flashcardRatings[fcId].level || 0;
+    }
+    return state.flashcardsMastered.includes(fcId) ? 3 : 0;
+  }
+  function rateFlashcard(fcId, level) {
+    const lv = Math.max(1, Math.min(3, Number(level) || 1));
+    if (!state.flashcardRatings || typeof state.flashcardRatings !== "object") state.flashcardRatings = {};
+    const prev = state.flashcardRatings[fcId];
+    state.flashcardRatings[fcId] = {
+      level: lv,
+      count: ((prev && prev.count) || 0) + 1,
+      updatedAt: new Date().toISOString()
+    };
+    state.daily.daily_flashcard = (state.daily.daily_flashcard || 0) + 1;
+    const mIdx = state.flashcardsMastered.indexOf(fcId);
+    if (lv === 3) {
+      if (mIdx === -1) {
+        state.flashcardsMastered.push(fcId);
+        playTone("correct");
+        addXP(8, "Nhớ kỹ thẻ Flashcard", false);
+      } else {
+        playTone("correct");
+      }
+    } else {
+      if (mIdx !== -1) state.flashcardsMastered.splice(mIdx, 1);
+      playTone("click");
+      if (!prev) addXP(2, "", true);
+    }
+    checkBadges();
+    saveState();
+  }
+
+  // Active Recall Cloze Fill-in-the-blank tracking
+  function recordClozeAnswer(isCorrect) {
+    if (isCorrect) {
+      state.clozeSolvedCount = (state.clozeSolvedCount || 0) + 1;
+      state.daily.daily_flashcard = (state.daily.daily_flashcard || 0) + 1;
+      playTone("correct");
+      addXP(5, "", true);
+      checkBadges();
+      if (window.GDH_PET && window.GDH_PET.onCorrectStudyAction) {
+        window.GDH_PET.onCorrectStudyAction();
+      }
+    } else {
+      playTone("wrong");
+    }
+    saveState();
+  }
+  function recordClozeSessionDone(correctCnt, totalCnt) {
+    state.daily.daily_exam = (state.daily.daily_exam || 0) + 1;
+    playTone("victory");
+    addXP(Math.max(12, correctCnt * 3), `Hoàn thành lượt Điền khuyết (${correctCnt}/${totalCnt})`, false);
+    saveState();
+  }
+
+  // Daily Quests & Continue-Where-You-Left-Off tracking
+  function getDailyQuestsStatus() {
+    const fallback = [
+      { id: "dq_quiz_10", title: "Làm đúng 10 câu trắc nghiệm", field: "daily_quiz_correct", target: 10, xp: 35, icon: "target" },
+      { id: "dq_recall_5", title: "Ôn 5 thẻ Flashcard hoặc Điền khuyết", field: "daily_flashcard", target: 5, xp: 25, icon: "layers" },
+      { id: "dq_study_1", title: "Học 1 bài Tự học hoặc Sơ đồ", field: "daily_diagram", target: 1, xp: 25, icon: "book" },
+      { id: "dq_exam_1", title: "Hoàn thành 1 đề thi hoặc lượt Điền khuyết", field: "daily_exam", target: 1, xp: 45, icon: "trophy" }
+    ];
+    const quests = (getConfig().dailyQuests && getConfig().dailyQuests.length) ? getConfig().dailyQuests : fallback;
+    const claimed = (state.daily && Array.isArray(state.daily.claimedQuests)) ? state.daily.claimedQuests : [];
+    return quests.map((q) => {
+      const raw = (state.daily && Number(state.daily[q.field])) || 0;
+      return {
+        id: q.id,
+        title: q.title,
+        icon: q.icon || "sparkles",
+        xp: q.xp || 25,
+        target: q.target || 1,
+        progress: Math.min(q.target || 1, raw),
+        done: raw >= (q.target || 1),
+        claimed: claimed.includes(q.id)
+      };
+    });
+  }
+  function claimDailyQuest(questId) {
+    const list = getDailyQuestsStatus();
+    const q = list.find((x) => x.id === questId);
+    if (!q || !q.done || q.claimed) return false;
+    if (!Array.isArray(state.daily.claimedQuests)) state.daily.claimedQuests = [];
+    state.daily.claimedQuests.push(questId);
+    playTone("victory");
+    addXP(q.xp, `Thưởng nhiệm vụ ngày: ${q.title}`, false);
+    saveState();
+    return true;
+  }
+
+  function recordLastActivity(info) {
+    if (!info || !info.label) return;
+    state.lastActivity = Object.assign({}, info, { updatedAt: new Date().toISOString() });
+    saveState();
+  }
+  function getLastActivity() {
+    return state.lastActivity || null;
+  }
+  function getNotesByChapter(chId) {
+    return (customData.customNotes || []).filter((n) => Number(n.chapterId) === Number(chId));
+  }
+
+  // Focus Lock & Leave/Return Presence Statistics
+  function ensureFocusStatsToday() {
+    if (!state.focusStats || typeof state.focusStats !== "object") {
+      state.focusStats = defaultState().focusStats;
+    }
+    const today = todayStr();
+    if (state.focusStats.todayDate !== today) {
+      state.focusStats.todayDate = today;
+      state.focusStats.todayFocusedMinutes = 0;
+      state.focusStats.todayLeaveCount = 0;
+      state.focusStats.todayAwaySec = 0;
+    }
+    if (!Array.isArray(state.focusStats.recentSessions)) state.focusStats.recentSessions = [];
+    return state.focusStats;
+  }
+
+  function getFocusStats() {
+    return ensureFocusStatsToday();
+  }
+
+  function recordFocusLeaveHit() {
+    const fs = ensureFocusStatsToday();
+    fs.todayLeaveCount = (fs.todayLeaveCount || 0) + 1;
+    saveState();
+    return fs.todayLeaveCount;
+  }
+
+  function recordFocusAwayDuration(awaySec) {
+    const fs = ensureFocusStatsToday();
+    fs.todayAwaySec = (fs.todayAwaySec || 0) + Math.max(0, Math.round(Number(awaySec) || 0));
+    saveState();
+    return fs.todayAwaySec;
+  }
+
+  function recordFocusSessionEnd(summary) {
+    const fs = ensureFocusStatsToday();
+    const completed = !!(summary && summary.completed);
+    const mins = Math.max(1, Math.round(Number(summary && summary.actualMin) || 0));
+    const targetMin = Math.max(1, Math.round(Number(summary && summary.durationMin) || mins));
+    const leaveCnt = Math.max(0, Number(summary && summary.leaveCount) || 0);
+
+    if (completed) {
+      fs.completedSessions = (fs.completedSessions || 0) + 1;
+      fs.totalFocusedMinutes = (fs.totalFocusedMinutes || 0) + targetMin;
+      fs.todayFocusedMinutes = (fs.todayFocusedMinutes || 0) + targetMin;
+      if (leaveCnt === 0 && targetMin >= 25) {
+        fs.zeroExitSessions = (fs.zeroExitSessions || 0) + 1;
+      }
+    } else if (mins >= 2) {
+      fs.totalFocusedMinutes = (fs.totalFocusedMinutes || 0) + mins;
+      fs.todayFocusedMinutes = (fs.todayFocusedMinutes || 0) + mins;
+    }
+
+    fs.recentSessions.unshift({
+      durationMin: targetMin,
+      actualMin: completed ? targetMin : mins,
+      leaveCount: leaveCnt,
+      awaySec: Math.max(0, Math.round(Number(summary && summary.awaySec) || 0)),
+      purityPct: Math.max(0, Math.min(100, Math.round(Number(summary && summary.purityPct) || 100))),
+      goal: String((summary && summary.goal) || "Phiên tập trung GDH"),
+      completed,
+      endedAt: new Date().toISOString()
+    });
+    if (fs.recentSessions.length > 15) fs.recentSessions.length = 15;
+
+    if (completed) {
+      const baseXp = Math.min(90, Math.max(20, Math.round(targetMin * 1.4)));
+      const zeroBonus = (leaveCnt === 0 && targetMin >= 15) ? 25 : 0;
+      playTone("victory");
+      launchConfetti(leaveCnt === 0 ? 100 : 65);
+      checkBadges();
+      addXP(
+        baseXp + zeroBonus,
+        leaveCnt === 0
+          ? `Hoàn thành ${targetMin}p Khóa Tập Trung (0 lần rời web! +${zeroBonus} XP thưởng)`
+          : `Hoàn thành phiên Khóa Tập Trung ${targetMin} phút`,
+        false
+      );
+    } else {
       saveState();
     }
   }
@@ -802,6 +1062,23 @@
     getWrongHistoryMap,
     getEverWrongCount,
     removeFromWrongHistory,
+    isQuizBookmarked,
+    toggleQuizBookmark,
+    getBookmarkedQuizIds,
+    getBookmarkCount,
+    getFlashcardRating,
+    rateFlashcard,
+    recordClozeAnswer,
+    recordClozeSessionDone,
+    getDailyQuestsStatus,
+    claimDailyQuest,
+    recordLastActivity,
+    getLastActivity,
+    getNotesByChapter,
+    getFocusStats,
+    recordFocusLeaveHit,
+    recordFocusAwayDuration,
+    recordFocusSessionEnd,
     getChapterQuizState,
     saveChapterQuizState,
     getExamDrafts,

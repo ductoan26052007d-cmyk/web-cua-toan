@@ -10,7 +10,7 @@
 
   const mState = {
     mistakeSubTab: "quiz",       // "quiz" | "diagnostic"
-    mistakeScope: "all",         // "all" | "unfixed" | "fixed"
+    mistakeScope: "all",         // "all" | "unfixed" | "fixed" | "starred"
     mistakeChapter: "all",       // "all" | "1".."6"
     mistakeSort: "unfixedFirst", // "unfixedFirst" | "mostWrong" | "recent" | "chapter"
     mistakeMode: "practice",     // "practice" | "list"
@@ -29,6 +29,7 @@
     mockOnlyTraps: false,
     mockOnlyExpanded: false,
     mockOnlyWrongHistory: false,
+    mockOnlyBookmarked: false,
     cheatChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true },
     cheatShowRatios: true,
     cheatShowLaws: true,
@@ -80,7 +81,58 @@
 
     const avgPct = stats.length ? Math.round(stats.reduce((a, b) => a + b.pct, 0) / stats.length) : 0;
     const weakest = stats.slice().sort((a, b) => (b.wrongCnt !== a.wrongCnt ? b.wrongCnt - a.wrongCnt : a.pct - b.pct)).slice(0, 2);
-    return { stats, avgPct, weakest, totalWrong: Object.keys(wrongMap).length };
+
+    // Pinpoint exact weak sections (Mục X.Y) from wrong history + unmastered sections
+    const byId = data().quizById || {};
+    const histMap = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
+    const secIssues = {};
+    if (knowledge()) {
+      const errIds = new Set([...Object.keys(histMap), ...Object.keys(wrongMap)]);
+      errIds.forEach((qid) => {
+        const q = byId[qid];
+        if (!q) return;
+        const loc = knowledge().resolveSection(q);
+        if (!loc) return;
+        const sid = loc.sec.id;
+        if (!secIssues[sid]) {
+          secIssues[sid] = {
+            secId: sid,
+            chId: loc.ch.id,
+            secIdx: loc.secIdx,
+            title: loc.sec.title.replace(/^\d+\.\d+\.\s*/, ""),
+            unfixedCnt: 0,
+            totalWrongHits: 0
+          };
+        }
+        if (wrongMap[qid]) secIssues[sid].unfixedCnt++;
+        const h = histMap[qid];
+        secIssues[sid].totalWrongHits += (h ? h.count || 1 : 1);
+      });
+    }
+    let weakestSections = Object.values(secIssues)
+      .sort((a, b) => (b.unfixedCnt - a.unfixedCnt) || (b.totalWrongHits - a.totalWrongHits))
+      .slice(0, 3);
+
+    if (weakestSections.length < 3) {
+      chapters.forEach((ch) => {
+        (ch.sections || []).forEach((s, sIdx) => {
+          if (weakestSections.length >= 3) return;
+          if (st.sectionsMastered.includes(s.id)) return;
+          if (weakestSections.some((x) => x.secId === s.id)) return;
+          weakestSections.push({
+            secId: s.id,
+            chId: ch.id,
+            secIdx: sIdx,
+            title: s.title.replace(/^\d+\.\d+\.\s*/, ""),
+            unfixedCnt: 0,
+            totalWrongHits: 0,
+            unmastered: true
+          });
+        });
+      });
+    }
+
+    return { stats, avgPct, weakest, weakestSections, totalWrong: Object.keys(wrongMap).length };
   }
 
   function buildRadarSvg(stats) {
@@ -135,6 +187,86 @@
     }));
   }
 
+  function renderExamHistoryCard(container) {
+    if (!container) return;
+    const st = gamify().getState();
+    const hist = (st.mockExamsHistory || []).slice(0, 10);
+    const exams = data().exams || [];
+    if (!hist.length) {
+      container.innerHTML = `
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <h3 style="margin:0;font-size:1.05rem;">${ico("trendingUp", 16)} Lịch sử Điểm Phòng Thi</h3>
+              <span class="tag mono">0 lượt thi</span>
+            </div>
+            <p class="muted-sm" style="margin:0;line-height:1.5;">Chưa có bài thi nào được nộp. Hãy thử sức với 1 trong 14 bộ đề hoặc tạo đề tùy chỉnh để theo dõi biểu đồ tiến bộ thang điểm 10!</p>
+          </div>
+          <div>
+            <button class="btn btn-soft btn-sm" id="eh-go-exams">${ico("exam", 14)} Mở Phòng thi ngay</button>
+          </div>
+        </div>
+      `;
+      const btn = container.querySelector("#eh-go-exams");
+      if (btn) btn.addEventListener("click", () => window.GDH_NAVIGATE && window.GDH_NAVIGATE("exams"));
+      return;
+    }
+
+    const chronological = hist.slice().reverse();
+    const avgScore = (hist.reduce((a, b) => a + Number(b.score10 || 0), 0) / hist.length).toFixed(2);
+    const bestScore = Math.max(...hist.map((x) => Number(x.score10 || 0))).toFixed(2);
+    const w = 360, h = 116, padX = 24, padY = 18;
+    const plotW = w - padX * 2, plotH = h - padY * 2;
+    const pts = chronological.map((item, i) => {
+      const x = chronological.length === 1 ? w / 2 : padX + (i / (chronological.length - 1)) * plotW;
+      const y = padY + plotH - (Math.max(0, Math.min(10, Number(item.score10 || 0))) / 10) * plotH;
+      return { x, y, item };
+    });
+    const linePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const areaPts = `${pts[0].x.toFixed(1)},${(padY + plotH).toFixed(1)} ${linePts} ${pts[pts.length - 1].x.toFixed(1)},${(padY + plotH).toFixed(1)}`;
+
+    container.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <h3 style="margin:0;font-size:1.05rem;">${ico("trendingUp", 16)} Lịch sử Điểm Phòng Thi</h3>
+            <p class="muted-sm" style="margin:2px 0 0;">TB ${hist.length} đề gần nhất: <strong class="mono" style="color:var(--accent);">${avgScore}đ</strong> • Cao nhất: <strong class="mono" style="color:var(--success);">${bestScore}đ</strong></p>
+          </div>
+          <span class="tag accent mono">${st.mockExamsHistory.length} lượt</span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:126px;display:block;background:var(--bg-subtle);border-radius:12px;" aria-label="Biểu đồ điểm 10 lần thi gần nhất">
+          ${[2.5, 5, 7.5, 10].map((val) => {
+            const gy = padY + plotH - (val / 10) * plotH;
+            return `<line x1="${padX}" y1="${gy.toFixed(1)}" x2="${w - padX}" y2="${gy.toFixed(1)}" stroke="var(--border-color)" stroke-dasharray="3 3" stroke-width="1"/>
+                    <text x="6" y="${(gy + 3).toFixed(1)}" font-size="8.5" fill="var(--text-muted)" font-family="var(--font-mono)">${val}</text>`;
+          }).join("")}
+          ${pts.length > 1 ? `<polygon points="${areaPts}" fill="var(--accent-soft)" opacity="0.7"/>` : ""}
+          ${pts.length > 1 ? `<polyline points="${linePts}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+          ${pts.map((p) => {
+            const sc = Number(p.item.score10 || 0);
+            const col = sc >= 8 ? "var(--success)" : sc >= 5 ? "var(--accent)" : "var(--danger)";
+            return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="${col}" stroke="var(--bg-surface)" stroke-width="1.5"/>
+                    <text x="${p.x.toFixed(1)}" y="${Math.max(11, p.y - 6).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-primary)" font-family="var(--font-mono)">${sc.toFixed(1)}</text>`;
+          }).join("")}
+        </svg>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px;">
+          ${hist.slice(0, 3).map((item) => {
+            const found = exams.find((e) => e.id === item.examId);
+            const label = found ? `${found.code}: ${found.title}` : (String(item.examId).startsWith("retry") ? "Đề ôn lại câu từng sai" : "Đề thi thử tùy chỉnh");
+            const sc = Number(item.score10 || 0);
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:var(--bg-subtle);font-size:0.81rem;">
+                <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;">${escHtml(label)}</span>
+                <span class="muted-sm mono">${item.correctCount}/${item.totalCount}</span>
+                <span class="tag ${sc >= 8 ? "success" : sc >= 5 ? "warning" : "danger"} mono">${sc.toFixed(2)}đ</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function buildWrongHistoryItems() {
     const st = gamify().getState();
     const byId = data().quizById || {};
@@ -163,21 +295,47 @@
     return items;
   }
 
+  function buildBookmarkedItems() {
+    const byId = data().quizById || {};
+    const ids = gamify().getBookmarkedQuizIds ? gamify().getBookmarkedQuizIds() : [];
+    const st = gamify().getState();
+    const wrongNow = st.wrongQuizMap || {};
+    const histMap = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
+    return ids.map((id) => {
+      const q = byId[id];
+      if (!q) return null;
+      const h = histMap[id] || {};
+      const w = wrongNow[id];
+      return {
+        q,
+        isBookmarkedOnly: !h.count && !w,
+        meta: {
+          count: Math.max(h.count || 0, w ? w.count || 1 : 0),
+          status: w ? "unfixed" : (h.count ? "fixed" : "starred"),
+          lastWrongAt: h.lastWrongAt || (w && w.at) || ""
+        },
+        loc: knowledge() ? knowledge().resolveSection(q) : null
+      };
+    }).filter(Boolean);
+  }
+
   function renderMistakeNotebook(container) {
     const st = gamify().getState();
     const allItems = buildWrongHistoryItems();
+    const starredItems = buildBookmarkedItems();
     const unfixedItems = allItems.filter((x) => x.meta.status === "unfixed");
     const fixedItems = allItems.filter((x) => x.meta.status !== "unfixed");
 
     container.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
         <div class="seg-tabs">
-          <button class="seg-tab ${mState.mistakeSubTab === "quiz" ? "active" : ""}" data-mtab="quiz">${ico("alert", 14)} Tổng hợp câu từng sai (${allItems.length})</button>
+          <button class="seg-tab ${mState.mistakeSubTab === "quiz" ? "active" : ""}" data-mtab="quiz">${ico("alert", 14)} Câu từng sai &amp; Đã lưu (${allItems.length + (starredItems.filter((x) => x.isBookmarkedOnly).length)})</button>
           <button class="seg-tab ${mState.mistakeSubTab === "diagnostic" ? "active" : ""}" data-mtab="diagnostic">${ico("target", 14)} Chẩn đoán nhanh 6 chương</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span class="tag danger mono">Chưa gỡ: ${unfixedItems.length}</span>
           <span class="tag success mono">Đã gỡ: ${fixedItems.length}</span>
+          <span class="tag warning mono">${ico("starFill", 11)} Đã lưu: ${starredItems.length}</span>
         </div>
       </div>
       <div id="mistake-body"></div>
@@ -195,12 +353,12 @@
       return;
     }
 
-    if (!allItems.length) {
+    if (!allItems.length && !starredItems.length) {
       body.innerHTML = `
         <div class="card" style="text-align:center;padding:42px 24px;max-width:640px;margin:0 auto;">
           <div style="color:var(--success);margin-bottom:10px;">${ico("checkCircle", 42)}</div>
-          <h3>Chưa có câu hỏi nào từng làm sai!</h3>
-          <p class="muted" style="margin:6px 0 18px;">Mỗi khi trả lời sai ở Trắc nghiệm từng chương, Phòng thi, Chẩn đoán nhanh hay Đấu trường 60s, câu hỏi sẽ được tự động gom vào đây (kèm đúng mục kiến thức để xem lại và làm lại bất cứ lúc nào).</p>
+          <h3>Chưa có câu từng làm sai hoặc đánh dấu Sao!</h3>
+          <p class="muted" style="margin:6px 0 18px;">Mỗi khi trả lời sai hoặc bấm nút <strong>Lưu sao</strong> ở bất kỳ câu hỏi nào, câu hỏi sẽ tự động gom vào đây (kèm đúng mục kiến thức để xem lại và làm lại bất cứ lúc nào).</p>
           <button class="btn btn-primary btn-sm" id="go-diag-btn">${ico("target", 14)} Chạy Chẩn đoán nhanh 12 câu</button>
         </div>
       `;
@@ -208,8 +366,13 @@
       return;
     }
 
+    if (!allItems.length && starredItems.length && mState.mistakeScope !== "starred") {
+      mState.mistakeScope = "starred";
+    }
+
     // Apply scope, chapter, and sort filters
-    let filtered = allItems.filter((x) => {
+    const sourceList = mState.mistakeScope === "starred" ? starredItems : allItems;
+    let filtered = sourceList.filter((x) => {
       if (mState.mistakeScope === "unfixed" && x.meta.status !== "unfixed") return false;
       if (mState.mistakeScope === "fixed" && x.meta.status === "unfixed") return false;
       if (mState.mistakeChapter !== "all" && String(x.q.chapterId) !== String(mState.mistakeChapter)) return false;
@@ -242,6 +405,7 @@
             <button class="seg-tab ${mState.mistakeScope === "all" ? "active" : ""}" data-mscope="all">Tất cả từng sai (${allItems.length})</button>
             <button class="seg-tab ${mState.mistakeScope === "unfixed" ? "active" : ""}" data-mscope="unfixed">Chưa gỡ (${unfixedItems.length})</button>
             <button class="seg-tab ${mState.mistakeScope === "fixed" ? "active" : ""}" data-mscope="fixed">Đã gỡ (${fixedItems.length})</button>
+            <button class="seg-tab ${mState.mistakeScope === "starred" ? "active" : ""}" data-mscope="starred">${ico("starFill", 12)} Đã lưu sao (${starredItems.length})</button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <div class="seg-tabs">
@@ -277,8 +441,9 @@
     `;
 
     // Keep the just-answered question visible even if fixing it moved it out of "unfixed" scope
+    const lockedPool = mState.mistakeScope === "starred" ? starredItems : allItems;
     const lockedItem = (mState.mistakeMode === "practice" && mState.mistakeAnswered && mState.mistakeAnswered.qId)
-      ? allItems.find((x) => x.q.id === mState.mistakeAnswered.qId)
+      ? lockedPool.find((x) => x.q.id === mState.mistakeAnswered.qId)
       : null;
 
     if (!filtered.length && !lockedItem) {
@@ -309,22 +474,24 @@
             const q = item.q;
             const loc = item.loc;
             const isUnfixed = item.meta.status === "unfixed";
+            const isStarOnly = item.meta.status === "starred";
             const cleanSecTitle = loc ? loc.sec.title.replace(/^\d+\.\d+\.\s*/, "") : "";
             return `
               <div class="wrong-list-item ${isUnfixed ? "unfixed" : "fixed"}">
                 <div style="flex:1;min-width:260px;">
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
                     <span class="tag mono">#${idx + 1}</span>
-                    <span class="tag ${isUnfixed ? "danger" : "success"} mono">${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần</span>
+                    <span class="tag ${isUnfixed ? "danger" : isStarOnly ? "warning" : "success"} mono">${isStarOnly ? "Đã lưu sao" : `${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần`}</span>
                     <span class="tag">Chương ${q.chapterId}</span>
                     ${loc ? `<span class="tag accent">Mục ${escHtml(loc.sec.id)}: ${escHtml(cleanSecTitle)}</span>` : ""}
                   </div>
                   <div style="font-size:1.02rem;font-weight:600;line-height:1.5;color:var(--text-primary);">${escHtml(stripHtml(q.questionHtml))}</div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex-shrink:0;">
+                  ${knowledge() && knowledge().renderBookmarkBtnHtml ? knowledge().renderBookmarkBtnHtml(q.id, true) : ""}
                   ${loc ? `<button type="button" class="btn btn-soft btn-sm" data-peek-ch="${loc.ch.id}" data-peek-sec="${escHtml(loc.sec.id)}">${ico("eye", 13)} Kiến thức ${escHtml(loc.sec.id)}</button>` : ""}
                   <button type="button" class="btn btn-primary btn-sm" data-practice-qid="${escHtml(q.id)}">${ico("play", 13)} Làm câu này</button>
-                  <button type="button" class="btn btn-ghost btn-sm" data-remove-hist="${escHtml(q.id)}" title="Xóa câu này khỏi lịch sử từng sai">${ico("trash", 13)}</button>
+                  ${!isStarOnly ? `<button type="button" class="btn btn-ghost btn-sm" data-remove-hist="${escHtml(q.id)}" title="Xóa câu này khỏi lịch sử từng sai">${ico("trash", 13)}</button>` : ""}
                 </div>
               </div>
             `;
@@ -370,16 +537,18 @@
     const curPosInFiltered = filtered.findIndex((x) => x.q.id === q.id);
     const displayPos = curPosInFiltered >= 0 ? (curPosInFiltered + 1) : Math.min(mState.mistakeIdx + 1, Math.max(1, filtered.length));
     const isUnfixed = item.meta.status === "unfixed";
+    const isStarOnly = item.meta.status === "starred";
 
     body.innerHTML = toolbarHtml + `
       <div class="card quiz-main-card" style="max-width:1320px;margin:0 auto;">
         <div class="quiz-card-head">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span class="tag ${isUnfixed ? "danger" : "success"} mono">${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần</span>
-            <span class="tag">Chương ${q.chapterId}</span>
+            <span class="tag ${isUnfixed ? "danger" : isStarOnly ? "warning" : "success"} mono">${isStarOnly ? "Câu đã lưu Sao" : `${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần`}</span>
+            <span class="tag">Chương ${q.chapterId}${loc ? ` • Mục ${escHtml(loc.sec.id)}` : ""}</span>
             ${q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
+            ${knowledge() && knowledge().renderBookmarkBtnHtml ? knowledge().renderBookmarkBtnHtml(q.id, true) : ""}
             ${ans && loc ? `<button type="button" class="btn btn-soft btn-sm" data-peek-ch="${loc.ch.id}" data-peek-sec="${escHtml(loc.sec.id)}" style="padding:4px 10px;font-size:0.78rem;">${ico("book", 13)} Xem Mục ${escHtml(loc.sec.id)}</button>` : ""}
             <span class="mono muted-sm">${displayPos}/${Math.max(1, filtered.length)}</span>
           </div>
@@ -486,6 +655,7 @@
       launchBtn.addEventListener("click", () => {
         const scopeLabel = mState.mistakeScope === "unfixed" ? "Chưa gỡ"
           : mState.mistakeScope === "fixed" ? "Đã gỡ"
+          : mState.mistakeScope === "starred" ? "Đã lưu Sao"
           : "Tất cả từng sai";
         const chLabel = mState.mistakeChapter === "all" ? "6 chương" : ("Chương " + mState.mistakeChapter);
         if (window.GDH_NAVIGATE) {
@@ -570,6 +740,7 @@
           <span class="tag accent mono">Chẩn đoán ${mState.diagIdx + 1}/${qs.length}</span>
           <div style="display:flex;gap:8px;align-items:center;">
             <span class="tag">Chương ${q.chapterId}</span>
+            ${knowledge() && knowledge().renderBookmarkBtnHtml ? knowledge().renderBookmarkBtnHtml(q.id, true) : ""}
             ${isAnswered ? `<span class="tag ${isOk ? "success" : "danger"}">${isOk ? "Chính xác" : "Chưa đúng"}</span>` : ""}
           </div>
         </div>
@@ -621,6 +792,8 @@
     const expCnt = allQs.filter((q) => !!q.isExpandedBank).length;
     const wrongHist = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
     const everWrongCnt = allQs.filter((q) => !!wrongHist[q.id]).length;
+    const bookmarkedSet = new Set(gamify().getBookmarkedQuizIds ? gamify().getBookmarkedQuizIds() : []);
+    const bookmarkedCnt = allQs.filter((q) => bookmarkedSet.has(q.id)).length;
     container.innerHTML = `
       <div class="card" style="margin-bottom:18px;border-left:4px solid var(--accent);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -646,6 +819,9 @@
           <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--warning);font-weight:700;">
             <input type="checkbox" id="mg-wrong-hist" ${mState.mockOnlyWrongHistory ? "checked" : ""} /> Chỉ lấy câu từng làm sai (${everWrongCnt})
           </label>
+          <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:#b45309;font-weight:700;">
+            <input type="checkbox" id="mg-bookmarked" ${mState.mockOnlyBookmarked ? "checked" : ""} /> Chỉ lấy câu đã lưu Sao (${bookmarkedCnt})
+          </label>
           ${expCnt ? `<label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--accent);font-weight:600;">
             <input type="checkbox" id="mg-expanded" ${mState.mockOnlyExpanded ? "checked" : ""} /> Chỉ ôn bộ câu hỏi mở rộng (${expCnt})
           </label>` : ""}
@@ -668,6 +844,7 @@
     container.querySelector("#mg-count").addEventListener("change", (e) => { mState.mockCount = Number(e.target.value); });
     container.querySelector("#mg-dur").addEventListener("change", (e) => { mState.mockDuration = Number(e.target.value); });
     container.querySelector("#mg-wrong-hist").addEventListener("change", (e) => { mState.mockOnlyWrongHistory = e.target.checked; });
+    container.querySelector("#mg-bookmarked").addEventListener("change", (e) => { mState.mockOnlyBookmarked = e.target.checked; });
     const expCb = container.querySelector("#mg-expanded");
     if (expCb) expCb.addEventListener("change", (e) => { mState.mockOnlyExpanded = e.target.checked; });
     container.querySelector("#mg-traps").addEventListener("change", (e) => { mState.mockOnlyTraps = e.target.checked; });
@@ -677,7 +854,9 @@
     }));
     container.querySelector("#mg-launch").addEventListener("click", () => {
       const latestWrongHist = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
+      const latestStarSet = new Set(gamify().getBookmarkedQuizIds ? gamify().getBookmarkedQuizIds() : []);
       let pool = getAllQuizzes().filter((q) => mState.mockChapters[q.chapterId]);
+      if (mState.mockOnlyBookmarked) pool = pool.filter((q) => latestStarSet.has(q.id));
       if (mState.mockOnlyWrongHistory) pool = pool.filter((q) => !!latestWrongHist[q.id]);
       if (mState.mockOnlyExpanded) pool = pool.filter((q) => !!q.isExpandedBank);
       if (mState.mockOnlyTraps) pool = pool.filter((q) => !!q.isTrapBank);
@@ -689,11 +868,13 @@
       pool = pool.slice().sort(() => Math.random() - 0.5).slice(0, mState.mockCount);
       onLaunchMock({
         id: "mock-" + Date.now(),
-        code: mState.mockOnlyWrongHistory ? "Ôn Câu Sai" : mState.mockOnlyTraps ? "Bộ Đánh Đố" : mState.mockOnlyExpanded ? "Bộ Mở Rộng" : mState.mockOnlyDisputed ? "Bộ Đính Chính" : "Đề Tự Tạo",
+        code: mState.mockOnlyBookmarked ? "Câu Đã Lưu" : mState.mockOnlyWrongHistory ? "Ôn Câu Sai" : mState.mockOnlyTraps ? "Bộ Đánh Đố" : mState.mockOnlyExpanded ? "Bộ Mở Rộng" : mState.mockOnlyDisputed ? "Bộ Đính Chính" : "Đề Tự Tạo",
         year: "Tùy chỉnh",
-        title: mState.mockOnlyWrongHistory
-          ? `Làm lại ${pool.length} câu Từng Làm Sai`
-          : mState.mockOnlyTraps
+        title: mState.mockOnlyBookmarked
+          ? `Ôn kỹ ${pool.length} câu Đã Lưu Sao`
+          : mState.mockOnlyWrongHistory
+            ? `Làm lại ${pool.length} câu Từng Làm Sai`
+            : mState.mockOnlyTraps
             ? `Luyện ${pool.length} câu Đánh đố & Vận dụng sâu`
             : mState.mockOnlyExpanded
               ? `Luyện ${pool.length} câu Mở rộng Tự tạo`
@@ -788,5 +969,5 @@
     container.querySelector("#cs-quotes").addEventListener("change", (e) => { mState.cheatShowQuotes = e.target.checked; renderCheatSheetView(container); });
   }
 
-  window.GDH_MASTERY = { renderRadarCard, renderMistakeNotebook, renderMockGeneratorPanel, renderCheatSheetView, computeAnalytics };
+  window.GDH_MASTERY = { renderRadarCard, renderExamHistoryCard, renderMistakeNotebook, renderMockGeneratorPanel, renderCheatSheetView, computeAnalytics };
 })();

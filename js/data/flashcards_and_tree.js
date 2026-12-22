@@ -29,7 +29,16 @@
       { id: "exam_3", name: "Vững vàng Đề thi", desc: "Hoàn thành ít nhất 3 đề thi tổng ôn" },
       { id: "diagram_5", name: "Tư duy Hệ thống", desc: "Khám phá 5 phòng Sơ đồ tương tác" },
       { id: "speed_master", name: "Phản xạ Chớp nhoáng", desc: "Đạt ≥ 400 điểm ở Đấu trường 60s" },
-      { id: "fixer_10", name: "Sửa lỗi Triệt để", desc: "Làm đúng lại 10 câu từ Sổ lỗi sai" }
+      { id: "fixer_10", name: "Sửa lỗi Triệt để", desc: "Làm đúng lại 10 câu từ Sổ lỗi sai" },
+      { id: "bookmark_10", name: "Sổ tay Tinh hoa", desc: "Đánh dấu Sao ít nhất 10 câu hỏi trọng tâm để ôn kỹ" },
+      { id: "cloze_30", name: "Bậc thầy Điền khuyết", desc: "Trả lời đúng 30 câu Điền từ khuyết Pháp lý – Số liệu – Tác giả" },
+      { id: "deep_focus", name: "Tập Trung Tuyệt Đối", desc: "Hoàn thành 1 phiên Khóa màn hình ≥ 25 phút với 0 lần rời khỏi web" }
+    ],
+    dailyQuests: [
+      { id: "dq_quiz_10", title: "Làm đúng 10 câu trắc nghiệm", field: "daily_quiz_correct", target: 10, xp: 35, icon: "target" },
+      { id: "dq_recall_5", title: "Ôn 5 thẻ Flashcard hoặc Điền khuyết", field: "daily_flashcard", target: 5, xp: 25, icon: "layers" },
+      { id: "dq_study_1", title: "Học 1 bài Tự học hoặc Sơ đồ", field: "daily_diagram", target: 1, xp: 25, icon: "book" },
+      { id: "dq_exam_1", title: "Hoàn thành 1 đề thi hoặc lượt Điền khuyết", field: "daily_exam", target: 1, xp: 45, icon: "trophy" }
     ]
   };
 

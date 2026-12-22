@@ -38,6 +38,7 @@
 
   const studyState = {
     screen: "map",       // "map" | "chapter" | "lesson" | "quick-read"
+    showNoteForm: false,
     stageBySec: savedStudy.stageBySec,
     exStepsBySec: savedStudy.exStepsBySec,
     checksBySec: savedStudy.checksBySec
@@ -92,6 +93,7 @@
   function slidesApi() { return window.GDH_SLIDES; }
   function mindmapsApi() { return window.GDH_MINDMAPS; }
   function ico(name, size) { return window.GDH_ICON ? window.GDH_ICON(name, size) : ""; }
+  function escHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   /* Fullscreen Slide Deck Lightbox (supports ← / → / ESC across a chapter's slides) */
   let activeDeckCleanup = null;
@@ -343,6 +345,40 @@
           </div>
         </div>
 
+        ${(() => {
+          const chNotes = (gamify() && gamify().getNotesByChapter) ? gamify().getNotesByChapter(ch.id) : [];
+          return `
+            <div class="card" style="margin-top:20px;padding:16px 18px;border-left:4px solid var(--accent);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="color:var(--accent);display:inline-flex;">${ico("fileText", 16)}</span>
+                  <strong style="font-size:0.94rem;">Sổ tay Ghi chú ${ch.code} (${chNotes.length})</strong>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" id="lp-toggle-note-form">${ico("plus", 13)} ${studyState.showNoteForm ? "Đóng khung nhập" : "Thêm ghi chú nhanh"}</button>
+              </div>
+              ${studyState.showNoteForm ? `
+                <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-color);display:flex;flex-direction:column;gap:8px;">
+                  <input type="text" id="lp-note-title" class="form-input" placeholder="Tiêu đề ngắn (vd: Lời thầy cô dặn trọng tâm ${ch.code})..." />
+                  <textarea id="lp-note-body" class="gdh-textarea" style="min-height:66px;" placeholder="Nhập nội dung cần nhớ cho ${ch.code}..."></textarea>
+                  <div style="display:flex;justify-content:flex-end;gap:8px;">
+                    <button type="button" class="btn btn-primary btn-sm" id="lp-save-note">${ico("check", 13)} Lưu vào ${ch.code}</button>
+                  </div>
+                </div>
+              ` : ""}
+              ${chNotes.length ? `
+                <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+                  ${chNotes.map((n) => `
+                    <div class="card-subtle" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                      <div style="flex:1;min-width:0;white-space:pre-wrap;"><strong style="font-size:0.88rem;color:var(--accent);">${escHtml(n.title)}</strong><div style="font-size:0.88rem;margin-top:3px;line-height:1.5;">${escHtml(n.body)}</div></div>
+                      <button type="button" class="btn btn-ghost btn-sm" data-del-chnote="${escHtml(n.id)}" style="color:var(--danger);padding:3px 6px;" title="Xóa ghi chú">${ico("trash", 14)}</button>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : (!studyState.showNoteForm ? `<p class="muted-sm" style="margin:8px 0 0;font-size:0.82rem;">Ghi lại các lưu ý giảng viên nhấn mạnh trên lớp hoặc mẹo riêng của bạn ngay tại chương này.</p>` : "")}
+            </div>
+          `;
+        })()}
+
         ${mindmapsApi() && mindmapsApi().has(ch.id) ? `<div id="lp-mindmap-slot" style="margin-top:26px;"></div>` : ""}
       </div>
     `;
@@ -377,6 +413,31 @@
     });
     container.querySelector("#lp-go-mindset").addEventListener("click", () => opts.onGoSubTab("mindset"));
     container.querySelector("#lp-go-quiz").addEventListener("click", () => opts.onGoSubTab("quiz"));
+
+    const togNote = container.querySelector("#lp-toggle-note-form");
+    if (togNote) togNote.addEventListener("click", () => {
+      studyState.showNoteForm = !studyState.showNoteForm;
+      opts.rerender();
+    });
+    const saveNoteBtn = container.querySelector("#lp-save-note");
+    if (saveNoteBtn) saveNoteBtn.addEventListener("click", () => {
+      const title = (container.querySelector("#lp-note-title").value || "").trim() || `Ghi chú ${ch.code}`;
+      const body = (container.querySelector("#lp-note-body").value || "").trim();
+      if (!body) {
+        gamify().showToast("Hãy nhập nội dung ghi chú!", "warning", "alert");
+        return;
+      }
+      gamify().saveCustomNote({ chapterId: ch.id, title, body });
+      studyState.showNoteForm = false;
+      gamify().showToast(`Đã lưu ghi chú vào ${ch.code}!`, "success", "checkCircle");
+      opts.rerender();
+    });
+    container.querySelectorAll("[data-del-chnote]").forEach((b) => b.addEventListener("click", () => {
+      if (confirm("Xóa ghi chú này?")) {
+        gamify().deleteCustomNote(b.dataset.delChnote);
+        opts.rerender();
+      }
+    }));
   }
 
   function renderQuickRead(container, ch, opts) {
@@ -424,6 +485,15 @@
     const secs = ch.sections || [];
     const curIdx = Math.min(Math.max(0, Number(opts.secIdx) || 0), secs.length - 1);
     const sec = secs[curIdx];
+    if (gamify() && gamify().recordLastActivity) {
+      gamify().recordLastActivity({
+        type: "lesson",
+        label: `Mục ${sec.id}: ${sec.title.replace(/^\d+\.\d+\.\s*/, "")}`,
+        sublabel: `${ch.code}: ${ch.shortTitle || ch.title}`,
+        routeView: "theory",
+        routeOpts: { chapterId: ch.id, theorySubTab: "lessons", selfStudyScreen: "lesson", sectionIdx: curIdx }
+      });
+    }
     const meta = metaOf(sec.id);
     const stage = getStage(sec.id);
     const secMastered = isSecDone(sec.id);
