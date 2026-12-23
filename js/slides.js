@@ -933,7 +933,40 @@
       `)
     },
 
-    // ===================== CHƯƠNG 6 =====================
+    "5.5": {
+      title: "3 Điều kiện Tổ chức & Quy trình 5 Bước Thiết kế Chủ đề HĐTN",
+      caption: "Năng lực đội ngũ là điều kiện hàng đầu • Bước 4 chuẩn bị từ CẢ 2 PHÍA (GV & HS) • Bước 5 thiết kế chuỗi tiến trình trải nghiệm.",
+      svg: () => slideWrap("5.5", 5, "3 Điều kiện Đảm bảo & Quy trình 5 Bước Thiết kế Chủ đề HĐTN", `
+        ${pill(28, 70, 270, "3 ĐIỀU KIỆN TỔ CHỨC (Mục 5.5)", "#0891b2")}
+        ${[
+          { y: 108, c: "#d97706", t: "1. Năng lực đội ngũ CBQL & GV ★", d: "Điều kiện HÀNG ĐẦU quyết định chất lượng" },
+          { y: 176, c: "#0891b2", t: "2. CSVC, thiết bị & tài chính", d: "1 phòng/lớp, phòng chức năng, kinh phí HĐ" },
+          { y: 244, c: "#059669", t: "3. Sự đồng thuận lực lượng XH", d: "Cấp ủy, chính quyền, CMHS, Đoàn – Đội – Hội" }
+        ].map((cond) => `
+          ${card(28, cond.y, 296, 56, tint(cond.c, 0.55))}
+          <rect x="28" y="${cond.y}" width="8" height="56" rx="4" fill="${cond.c}"/>
+          <text x="46" y="${cond.y + 23}" font-size="11.8" font-weight="800" fill="${cond.c}">${cond.t}</text>
+          <text x="46" y="${cond.y + 42}" font-size="10.8" fill="var(--text-secondary)">${cond.d}</text>
+        `).join("")}
+
+        ${pill(348, 70, 340, "QUY TRÌNH 5 BƯỚC THIẾT KẾ CHỦ ĐỀ (Mục 5.6)", "#2563eb")}
+        ${[
+          { y: 108, n: "1", c: "#2563eb", t: "Xác định chủ đề, mục tiêu, YCCĐ", d: "Tên ngắn gọn, hấp dẫn • YCCĐ đo lường được" },
+          { y: 152, n: "2", c: "#7c3aed", t: "Thiết kế nội dung các hoạt động", d: "Cụ thể hóa YCCĐ thành các hoạt động chính" },
+          { y: 196, n: "3", c: "#0891b2", t: "Chọn hình thức, PP, phương tiện", d: "1 PP chủ đạo + các PP/công cụ hỗ trợ" },
+          { y: 240, n: "4", c: "#059669", t: "Chuẩn bị tổ chức chủ đề ★", d: "Chuẩn bị đồng bộ cả về phía GV và phía HS" },
+          { y: 284, n: "5", c: "#d97706", t: "Thiết kế tiến trình tổ chức HĐTN", d: "Khởi động → Khám phá → Rèn luyện → Vận dụng" }
+        ].map((st) => `
+          ${card(348, st.y, 544, 38, tint(st.c, 0.55))}
+          <circle cx="370" cy="${st.y + 19}" r="12" fill="${st.c}"/>
+          <text x="370" y="${st.y + 23.5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${st.n}</text>
+          <text x="392" y="${st.y + 23}" font-size="11.8" font-weight="800" fill="var(--text-primary)">${st.t}</text>
+          <text x="880" y="${st.y + 23}" text-anchor="end" font-size="10.6" font-weight="600" fill="var(--text-secondary)">${st.d}</text>
+        `).join("")}
+      `)
+    },
+
+    // ===================== PHỤ LỤC ĐỀ CŨ (ID 6) =====================
     "6.1": {
       title: "4 Yếu tố Phát triển Nhân cách & Kim tự tháp “Tài”",
       caption: "4 từ khóa bất biến (Tiền đề – Điều kiện – Quyết định trực tiếp – Chủ đạo) và bậc thang Năng khiếu → Thiên tài.",

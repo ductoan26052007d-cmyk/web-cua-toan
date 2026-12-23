@@ -174,8 +174,10 @@
 
   function renderStudio(container, opts) {
     const chapters = data().chapters || [];
+    const bonusChapters = data().bonusChapters || [];
+    const allChs = chapters.concat(bonusChapters);
     if (!container || !chapters.length) return;
-    const ch = chapters.find((c) => c.id === opts.chapterId) || chapters[0];
+    const ch = allChs.find((c) => c.id === opts.chapterId) || chapters[0];
     const screen = studyState.screen || "map";
     document.body.classList.toggle("lesson-focus-mode", screen === "lesson");
 
@@ -187,14 +189,19 @@
 
   function renderCourseMap(container, chapters, opts) {
     const st = gamify().getState();
-    const totalSecs = chapters.reduce((a, c) => a + (c.sections || []).length, 0);
-    const doneTotal = (st.sectionsMastered || []).length;
+    const coreSecIds = new Set(chapters.flatMap((c) => (c.sections || []).map((s) => s.id)));
+    const totalSecs = coreSecIds.size;
+    const doneTotal = (st.sectionsMastered || []).filter((id) => coreSecIds.has(id)).length;
+    const bonusChapters = data().bonusChapters || [];
 
     container.innerHTML = `
       <div class="learn-map-wrap">
         <div class="learn-map-head">
-          <h1>Tự học Giáo dục học</h1>
-          <p class="muted" style="font-size:1rem;">Chọn một chương để học tương tác 4 chặng • Đã nắm vững <strong class="mono">${doneTotal}/${totalSecs}</strong> bài nhỏ</p>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="tag accent mono">Chuẩn Giáo trình ĐHSP TP.HCM (NXB 2023 • 5 Chương)</span>
+          </div>
+          <h1>Tự học Giáo dục học (5 Chương Chính Thức)</h1>
+          <p class="muted" style="font-size:1rem;">Bám sát 100% mục lục và nội dung chi tiết cuốn <em>Giáo dục học</em> (Trần Thị Hương chủ biên, 2023) • Đã nắm vững <strong class="mono">${doneTotal}/${totalSecs}</strong> chuyên đề</p>
         </div>
         <div class="course-grid-3">
           ${chapters.map((ch) => {
@@ -250,6 +257,32 @@
             `;
           }).join("")}
         </div>
+
+        ${bonusChapters.length ? `
+          <div class="bonus-appendix-section">
+            ${bonusChapters.map((bch) => {
+              const bSecs = bch.sections || [];
+              const bDone = bSecs.filter((s) => isSecDone(s.id)).length;
+              const bQuizzes = (data().quizzes && data().quizzes[bch.id]) || [];
+              return `
+                <div class="card bonus-appendix-card">
+                  <div style="flex:1;min-width:260px;">
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+                      <span class="tag warning mono">Phụ lục tham khảo thêm • Ngoài 5 chương giáo trình 2023</span>
+                      <span class="tag mono">${bSecs.length} mục tóm tắt • ${bQuizzes.length} câu hỏi đề cũ</span>
+                    </div>
+                    <h3 style="margin:0 0 4px;font-size:1.06rem;">${bch.title}</h3>
+                    <p class="muted-sm" style="margin:0;line-height:1.52;">Giáo trình Giáo dục học 2023 chỉ gồm <strong>5 chương</strong> ở trên. Phần phụ lục này được tách riêng để bạn tra cứu khi làm gặp câu hỏi thuộc <em>bộ 101 câu &amp; 153 câu trắc nghiệm cũ</em> (Quá trình dạy học, PPDH cổ điển).</p>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex-shrink:0;">
+                    <span class="muted-sm mono" style="font-size:0.8rem;">Đã xem ${bDone}/${bSecs.length}</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-open-ch="${bch.id}">${ico("book", 14)} Xem phụ lục đề cũ ${ico("chevronRight", 14)}</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
       </div>
     `;
 
@@ -273,7 +306,7 @@
     container.innerHTML = `
       <div class="learn-chapter-detail">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
-          <button class="btn btn-ghost btn-sm" id="lp-back-map">${ico("arrowLeft", 15)} Tất cả 6 chương</button>
+          <button class="btn btn-ghost btn-sm" id="lp-back-map">${ico("arrowLeft", 15)} Tất cả 5 chương giáo trình</button>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             ${slidesApi() ? `<button class="btn btn-primary btn-sm" id="lp-present-deck">${ico("presentation", 15)} Chiếu trọn bộ slide</button>` : ""}
             ${mindmapsApi() && mindmapsApi().has(ch.id) ? `<button class="btn btn-ghost btn-sm" id="lp-scroll-mm">${ico("gitBranch", 14)} Sơ đồ tư duy</button>` : ""}

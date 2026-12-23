@@ -184,6 +184,9 @@
             <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
               <input type="checkbox" id="pref-instant" ${prefs.defaultInstantFeedback !== false ? "checked" : ""} /> Chấm ngay từng câu (làm câu nào biết đúng/sai liền)
             </label>
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600;color:var(--accent);">
+              <input type="checkbox" id="pref-show-pet" ${!window.GDH_PET || window.GDH_PET.isEnabled() ? "checked" : ""} /> Hiển thị Thú cưng giám thị ở góc trái màn hình (có thể tắt bất cứ lúc nào)
+            </label>
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border-color);">
@@ -200,7 +203,14 @@
       if (soundPrev && soundSel) soundPrev.addEventListener("click", () => {
         gamify().playTone("correct", soundSel.value);
       });
+      const petCb = body.querySelector("#pref-show-pet");
+      if (petCb && window.GDH_PET) {
+        petCb.addEventListener("change", () => {
+          window.GDH_PET.setEnabled(petCb.checked);
+        });
+      }
       body.querySelector("#pref-save-btn").addEventListener("click", () => {
+        if (petCb && window.GDH_PET) window.GDH_PET.setEnabled(petCb.checked, true);
         gamify().updatePrefs({
           brandName: body.querySelector("#pref-brand").value.trim() || "GDH Studio",
           courseSubtitle: body.querySelector("#pref-sub").value.trim() || "Giáo dục học • ĐHSP TP.HCM",
@@ -250,7 +260,7 @@
           <div class="gdh-form-grid" style="margin-bottom:10px;">
             <div class="gdh-field">
               <label>Thuộc chương</label>
-              <select class="form-input" id="cq-ch">${[1, 2, 3, 4, 5, 6].map((i) => `<option value="${i}">Chương ${i}</option>`).join("")}</select>
+              <select class="form-input" id="cq-ch">${[1, 2, 3, 4, 5].map((i) => `<option value="${i}">Chương ${i}</option>`).join("")}<option value="6">Phụ lục: Lý luận DH (đề cũ)</option></select>
             </div>
             <div class="gdh-field">
               <label>Đáp án đúng</label>
@@ -318,7 +328,7 @@
         <div class="card-subtle" style="padding:16px;margin-bottom:16px;">
           <h4 style="margin:0 0 10px;">Thêm thẻ Flashcard 3D mới</h4>
           <div class="gdh-form-grid" style="margin-bottom:10px;">
-            <div class="gdh-field"><label>Chương</label><select class="form-input" id="cf-ch">${[1, 2, 3, 4, 5, 6].map((i) => `<option value="${i}">Chương ${i}</option>`).join("")}</select></div>
+            <div class="gdh-field"><label>Chương</label><select class="form-input" id="cf-ch">${[1, 2, 3, 4, 5].map((i) => `<option value="${i}">Chương ${i}</option>`).join("")}<option value="6">Phụ lục: Lý luận DH (đề cũ)</option></select></div>
             <div class="gdh-field"><label>Phân loại</label><input class="form-input" id="cf-cat" value="Khái niệm" /></div>
           </div>
           <div class="gdh-field" style="margin-bottom:10px;"><label>Mặt trước (câu hỏi / từ khóa)</label><textarea class="gdh-textarea" id="cf-front"></textarea></div>
@@ -351,7 +361,7 @@
       <div class="card-subtle" style="padding:16px;margin-bottom:16px;">
         <h4 style="margin:0 0 10px;">Thêm ghi chú cá nhân / tóm tắt slide giảng viên</h4>
         <div class="gdh-form-grid" style="margin-bottom:10px;">
-          <div class="gdh-field"><label>Chương</label><select class="form-input" id="cn-ch">${[1, 2, 3, 4, 5, 6].map((i) => `<option value="${i}">Chương ${i}</option>`).join("")}</select></div>
+          <div class="gdh-field"><label>Chương</label><select class="form-input" id="cn-ch">${[1, 2, 3, 4, 5].map((i) => `<option value="${i}">Chương ${i}</option>`).join("")}<option value="6">Phụ lục: Lý luận DH (đề cũ)</option></select></div>
           <div class="gdh-field"><label>Tiêu đề</label><input class="form-input" id="cn-title" placeholder="Vd: Thầy dặn trọng tâm thi cuối kỳ..." /></div>
         </div>
         <div class="gdh-field" style="margin-bottom:10px;"><label>Nội dung ghi chú</label><textarea class="gdh-textarea" id="cn-body" placeholder="Viết tóm tắt, mẹo nhớ hoặc câu thầy cô nhấn mạnh trên lớp..."></textarea></div>

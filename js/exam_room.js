@@ -373,7 +373,20 @@
               ${best !== undefined ? `<span class="tag success mono">Kỷ lục: ${best.toFixed(2)}/10</span>` : `<span class="tag">${qCount} câu</span>`}
             </div>
             <h1 style="font-size:1.55rem;margin:0 0 8px;">${escHtml(exam.title)}</h1>
-            <p class="muted" style="margin:0 0 22px;">${escHtml(exam.subtitle || "")}</p>
+            <p class="muted" style="margin:0 0 18px;">${escHtml(exam.subtitle || "")}</p>
+
+            ${(exam.strictPencilRule || exam.isTeacherExam) ? `
+              <div class="callout callout-warn" style="margin:0 0 20px;padding:14px 16px;border-left:4px solid var(--danger);">
+                <div style="font-weight:800;font-size:0.92rem;color:var(--danger);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+                  ${ico("alert", 16)} Lưu ý Quy chế Phòng thi Thật (Cô dặn buổi tổng kết)
+                </div>
+                <ul style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.62;">
+                  <li><strong>Cấu trúc đề thi:</strong> <strong>50 câu trắc nghiệm</strong> phủ từ <strong>Chương 1 đến Chương 5</strong>, làm trực tiếp ngay trên tờ đề thi.</li>
+                  <li><strong>Vật dụng duy nhất được mang vào phòng:</strong> <strong>Chỉ mang bút chì</strong> (giám thị phát đề thi + giấy nháp).</li>
+                  <li><strong>Khi nộp bài ra về:</strong> <strong>Phải nộp lại toàn bộ đề thi và giấy nháp</strong> (chỉ được cầm bút chì ra ngoài).</li>
+                </ul>
+              </div>
+            ` : ""}
 
             <div class="gdh-form-grid" style="margin-bottom:20px;">
               <div class="gdh-field">

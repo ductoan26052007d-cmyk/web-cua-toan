@@ -17,7 +17,7 @@
     ],
     badges: [
       { id: "first_chapter", name: "Khởi động Sư phạm", desc: "Hoàn thành trọn vẹn 1 chương Tự học" },
-      { id: "all_chapters", name: "Làm chủ 6 Chương", desc: "Hoàn thành cả 6 chương giáo trình GDH" },
+      { id: "all_chapters", name: "Làm chủ 5 Chương", desc: "Hoàn thành trọn 5 chương giáo trình Giáo dục học (2023)" },
       { id: "quiz_25", name: "Ấm máy Trắc nghiệm", desc: "Trả lời đúng 25 câu trắc nghiệm" },
       { id: "quiz_100", name: "Bách chiến Bách thắng", desc: "Trả lời đúng 100 câu trắc nghiệm" },
       { id: "quiz_250", name: "Cao thủ Ngân hàng", desc: "Trả lời đúng 250 câu trắc nghiệm" },
@@ -107,9 +107,9 @@
     { id: "fc5-7", chapterId: 5, category: "Mẹo & Bẫy", frontHtml: "“Thể hiện sự chăm sóc đến các thành viên trong gia đình” thuộc mạch nào?", backHtml: "<strong>Hoạt động hướng đến xã hội</strong> (KHÔNG phải hướng vào bản thân!)." },
     { id: "fc5-8", chapterId: 5, category: "Mẹo & Bẫy", frontHtml: "Phân biệt công cụ hay bị tráo: Phiếu ghi chép • Bảng khảo sát • Hồ sơ học tập?", backHtml: "Phiếu ghi chép = <strong>Quan sát</strong> • Bảng khảo sát = <strong>Trao đổi ý kiến</strong> • Hồ sơ học tập = <strong>Đánh giá sản phẩm</strong>." },
 
-    // Chương 6
-    { id: "fc6-1", chapterId: 6, category: "Khái niệm", frontHtml: "Vai trò của 4 yếu tố phát triển nhân cách?", backHtml: "Di truyền = <strong>Tiền đề</strong> • Môi trường = <strong>Điều kiện</strong> • Hoạt động cá nhân = <strong>Quyết định trực tiếp</strong> • Giáo dục = <strong>Chủ đạo</strong>." },
-    { id: "fc6-2", chapterId: 6, category: "Khái niệm", frontHtml: "Cấu trúc 4 tầng phát triển của “Tài” từ thấp đến cao?", backHtml: "<strong>Năng khiếu → Năng lực → Tài năng → Thiên tài.</strong>" },
+    // Bổ sung Chương 2 (Vai trò GD đối với cá nhân & Cấu trúc 4 tầng của Tài - tr. 38-41, 51) + Phụ lục Lý luận dạy học (bộ đề cũ)
+    { id: "fc6-1", chapterId: 2, category: "Khái niệm", frontHtml: "Vai trò của 4 yếu tố đối với sự phát triển nhân cách cá nhân?", backHtml: "Bẩm sinh – di truyền = <strong>Tiền đề vật chất</strong> • Môi trường = <strong>Điều kiện</strong> • Hoạt động cá nhân = <strong>Quyết định trực tiếp</strong> • Giáo dục = <strong>Chủ đạo</strong>." },
+    { id: "fc6-2", chapterId: 2, category: "Khái niệm", frontHtml: "Cấu trúc 4 tầng phát triển của “Tài” (Bồi dưỡng nhân tài - Mục 2.3.1) từ thấp đến cao?", backHtml: "<strong>Năng khiếu (khiếu) → Năng lực → Tài năng → Thiên tài.</strong>" },
     { id: "fc6-3", chapterId: 6, category: "Khái niệm", frontHtml: "Nhân cách con người bắt đầu hình thành ở lứa tuổi nào?", backHtml: "<strong>Lứa tuổi mầm non.</strong>" },
     { id: "fc6-4", chapterId: 6, category: "Khái niệm", frontHtml: "3 nhiệm vụ của quá trình dạy học?", backHtml: "<strong>Giáo dưỡng</strong> (tri thức, KN, KX) • <strong>Giáo dục</strong> (thế giới quan, đạo đức) • <strong>Phát triển</strong> (năng lực trí tuệ, điều kiện học cao hơn)." },
     { id: "fc6-5", chapterId: 6, category: "Khái niệm", frontHtml: "Động lực chủ yếu của quá trình dạy học là giải quyết mâu thuẫn nào?", backHtml: "Giữa <strong>yêu cầu nhiệm vụ học tập ngày càng cao</strong> với <strong>trình độ nhận thức, tự học còn hạn chế</strong> của học sinh." },
@@ -194,10 +194,10 @@
       res_feat_complex: { badge: "Chương 3 • Đặc điểm", title: "Tính phức hợp (lâu dài, liên tục)", whenToUse: "Chịu tác động nhiều nguồn (gia đình, MXH, Internet 4.0, bạo lực gia đình kéo dài).", keyRule: "Cần phối hợp thống nhất mọi tác động theo hướng tích cực.", trap: "Không nóng vội giải quyết giáo dục đạo đức trong 1–2 ngày.", relatedChapter: 3 },
       res_feat_indiv: { badge: "Chương 3 • Đặc điểm", title: "Tính cá biệt của HĐGD", whenToUse: "Mỗi học sinh có thái độ/phản ứng rất riêng trước cùng một tác động.", keyRule: "Cần hiểu rõ đặc điểm từng HS, từng tình huống cụ thể.", trap: "Tránh áp dụng rập khuôn một cách xử lý cho mọi học sinh.", relatedChapter: 3 },
       res_gvcn_roles: { badge: "Chương 4 • GVCN", title: "4 Chức năng của Giáo viên chủ nhiệm", whenToUse: "Xác định vai trò GVCN trong từng tình huống lớp học.", keyRule: "1. Quản lí–GD toàn diện (chức năng đầu tiên) • 2. Cố vấn tự quản (chức năng ĐẶC TRƯNG) • 3. Cầu nối trong trường (Tập thể HS ↔ BGH/GVBM) • 4. Phối hợp ngoài trường (Gia đình, CMHS, XH).", trap: "Cố vấn tự quản ≠ làm thay ≠ khoán trắng!", relatedChapter: 4 },
-      res_fac_hered: { badge: "Chương 6 • Nhân cách", title: "Di truyền — Vai trò TIỀN ĐỀ", whenToUse: "Tư chất, bẩm sinh, năng khiếu vốn có về hệ thần kinh, giác quan.", keyRule: "Di truyền tạo khả năng, tiền đề vật chất — không quyết định sẵn nhân cách.", trap: "Đừng chọn 'quyết định' cho di truyền!", relatedChapter: 6 },
-      res_fac_env: { badge: "Chương 6 • Nhân cách", title: "Môi trường — Vai trò ĐIỀU KIỆN", whenToUse: "Hoàn cảnh sống, bạn bè, gia đình, xã hội (“Ở chọn nơi, chơi chọn bạn”).", keyRule: "Cung cấp điều kiện thuận lợi hay bất lợi cho nhân cách phát triển.", trap: "Con người không thụ động trước môi trường mà còn cải tạo môi trường.", relatedChapter: 6 },
-      res_fac_act: { badge: "Chương 6 • Nhân cách", title: "Hoạt động cá nhân — Vai trò QUYẾT ĐỊNH TRỰC TIẾP", whenToUse: "Chủ thể hoạt động và giao lưu tích cực để chiếm lĩnh kinh nghiệm XH.", keyRule: "Nhân cách chỉ hình thành & phát triển thông qua hoạt động và giao lưu.", trap: "Đây là yếu tố quyết định trực tiếp (không phải giáo dục!).", relatedChapter: 6 },
-      res_fac_edu: { badge: "Chương 6 • Nhân cách", title: "Giáo dục — Vai trò CHỦ ĐẠO", whenToUse: "Tác động có mục đích, kế hoạch của nhà trường và nhà giáo dục.", keyRule: "Điều tiết di truyền, chọn lọc môi trường, định hướng hoạt động cá nhân & tạo tiền đề tự giáo dục.", trap: "Đừng nhầm 'chủ đạo' với 'quyết định' hoặc 'điều kiện'.", relatedChapter: 6 }
+      res_fac_hered: { badge: "Chương 2 • Phát triển cá nhân", title: "Di truyền — Vai trò TIỀN ĐỀ", whenToUse: "Tư chất, bẩm sinh, năng khiếu vốn có về hệ thần kinh, giác quan.", keyRule: "Di truyền tạo khả năng, tiền đề vật chất — không quyết định sẵn nhân cách (phê phán Thuyết tiền định).", trap: "Đừng chọn 'quyết định' cho di truyền!", relatedChapter: 2 },
+      res_fac_env: { badge: "Chương 2 • Phát triển cá nhân", title: "Môi trường — Vai trò ĐIỀU KIỆN", whenToUse: "Hoàn cảnh sống, bạn bè, gia đình, xã hội (“Ở chọn nơi, chơi chọn bạn”).", keyRule: "Cung cấp điều kiện thuận lợi hay bất lợi cho nhân cách phát triển (phê phán Thuyết duy cảm).", trap: "Con người không thụ động như 'tờ giấy trắng' trước môi trường mà còn cải tạo môi trường.", relatedChapter: 2 },
+      res_fac_act: { badge: "Chương 2 • Phát triển cá nhân", title: "Hoạt động cá nhân — Vai trò QUYẾT ĐỊNH TRỰC TIẾP", whenToUse: "Chủ thể hoạt động và giao lưu tích cực để chiếm lĩnh kinh nghiệm XH.", keyRule: "Nhân cách chỉ hình thành & phát triển thông qua hoạt động và giao lưu của chính cá nhân.", trap: "Đây là yếu tố quyết định trực tiếp (không phải giáo dục!).", relatedChapter: 2 },
+      res_fac_edu: { badge: "Chương 2 • Phát triển cá nhân", title: "Giáo dục — Vai trò CHỦ ĐẠO", whenToUse: "Tác động có mục đích, kế hoạch của nhà trường và nhà giáo dục.", keyRule: "Định hướng đi trước đón đầu; can thiệp điều chỉnh di truyền, môi trường, tổ chức hoạt động cá nhân & tạo tiền đề tự giáo dục.", trap: "Giáo dục giữ vai trò chủ đạo nhưng KHÔNG 'vạn năng'!", relatedChapter: 2 }
     }
   };
 })();

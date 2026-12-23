@@ -24,13 +24,14 @@
     diagShowResult: false,
     mockCount: 30,
     mockDuration: 30,
-    mockChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true },
+    mockChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: false },
     mockOnlyDisputed: false,
     mockOnlyTraps: false,
     mockOnlyExpanded: false,
+    mockOnlyTeacherFocus: false,
     mockOnlyWrongHistory: false,
     mockOnlyBookmarked: false,
-    cheatChapters: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true },
+    cheatChapters: { 1: true, 2: true, 3: true, 4: true, 5: true },
     cheatShowRatios: true,
     cheatShowLaws: true,
     cheatShowQuotes: true
@@ -135,8 +136,12 @@
     return { stats, avgPct, weakest, weakestSections, totalWrong: Object.keys(wrongMap).length };
   }
 
+  function chTitleLabel(cid) {
+    return Number(cid) === 6 ? "Phụ lục Đề cũ" : `Chương ${cid}`;
+  }
+
   function buildRadarSvg(stats) {
-    const size = 264, cx = 132, cy = 132, maxR = 88, n = stats.length || 6;
+    const size = 264, cx = 132, cy = 132, maxR = 88, n = stats.length || 5;
     const pt = (i, f) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
       return { x: cx + Math.cos(a) * maxR * f, y: cy + Math.sin(a) * maxR * f };
@@ -144,7 +149,7 @@
     const poly = (f) => stats.map((_, i) => { const p = pt(i, f); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
     const dataPoly = stats.map((s, i) => { const p = pt(i, Math.max(0.08, s.pct / 100)); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
     return `
-      <svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:264px;display:block;margin:0 auto;" aria-label="Biểu đồ năng lực 6 chương">
+      <svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:264px;display:block;margin:0 auto;" aria-label="Biểu đồ năng lực 5 chương">
         ${[0.25, 0.5, 0.75, 1].map((r) => `<polygon points="${poly(r)}" fill="none" stroke="var(--border-strong)" stroke-width="1"/>`).join("")}
         ${stats.map((_, i) => { const p = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="var(--border-color)" stroke-width="1"/>`; }).join("")}
         <polygon points="${dataPoly}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
@@ -165,10 +170,10 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;">Radar Năng lực 6 Chương</h3>
+            <h3 style="margin:0;">Radar Năng lực 5 Chương</h3>
             <p class="muted-sm" style="margin:2px 0 0;">Trung bình: <strong class="mono">${avgPct}%</strong> • Lỗi chưa gỡ: <strong class="mono" style="color:var(--danger);">${totalWrong}</strong></p>
           </div>
-          <span class="tag accent mono">6 góc</span>
+          <span class="tag accent mono">5 chương</span>
         </div>
         ${buildRadarSvg(stats)}
         <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
@@ -252,7 +257,11 @@
         <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px;">
           ${hist.slice(0, 3).map((item) => {
             const found = exams.find((e) => e.id === item.examId);
-            const label = found ? `${found.code}: ${found.title}` : (String(item.examId).startsWith("retry") ? "Đề ôn lại câu từng sai" : "Đề thi thử tùy chỉnh");
+            const label = found
+              ? `${found.code}: ${found.title}`
+              : String(item.examId).startsWith("teacher-rand")
+                ? "Đề Ngẫu Nhiên 50 Câu Chuẩn Ma Trận Cô Dặn"
+                : (String(item.examId).startsWith("retry") ? "Đề ôn lại câu từng sai" : "Đề thi thử tùy chỉnh");
             const sc = Number(item.score10 || 0);
             return `
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:var(--bg-subtle);font-size:0.81rem;">
@@ -330,7 +339,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
         <div class="seg-tabs">
           <button class="seg-tab ${mState.mistakeSubTab === "quiz" ? "active" : ""}" data-mtab="quiz">${ico("alert", 14)} Câu từng sai &amp; Đã lưu (${allItems.length + (starredItems.filter((x) => x.isBookmarkedOnly).length)})</button>
-          <button class="seg-tab ${mState.mistakeSubTab === "diagnostic" ? "active" : ""}" data-mtab="diagnostic">${ico("target", 14)} Chẩn đoán nhanh 6 chương</button>
+          <button class="seg-tab ${mState.mistakeSubTab === "diagnostic" ? "active" : ""}" data-mtab="diagnostic">${ico("target", 14)} Chẩn đoán nhanh 5 chương</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span class="tag danger mono">Chưa gỡ: ${unfixedItems.length}</span>
@@ -359,7 +368,7 @@
           <div style="color:var(--success);margin-bottom:10px;">${ico("checkCircle", 42)}</div>
           <h3>Chưa có câu từng làm sai hoặc đánh dấu Sao!</h3>
           <p class="muted" style="margin:6px 0 18px;">Mỗi khi trả lời sai hoặc bấm nút <strong>Lưu sao</strong> ở bất kỳ câu hỏi nào, câu hỏi sẽ tự động gom vào đây (kèm đúng mục kiến thức để xem lại và làm lại bất cứ lúc nào).</p>
-          <button class="btn btn-primary btn-sm" id="go-diag-btn">${ico("target", 14)} Chạy Chẩn đoán nhanh 12 câu</button>
+          <button class="btn btn-primary btn-sm" id="go-diag-btn">${ico("target", 14)} Chạy Chẩn đoán nhanh 10 câu (5 chương)</button>
         </div>
       `;
       body.querySelector("#go-diag-btn").addEventListener("click", () => { mState.mistakeSubTab = "diagnostic"; renderMistakeNotebook(container); });
@@ -419,10 +428,10 @@
           <label style="font-size:0.84rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
             Chương:
             <select id="mk-ch-filter" class="form-input" style="width:auto;padding:5px 10px;">
-              <option value="all" ${mState.mistakeChapter === "all" ? "selected" : ""}>Tất cả 6 chương</option>
+              <option value="all" ${mState.mistakeChapter === "all" ? "selected" : ""}>Tất cả (5 chương + Phụ lục)</option>
               ${[1, 2, 3, 4, 5, 6].map((cid) => {
-                const cnt = allItems.filter((x) => Number(x.q.chapterId) === cid).length;
-                return `<option value="${cid}" ${String(mState.mistakeChapter) === String(cid) ? "selected" : ""}>Chương ${cid} (${cnt} câu)</option>`;
+                const cnt = sourceList.filter((x) => Number(x.q.chapterId) === cid).length;
+                return `<option value="${cid}" ${String(mState.mistakeChapter) === String(cid) ? "selected" : ""}>${chTitleLabel(cid)} (${cnt} câu)</option>`;
               }).join("")}
             </select>
           </label>
@@ -482,7 +491,7 @@
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
                     <span class="tag mono">#${idx + 1}</span>
                     <span class="tag ${isUnfixed ? "danger" : isStarOnly ? "warning" : "success"} mono">${isStarOnly ? "Đã lưu sao" : `${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần`}</span>
-                    <span class="tag">Chương ${q.chapterId}</span>
+                    <span class="tag">${chTitleLabel(q.chapterId)}</span>
                     ${loc ? `<span class="tag accent">Mục ${escHtml(loc.sec.id)}: ${escHtml(cleanSecTitle)}</span>` : ""}
                   </div>
                   <div style="font-size:1.02rem;font-weight:600;line-height:1.5;color:var(--text-primary);">${escHtml(stripHtml(q.questionHtml))}</div>
@@ -544,7 +553,7 @@
         <div class="quiz-card-head">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span class="tag ${isUnfixed ? "danger" : isStarOnly ? "warning" : "success"} mono">${isStarOnly ? "Câu đã lưu Sao" : `${isUnfixed ? "Chưa gỡ" : "Đã gỡ"} • Sai ${item.meta.count} lần`}</span>
-            <span class="tag">Chương ${q.chapterId}${loc ? ` • Mục ${escHtml(loc.sec.id)}` : ""}</span>
+            <span class="tag">${chTitleLabel(q.chapterId)}${loc ? ` • Mục ${escHtml(loc.sec.id)}` : ""}</span>
             ${q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
@@ -657,7 +666,7 @@
           : mState.mistakeScope === "fixed" ? "Đã gỡ"
           : mState.mistakeScope === "starred" ? "Đã lưu Sao"
           : "Tất cả từng sai";
-        const chLabel = mState.mistakeChapter === "all" ? "6 chương" : ("Chương " + mState.mistakeChapter);
+        const chLabel = mState.mistakeChapter === "all" ? "Tất cả" : chTitleLabel(mState.mistakeChapter);
         if (window.GDH_NAVIGATE) {
           window.GDH_NAVIGATE("exams", {
             examId: {
@@ -680,14 +689,14 @@
     if (!mState.diagActive) {
       body.innerHTML = `
         <div class="card" style="max-width:640px;margin:0 auto;text-align:center;padding:34px 24px;">
-          <h3>Chẩn đoán nhanh 12 câu (2 câu / chương)</h3>
-          <p class="muted" style="margin:8px 0 20px;">Quét nhanh toàn bộ 6 chương để tìm đúng lỗ hổng kiến thức cần ôn gấp.</p>
+          <h3>Chẩn đoán nhanh 10 câu (2 câu / chương)</h3>
+          <p class="muted" style="margin:8px 0 20px;">Quét nhanh toàn bộ 5 chương giáo trình chính thức (2023) để tìm đúng lỗ hổng kiến thức cần ôn gấp.</p>
           <button class="btn btn-primary btn-lg" id="diag-start">${ico("play", 15)} Bắt đầu chẩn đoán</button>
         </div>
       `;
       body.querySelector("#diag-start").addEventListener("click", () => {
         const picked = [];
-        [1, 2, 3, 4, 5, 6].forEach((cid) => {
+        [1, 2, 3, 4, 5].forEach((cid) => {
           const pool = ((data().quizzes && data().quizzes[cid]) || []).slice().sort(() => Math.random() - 0.5);
           picked.push(...pool.slice(0, 2));
         });
@@ -716,7 +725,7 @@
         <div class="card" style="max-width:700px;margin:0 auto;text-align:center;padding:30px 24px;">
           <h2>Kết quả Chẩn đoán: ${okTotal}/${qs.length}</h2>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 22px;">
-            ${[1, 2, 3, 4, 5, 6].map((cid) => {
+            ${[1, 2, 3, 4, 5].map((cid) => {
               const info = byCh[cid] || { ok: 0, total: 0 };
               return `<span class="tag ${info.ok === info.total ? "success" : info.ok === 0 ? "danger" : "warning"} mono">Ch.${cid}: ${info.ok}/${info.total}</span>`;
             }).join("")}
@@ -790,6 +799,7 @@
     const disputedCnt = allQs.filter((q) => !!q.disputeNote).length;
     const trapCnt = allQs.filter((q) => !!q.isTrapBank).length;
     const expCnt = allQs.filter((q) => !!q.isExpandedBank).length;
+    const teacherCnt = allQs.filter((q) => !!q.isTeacherFocus).length;
     const wrongHist = gamify().getWrongHistoryMap ? gamify().getWrongHistoryMap() : {};
     const everWrongCnt = allQs.filter((q) => !!wrongHist[q.id]).length;
     const bookmarkedSet = new Set(gamify().getBookmarkedQuizIds ? gamify().getBookmarkedQuizIds() : []);
@@ -799,7 +809,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h3 style="margin:0;">Tạo Đề Thi Thử Tùy Chỉnh (Ma trận riêng)</h3>
-            <p class="muted-sm" style="margin:2px 0 0;">Ngân hàng hiện có <strong class="mono">${allQs.length}</strong> câu hỏi (${expCnt ? `<strong style="color:var(--accent);">${expCnt} câu tự tạo mở rộng</strong> • ` : ""}<strong style="color:var(--danger);">${trapCnt} câu đánh đố &amp; vận dụng sâu</strong> • ${disputedCnt} câu đính chính pháp lý).</p>
+            <p class="muted-sm" style="margin:2px 0 0;">Ngân hàng hiện có <strong class="mono">${allQs.length}</strong> câu hỏi (${teacherCnt ? `<strong style="color:var(--danger);">★ ${teacherCnt} câu trọng tâm cô dặn</strong> • ` : ""}${expCnt ? `<strong style="color:var(--accent);">${expCnt} câu tự tạo mở rộng</strong> • ` : ""}<strong style="color:var(--danger);">${trapCnt} câu đánh đố &amp; vận dụng sâu</strong> • ${disputedCnt} câu đính chính).</p>
           </div>
           <button class="btn btn-primary" id="mg-launch">${ico("shuffle", 15)} Tạo &amp; Vào Phòng thi</button>
         </div>
@@ -816,6 +826,9 @@
               ${[15, 25, 30, 45, 60, 90].map((m) => `<option value="${m}" ${m === mState.mockDuration ? "selected" : ""}>${m} phút</option>`).join("")}
             </select>
           </label>
+          ${teacherCnt ? `<label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--danger);font-weight:800;">
+            <input type="checkbox" id="mg-teacher-focus" ${mState.mockOnlyTeacherFocus ? "checked" : ""} /> ★ Chỉ lấy câu Trọng tâm Cô Dặn (${teacherCnt})
+          </label>` : ""}
           <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--warning);font-weight:700;">
             <input type="checkbox" id="mg-wrong-hist" ${mState.mockOnlyWrongHistory ? "checked" : ""} /> Chỉ lấy câu từng làm sai (${everWrongCnt})
           </label>
@@ -833,11 +846,14 @@
           </label>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          ${[1, 2, 3, 4, 5, 6].map((cid) => `
+          ${[1, 2, 3, 4, 5].map((cid) => `
             <label style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--bg-subtle);font-size:0.8rem;font-weight:600;cursor:pointer;">
               <input type="checkbox" data-mg-ch="${cid}" ${mState.mockChapters[cid] ? "checked" : ""} /> Chương ${cid}
             </label>
           `).join("")}
+          <label style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--warning-soft);color:var(--warning);font-size:0.8rem;font-weight:700;cursor:pointer;" title="Bổ sung câu hỏi Lý luận dạy học từ bộ 101 & 153 câu trắc nghiệm cũ (ngoài 5 chương giáo trình 2023)">
+            <input type="checkbox" data-mg-ch="6" ${mState.mockChapters[6] ? "checked" : ""} /> + Phụ lục Lý luận DH (đề cũ)
+          </label>
         </div>
       </div>
     `;
@@ -845,6 +861,8 @@
     container.querySelector("#mg-dur").addEventListener("change", (e) => { mState.mockDuration = Number(e.target.value); });
     container.querySelector("#mg-wrong-hist").addEventListener("change", (e) => { mState.mockOnlyWrongHistory = e.target.checked; });
     container.querySelector("#mg-bookmarked").addEventListener("change", (e) => { mState.mockOnlyBookmarked = e.target.checked; });
+    const tfCb = container.querySelector("#mg-teacher-focus");
+    if (tfCb) tfCb.addEventListener("change", (e) => { mState.mockOnlyTeacherFocus = e.target.checked; });
     const expCb = container.querySelector("#mg-expanded");
     if (expCb) expCb.addEventListener("change", (e) => { mState.mockOnlyExpanded = e.target.checked; });
     container.querySelector("#mg-traps").addEventListener("change", (e) => { mState.mockOnlyTraps = e.target.checked; });
@@ -858,6 +876,7 @@
       let pool = getAllQuizzes().filter((q) => mState.mockChapters[q.chapterId]);
       if (mState.mockOnlyBookmarked) pool = pool.filter((q) => latestStarSet.has(q.id));
       if (mState.mockOnlyWrongHistory) pool = pool.filter((q) => !!latestWrongHist[q.id]);
+      if (mState.mockOnlyTeacherFocus) pool = pool.filter((q) => !!q.isTeacherFocus);
       if (mState.mockOnlyExpanded) pool = pool.filter((q) => !!q.isExpandedBank);
       if (mState.mockOnlyTraps) pool = pool.filter((q) => !!q.isTrapBank);
       if (mState.mockOnlyDisputed) pool = pool.filter((q) => !!q.disputeNote);
@@ -868,9 +887,11 @@
       pool = pool.slice().sort(() => Math.random() - 0.5).slice(0, mState.mockCount);
       onLaunchMock({
         id: "mock-" + Date.now(),
-        code: mState.mockOnlyBookmarked ? "Câu Đã Lưu" : mState.mockOnlyWrongHistory ? "Ôn Câu Sai" : mState.mockOnlyTraps ? "Bộ Đánh Đố" : mState.mockOnlyExpanded ? "Bộ Mở Rộng" : mState.mockOnlyDisputed ? "Bộ Đính Chính" : "Đề Tự Tạo",
+        code: mState.mockOnlyTeacherFocus ? "★ Cô Dặn" : mState.mockOnlyBookmarked ? "Câu Đã Lưu" : mState.mockOnlyWrongHistory ? "Ôn Câu Sai" : mState.mockOnlyTraps ? "Bộ Đánh Đố" : mState.mockOnlyExpanded ? "Bộ Mở Rộng" : mState.mockOnlyDisputed ? "Bộ Đính Chính" : "Đề Tự Tạo",
         year: "Tùy chỉnh",
-        title: mState.mockOnlyBookmarked
+        title: mState.mockOnlyTeacherFocus
+          ? `Đề Trọng Tâm Cô Dặn Tùy Chỉnh (${pool.length} câu)`
+          : mState.mockOnlyBookmarked
           ? `Ôn kỹ ${pool.length} câu Đã Lưu Sao`
           : mState.mockOnlyWrongHistory
             ? `Làm lại ${pool.length} câu Từng Làm Sai`
@@ -884,6 +905,8 @@
         subtitle: `Tạo ngẫu nhiên từ các chương đang chọn • Thời lượng ${mState.mockDuration} phút`,
         durationMin: mState.mockDuration,
         isCustomMock: true,
+        isTeacherExam: !!mState.mockOnlyTeacherFocus,
+        strictPencilRule: !!mState.mockOnlyTeacherFocus,
         questionIds: pool.map((q) => q.id)
       });
     });

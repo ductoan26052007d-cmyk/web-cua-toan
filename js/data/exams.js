@@ -66,7 +66,36 @@
     c1.slice(38, 47), c2.slice(38, 46), c3.slice(38, 47), c4.slice(38, 46), c5.slice(38, 46), c6.slice(38, 46)
   ]);
 
+  const tkSet1 = sets.teacherExam1 || [];
+  const tkSet2 = sets.teacherExam2 || [];
+
   window.GDH_DATA.exams = [
+    {
+      id: "exam-cokieu-1",
+      order: 16,
+      code: "Cô Dặn • Đề 01",
+      year: "Chuẩn Thi Thật 50 Câu",
+      title: "Phòng Thi Thử Trọng Tâm Cô Dặn — Đề Số 1 (Chuẩn Ma Trận C1–C5)",
+      subtitle: "50 câu bám sát 100% nội dung ôn buổi tổng kết (C1–C5): bẫy bỏ chữ 'Được' ở quyền GV, điền khuyết HĐGD & HĐTN, 3 nguyên lý, 6 bước KH chủ nhiệm, Mục 5.3 & cập nhật bỏ Hội đồng trường.",
+      durationMin: 50,
+      badge: "★ Trọng tâm Cô Dặn",
+      isTeacherExam: true,
+      strictPencilRule: true,
+      questionIds: tkSet1
+    },
+    {
+      id: "exam-cokieu-2",
+      order: 15,
+      code: "Cô Dặn • Đề 02",
+      year: "Chuẩn Thi Thật 50 Câu",
+      title: "Phòng Thi Thử Trọng Tâm Cô Dặn — Đề Số 2 (Chuẩn Ma Trận C1–C5)",
+      subtitle: "50 câu mới không trùng Đề 1 quét trọn mọi góc ra đề cô lưu ý: 'Cha làm thầy con đốt sách', 2 bình diện mục đích GD, trang 81 nguyên tắc HĐGD, động từ tình huống HĐTN & yêu cầu người chủ trì.",
+      durationMin: 50,
+      badge: "★ Trọng tâm Cô Dặn",
+      isTeacherExam: true,
+      strictPencilRule: true,
+      questionIds: tkSet2
+    },
     {
       id: "exam-ext2",
       order: 14,

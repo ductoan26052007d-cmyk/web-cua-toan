@@ -213,7 +213,7 @@
     },
 
     6: {
-      center: ["CHƯƠNG 6", "Lý luận dạy học", "& Nhân cách"],
+      center: ["PHỤ LỤC ĐỀ CŨ", "Lý luận dạy học", "Đại cương"],
       left: [
         {
           id: "6-b1", color: "#e11d48", title: "4 Yếu tố & Chữ “Tài”",
@@ -433,7 +433,7 @@
     backdrop.innerHTML = `
       <div class="slide-deck-top">
         <div style="display:flex;align-items:center;gap:10px;">
-          <span style="padding:4px 10px;border-radius:999px;background:${CH_COLOR[chId] || "#2563eb"};color:#fff;font-size:0.78rem;font-weight:800;">Chương ${chId}</span>
+          <span style="padding:4px 10px;border-radius:999px;background:${CH_COLOR[chId] || "#2563eb"};color:#fff;font-size:0.78rem;font-weight:800;">${Number(chId) === 6 ? "Phụ lục Đề cũ" : `Chương ${chId}`}</span>
           <span style="font-weight:700;font-size:1.02rem;">${esc(title || `Sơ đồ tư duy Chương ${chId}`)}</span>
         </div>
         <button class="slide-deck-btn" data-mm-close>${ico("x", 16)} Đóng (ESC)</button>

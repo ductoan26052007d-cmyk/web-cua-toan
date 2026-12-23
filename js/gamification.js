@@ -470,8 +470,9 @@
         }
       }
     };
+    const coreReadCnt = (state.chaptersRead || []).filter((cid) => Number(cid) >= 1 && Number(cid) <= 5).length;
     if (state.chaptersRead.length >= 1) unlock("first_chapter");
-    if (state.chaptersRead.length >= 6) unlock("all_chapters");
+    if (coreReadCnt >= 5) unlock("all_chapters");
     if (state.quizzesCorrectIds.length >= 25) unlock("quiz_25");
     if (state.quizzesCorrectIds.length >= 100) unlock("quiz_100");
     if (state.quizzesCorrectIds.length >= 250) unlock("quiz_250");

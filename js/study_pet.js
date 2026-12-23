@@ -111,6 +111,7 @@
 
   function defaultPetState() {
     return {
+      enabled: true,
       date: todayStr(),
       species: "cat",
       name: "Mèo Giám Thị",
@@ -128,6 +129,7 @@
       if (!raw) return defaultPetState();
       const parsed = JSON.parse(raw);
       const st = Object.assign(defaultPetState(), parsed);
+      st.enabled = st.enabled !== false;
       if (!SPECIES.some((s) => s.id === st.species)) st.species = "cat";
       st.anger = Math.max(0, Math.min(10, Number(st.anger) || 0));
       st.redeemProgress = Math.max(0, Math.min(4, Number(st.redeemProgress) || 0));
@@ -384,6 +386,7 @@
   }
 
   function onOwnerLeftAndReturned(info) {
+    if (!petState.enabled) return;
     const awaySec = (info && info.awaySec) || 4;
     const step = awaySec >= 90 ? 2 : 1;
     petState.leaveHitsToday = (petState.leaveHitsToday || 0) + 1;
@@ -397,7 +400,7 @@
   }
 
   function onCorrectStudyAction() {
-    if (petState.anger <= 0) return;
+    if (!petState.enabled || petState.anger <= 0) return;
     petState.redeemProgress = (petState.redeemProgress || 0) + 1;
     if (petState.redeemProgress >= 5) {
       petState.redeemProgress = 0;
@@ -414,6 +417,7 @@
 
   // Render inline Pet Roast Banner right inside the Fullscreen Focus Shield!
   function renderShieldRoastHtml() {
+    if (!petState.enabled) return "";
     const lv = petState.anger;
     const col = angerColor(lv);
     return `
@@ -454,6 +458,12 @@
 
   function renderDock() {
     const root = ensureRoot();
+    if (!petState.enabled) {
+      root.style.display = "none";
+      root.innerHTML = "";
+      return;
+    }
+    root.style.display = "";
     const lv = petState.anger;
     const col = angerColor(lv);
     const shakeCls = lv === 10 ? "pet-shake-demon" : lv >= 7 ? "pet-shake-hard" : lv >= 4 ? "pet-shake-mid" : "pet-shake-idle";
@@ -513,14 +523,17 @@
 
           <!-- Fun Interactive Actions -->
           <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border-color);">
-            <button type="button" class="btn btn-outline btn-sm" id="pet-apologize-btn" style="font-size:0.75rem;padding:5px 9px;">
-              🤚 Xoa đầu xin lỗi
+            <button type="button" class="btn btn-outline btn-sm" id="pet-apologize-btn" style="font-size:0.74rem;padding:5px 8px;">
+              🤚 Xoa đầu
             </button>
-            <button type="button" class="btn btn-outline btn-sm" id="pet-poke-angry-btn" style="font-size:0.75rem;padding:5px 9px;color:var(--danger);border-color:rgba(220,38,38,0.35);" title="Tăng thử +1 mức tức giận để xem pet mắng">
-              💢 Chọc tức (+1 nộ)
+            <button type="button" class="btn btn-outline btn-sm" id="pet-poke-angry-btn" style="font-size:0.74rem;padding:5px 8px;color:var(--danger);border-color:rgba(220,38,38,0.35);" title="Tăng thử +1 mức tức giận để xem pet mắng">
+              💢 Chọc (+1)
             </button>
-            <button type="button" class="btn btn-ghost btn-sm" id="pet-toggle-min-btn" style="font-size:0.75rem;padding:5px 8px;">
+            <button type="button" class="btn btn-ghost btn-sm" id="pet-toggle-min-btn" style="font-size:0.74rem;padding:5px 7px;">
               ${petState.minimized ? "Hiện lớn" : "Thu gọn"}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="pet-disable-btn" style="font-size:0.74rem;padding:5px 8px;color:var(--danger);" title="Ẩn và tắt hoàn toàn thú cưng giám thị">
+              🚫 Tắt Pet
             </button>
           </div>
         </div>
@@ -632,9 +645,44 @@
       savePetState();
       renderDock();
     });
+
+    const disBtn = root.querySelector("#pet-disable-btn");
+    if (disBtn) disBtn.addEventListener("click", () => {
+      setEnabled(false);
+    });
+  }
+
+  function setEnabled(flag, silent) {
+    petState.enabled = !!flag;
+    if (!petState.enabled) {
+      if (bubbleHideTimer) clearTimeout(bubbleHideTimer);
+      bubbleVisible = false;
+      panelOpen = false;
+    }
+    savePetState();
+    renderDock();
+    window.dispatchEvent(new CustomEvent("gdh:pet-toggled", { detail: { enabled: petState.enabled } }));
+    if (!silent && gamify() && gamify().showToast) {
+      if (petState.enabled) {
+        gamify().showToast(`Đã bật lại ${petState.name}! Học nghiêm túc nhé chủ nhân!`, "success", "sparkles");
+      } else {
+        gamify().showToast("Đã tắt Thú cưng giám thị. Bật lại ở biểu tượng Chủ đề (góc phải trên) hoặc Công cụ → Cài đặt.", "", "checkCircle");
+      }
+    }
+    return petState.enabled;
+  }
+
+  function toggleEnabled(silent) {
+    return setEnabled(!petState.enabled, silent);
   }
 
   function openPanel() {
+    if (!petState.enabled) {
+      setEnabled(true, true);
+      if (gamify() && gamify().showToast) {
+        gamify().showToast(`Đã bật lại ${petState.name}!`, "success", "sparkles");
+      }
+    }
     panelOpen = true;
     bubbleVisible = false;
     renderDock();
@@ -647,6 +695,9 @@
   window.GDH_PET = {
     init,
     openPanel,
+    isEnabled: () => !!petState.enabled,
+    setEnabled,
+    toggleEnabled,
     onOwnerLeftAndReturned,
     onCorrectStudyAction,
     renderShieldRoastHtml,

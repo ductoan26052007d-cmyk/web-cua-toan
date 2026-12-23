@@ -151,6 +151,12 @@
     ],
     5: [
       {
+        secId: "5.5",
+        patterns: [
+          [/quy trình thiết kế.*chủ đề|thiết kế kế hoạch.*chủ đề|5 bước thiết kế|xác định chủ đề, mục tiêu|thiết kế tiến trình|chuẩn bị tổ chức chủ đề|điều kiện tổ chức.*trải nghiệm|sự đồng thuận.*lực lượng xã hội/i, 13]
+        ]
+      },
+      {
         secId: "5.4",
         patterns: [
           [/đánh giá.*hđtn|kiểm tra.*đánh giá|mục đích.*đánh giá|hạn chế bớt|công cụ đánh giá|phương pháp quan sát|trao đổi ý kiến|đánh giá sản phẩm|trắc nghiệm|phiếu ghi chép|bảng khảo sát|hồ sơ học tập|hồ sơ hoạt động|portfolio|kwlh|thang đo|bảng kiểm|phương tiện minh chứng|tự chọn sản phẩm|viết cảm nghĩ/i, 12],
@@ -209,8 +215,12 @@
     ]
   };
 
+  function allChapters() {
+    return (data().chapters || []).concat(data().bonusChapters || []);
+  }
+
   function resolveSection(q) {
-    const chapters = data().chapters || [];
+    const chapters = allChapters();
     const ch = chapters.find((c) => Number(c.id) === Number(q && q.chapterId)) || chapters[0];
     if (!ch || !ch.sections || !ch.sections.length) return null;
 
@@ -284,7 +294,7 @@
 
   // Open an in-place Knowledge Peek modal without losing quiz/exam state
   function openPeekModal(chId, secId) {
-    const chapters = data().chapters || [];
+    const chapters = allChapters();
     const ch = chapters.find((c) => Number(c.id) === Number(chId));
     if (!ch) return;
     const secIdx = Math.max(0, (ch.sections || []).findIndex((s) => s.id === String(secId)));

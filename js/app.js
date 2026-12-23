@@ -93,6 +93,8 @@
   };
 
   function data() { return window.GDH_DATA || {}; }
+  function allChapters() { return (data().chapters || []).concat(data().bonusChapters || []); }
+  function chOptLabel(cid) { return Number(cid) === 6 ? "Phụ lục: Lý luận DH (đề cũ)" : `Chương ${cid}`; }
   function gamify() { return window.GDH_GAMIFICATION; }
   function ico(name, size, cls) { return window.GDH_ICON ? window.GDH_ICON(name, size, cls) : ""; }
   function escHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -125,9 +127,22 @@
       }
       if (opts.sectionIdx !== undefined) appState.theorySectionIdx = Number(opts.sectionIdx);
       if (opts.theorySubTab) appState.theorySubTab = opts.theorySubTab;
+      if (opts.quizFilter) {
+        const targetChId = Number(opts.chapterId) || appState.selectedChapterId || 1;
+        const chObj = allChapters().find((c) => c.id === targetChId);
+        const chQs = (data().quizzes && data().quizzes[targetChId]) || [];
+        if (chObj && chQs.length) {
+          const qs = ensureChapterQuizState(chObj, chQs);
+          qs.filter = opts.quizFilter;
+          qs.secFilter = "all";
+          qs.search = "";
+          qs.currentIdx = qs.idxByFilter[opts.quizFilter] || 0;
+          saveChapterQuizState();
+        }
+      }
       if (opts.quizId) {
         const targetChId = Number(opts.chapterId) || appState.selectedChapterId || 1;
-        const chObj = (data().chapters || []).find((c) => c.id === targetChId);
+        const chObj = allChapters().find((c) => c.id === targetChId);
         const chQs = (data().quizzes && data().quizzes[targetChId]) || [];
         if (chObj && chQs.length) {
           const qs = ensureChapterQuizState(chObj, chQs);
@@ -235,8 +250,9 @@
     const prefs = gamify().getPrefs();
     const chapters = data().chapters || [];
     const totalQs = getAllQuizzes().length;
-    const totalSecs = chapters.reduce((a, c) => a + (c.sections || []).length, 0);
-    const doneSecs = st.sectionsMastered.length;
+    const coreSecIds = new Set(chapters.flatMap((c) => (c.sections || []).map((s) => s.id)));
+    const totalSecs = coreSecIds.size;
+    const doneSecs = (st.sectionsMastered || []).filter((id) => coreSecIds.has(id)).length;
     const nextCh = chapters.find((c) => !st.chaptersRead.includes(c.id)) || chapters[0];
     const wrongCnt = gamify().getWrongCount();
     const everWrongCnt = gamify().getEverWrongCount ? gamify().getEverWrongCount() : wrongCnt;
@@ -333,10 +349,28 @@
         </section>
       ` : ""}
 
+      <section class="teacher-home-spotlight">
+        <div style="flex:1;min-width:270px;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="tag danger">★ Phòng Thi Thử Trọng Tâm Cô Dặn</span>
+            <span class="tag accent mono">Chuẩn 50 Câu • Chương 1–5</span>
+            <span class="tag warning">Chỉ mang bút chì • Nộp lại đề &amp; nháp</span>
+          </div>
+          <h3 style="margin:0 0 4px;font-size:1.1rem;">Ôn trúng trọng tâm Buổi Tổng Kết (100 câu mới • 2 Đề chuẩn 50 câu &amp; 5 dạng bẫy thi)</h3>
+          <p class="muted-sm" style="margin:0;line-height:1.5;">Bao trọn bẫy bỏ chữ <em>“Được”</em> ở quyền GV, điền khuyết HĐGD &amp; HĐTN, 3 nguyên lý, 6 bước KH chủ nhiệm, Mục 5.3 HĐTN &amp; cập nhật <strong>bỏ Hội đồng trường</strong>.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" id="home-tk-de1">${ico("play", 14)} Thi Đề Cô Dặn 01</button>
+          <button type="button" class="btn btn-primary btn-sm" id="home-tk-de2">${ico("play", 14)} Thi Đề Cô Dặn 02</button>
+          <button type="button" class="btn btn-outline btn-sm" id="home-tk-rand">${ico("shuffle", 14)} Sinh Đề 50 Câu</button>
+          <button type="button" class="btn btn-soft btn-sm" id="home-tk-guide">${ico("book", 14)} Nội dung cô dặn</button>
+        </div>
+      </section>
+
       <section>
         <div class="home-section-head">
-          <h2>Tự học 6 Chương</h2>
-          <span class="muted-sm mono">${doneSecs}/${totalSecs} bài nhỏ • ${st.quizzesCorrectIds.length}/${totalQs} câu đúng</span>
+          <h2>Tự học 5 Chương Giáo trình</h2>
+          <span class="muted-sm mono">${doneSecs}/${totalSecs} chuyên đề • ${st.quizzesCorrectIds.length}/${totalQs} câu đúng</span>
         </div>
         <div class="course-grid-3">
           ${chapters.map((ch) => {
@@ -490,6 +524,14 @@
     if (openCloze) openCloze.addEventListener("click", () => navigate("arena", { arenaSubTab: "cloze" }));
     const openFlock = main.querySelector("#home-open-flock");
     if (openFlock) openFlock.addEventListener("click", () => { if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.openModal(); });
+    const hTk1 = main.querySelector("#home-tk-de1");
+    if (hTk1) hTk1.addEventListener("click", () => navigate("exams", { examId: "exam-cokieu-1" }));
+    const hTk2 = main.querySelector("#home-tk-de2");
+    if (hTk2) hTk2.addEventListener("click", () => navigate("exams", { examId: "exam-cokieu-2" }));
+    const hTkRand = main.querySelector("#home-tk-rand");
+    if (hTkRand) hTkRand.addEventListener("click", () => launchRandomTeacherMock());
+    const hTkGuide = main.querySelector("#home-tk-guide");
+    if (hTkGuide) hTkGuide.addEventListener("click", () => openTeacherReviewGuideModal("rules"));
     main.querySelector("#hub-mistakes").addEventListener("click", () => navigate("arena", { arenaSubTab: "mistakes" }));
     main.querySelector("#hub-cloze").addEventListener("click", () => navigate("arena", { arenaSubTab: "cloze" }));
     main.querySelector("#hub-speed").addEventListener("click", () => navigate("arena", { arenaSubTab: "speed" }));
@@ -501,7 +543,8 @@
   // =========================================================================
   function renderTheoryView(main) {
     const chapters = data().chapters || [];
-    const ch = chapters.find((c) => c.id === appState.selectedChapterId) || chapters[0];
+    const allChs = allChapters();
+    const ch = allChs.find((c) => c.id === appState.selectedChapterId) || chapters[0];
     if (!ch) return;
     appState.selectedChapterId = ch.id;
     const chQuizzes = (data().quizzes && data().quizzes[ch.id]) || [];
@@ -618,6 +661,7 @@
   function getFilteredChapterQuizzes(allQuizzes, qs) {
     const qStr = (qs.search || "").trim().toLowerCase();
     return allQuizzes.filter((q) => {
+      if (qs.filter === "teacher" && !q.isTeacherFocus) return false;
       if (qs.filter === "traps" && !q.isTrapBank) return false;
       if (qs.filter === "expanded" && !q.isExpandedBank) return false;
       if (qs.filter === "starred" && !(gamify().isQuizBookmarked && gamify().isQuizBookmarked(q.id))) return false;
@@ -638,6 +682,7 @@
     const qs = ensureChapterQuizState(ch, allQuizzes);
     const trapCnt = allQuizzes.filter((q) => !!q.isTrapBank).length;
     const expCnt = allQuizzes.filter((q) => !!q.isExpandedBank).length;
+    const teacherCnt = allQuizzes.filter((q) => !!q.isTeacherFocus).length;
     const starCnt = allQuizzes.filter((q) => gamify().isQuizBookmarked && gamify().isQuizBookmarked(q.id)).length;
     const quizzes = getFilteredChapterQuizzes(allQuizzes, qs);
     const answeredCnt = quizzes.filter((q) => qs.answers[q.id] !== undefined).length;
@@ -648,6 +693,7 @@
     const filterTabsHtml = `
       <div class="seg-tabs" style="padding:3px;">
         <button class="seg-tab ${qs.filter === "all" ? "active" : ""}" data-qfilter="all" style="padding:4px 10px;font-size:0.78rem;">Tất cả (${allQuizzes.length})</button>
+        ${teacherCnt ? `<button class="seg-tab ${qs.filter === "teacher" ? "active" : ""}" data-qfilter="teacher" style="padding:4px 10px;font-size:0.78rem;">★ Cô dặn (${teacherCnt})</button>` : ""}
         ${expCnt ? `<button class="seg-tab ${qs.filter === "expanded" ? "active" : ""}" data-qfilter="expanded" style="padding:4px 10px;font-size:0.78rem;">Mở rộng mới (${expCnt})</button>` : ""}
         ${trapCnt ? `<button class="seg-tab ${qs.filter === "traps" ? "active" : ""}" data-qfilter="traps" style="padding:4px 10px;font-size:0.78rem;">Đánh đố (${trapCnt})</button>` : ""}
         <button class="seg-tab ${qs.filter === "starred" ? "active" : ""}" data-qfilter="starred" style="padding:4px 10px;font-size:0.78rem;">${ico("starFill", 12)} Đã lưu (${starCnt})</button>
@@ -743,6 +789,7 @@
         <div class="quiz-card-head">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span class="tag accent mono">Câu ${idx + 1}/${total}</span>
+            ${q.isTeacherFocus ? `<span class="tag danger">★ Cô dặn</span>` : ""}
             ${loc ? `<span class="tag">Mục ${escHtml(loc.sec.id)}</span>` : ""}
             ${prefs.showSourceBadges && q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
             ${q.disputeNote && prefs.showDisputeNotes ? `<span class="tag warning">Có đính chính</span>` : ""}
@@ -898,6 +945,37 @@
     const customDraft = window.GDH_EXAM_ROOM && window.GDH_EXAM_ROOM.getLatestCustomDraft
       ? window.GDH_EXAM_ROOM.getLatestCustomDraft()
       : null;
+    const teacherExams = exams.filter((e) => !!e.isTeacherExam);
+    const regularExams = exams.filter((e) => !e.isTeacherExam);
+    const renderExamCardHtml = (ex, highlightTeacher) => {
+      const best = st.examBestScores[ex.id];
+      const done = st.examsCompleted.includes(ex.id);
+      const draft = window.GDH_EXAM_ROOM && window.GDH_EXAM_ROOM.getDraft ? window.GDH_EXAM_ROOM.getDraft(ex.id) : null;
+      const draftCnt = draft ? (draft.answeredCount || Object.keys(draft.answers || {}).length) : 0;
+      const totalQ = (ex.questionIds || []).length;
+      return `
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;${draft ? "border-color:var(--accent);" : highlightTeacher ? "border-color:var(--border-strong);background:var(--bg-surface);" : ""}">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span class="tag ${highlightTeacher ? "danger" : "accent"} mono">${escHtml(ex.code)} • ${escHtml(ex.year)}</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                ${draft ? `<span class="tag warning mono">Đang làm ${draftCnt}/${totalQ}</span>` : ""}
+                <span class="tag ${String(ex.badge || "").includes("Cô Dặn") || String(ex.badge || "").includes("Đánh đố") ? "danger" : ex.badge === "Đã đính chính" ? "warning" : String(ex.badge || "").includes("Mở rộng") ? "accent" : done ? "success" : ""}">${best !== undefined ? `Kỷ lục ${best.toFixed(2)}đ` : escHtml(ex.badge)}</span>
+              </div>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:1.08rem;">${escHtml(ex.title)}</h3>
+            <p class="muted-sm" style="margin:0;line-height:1.5;">${escHtml(ex.subtitle)}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-color);gap:8px;flex-wrap:wrap;">
+            <span class="mono muted-sm" style="font-size:0.78rem;">${totalQ} câu • ${ex.durationMin} phút${highlightTeacher ? " • Quy chế bút chì" : ""}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${draft ? `<button class="btn btn-ghost btn-sm" data-reset-draft="${ex.id}" title="Xóa bản đang làm dở để làm lại từ đầu">${ico("rotate", 13)}</button>` : ""}
+              <button class="btn btn-primary btn-sm" data-open-exam="${ex.id}">${draft ? `Tiếp tục (${draftCnt}/${totalQ})` : done ? "Làm lại" : "Vào thi"} ${ico("arrowRight", 14)}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    };
     main.innerHTML = `
       ${renderPracticeHubBar("exams")}
       <div class="page-head" style="margin-bottom:16px;">
@@ -905,6 +983,7 @@
           <h1 class="page-title">Phòng Thi Trắc Nghiệm &amp; Bộ Đề Tổng Ôn</h1>
           <p class="page-subtitle">Làm thử như thi thật có đồng hồ đếm ngược, tự động lưu tiến độ khi thoát ra, gắn cờ xem lại &amp; chấm điểm thang 10 tức thì.</p>
         </div>
+        <button type="button" class="btn btn-soft btn-sm" id="exams-open-tguide">${ico("book", 14)} Xem Nội dung ôn &amp; Lưu ý Cô dặn</button>
       </div>
       ${customDraft && customDraft.examMeta ? `
         <div class="card" style="margin-bottom:16px;border-left:4px solid var(--warning);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
@@ -917,6 +996,48 @@
             <button class="btn btn-ghost btn-sm" id="discard-custom-draft">${ico("trash", 14)} Bỏ bản lưu</button>
           </div>
         </div>
+      ` : ""}
+      ${teacherExams.length ? `
+        <section class="teacher-exam-hub">
+          <div class="teacher-hub-top">
+            <div style="flex:1;min-width:260px;">
+              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:7px;">
+                <span class="tag danger">★ Buổi Tổng Kết Cô Kiều (16/12/2026)</span>
+                <span class="tag accent mono">Chuẩn Đề Thi Thật 50 Câu • Chương 1–5</span>
+                <span class="tag success mono">100 câu chuyên biệt mới</span>
+              </div>
+              <h2 style="margin:0 0 5px;font-size:1.3rem;">Phòng Thi Thử Trọng Tâm Cô Dặn (Chương 1 – Chương 5)</h2>
+              <p class="muted-sm" style="margin:0;line-height:1.55;">Thiết kế bám sát 100% <strong>5 dạng bẫy ra đề</strong>, các mục đánh dấu ★ từng chương và trọn bộ <strong>“đáp án cứng”</strong> cô dặn (gồm cập nhật thực tế <strong>Hội đồng trường đã bị loại bỏ</strong>).</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm" id="launch-teacher-random-50">${ico("shuffle", 14)} Sinh Đề Ngẫu Nhiên 50 Câu Cô Dặn</button>
+              <button type="button" class="btn btn-outline btn-sm" id="open-teacher-guide-btn">${ico("lightbulb", 14)} Cẩm nang 5 Bẫy &amp; Đáp án cứng</button>
+            </div>
+          </div>
+
+          <div class="pencil-rule-strip">
+            <div class="pencil-rule-pill">
+              <strong>1. Cấu trúc đề thi thật</strong>
+              50 câu trắc nghiệm (Chương 1 → Chương 5), làm bài trực tiếp ngay trên tờ đề thi.
+            </div>
+            <div class="pencil-rule-pill">
+              <strong>2. Vật dụng mang vào phòng</strong>
+              <strong>Chỉ được mang bút chì!</strong> Giám thị phát tờ đề thi và giấy nháp.
+            </div>
+            <div class="pencil-rule-pill">
+              <strong>3. Lưu ý bắt buộc khi ra về</strong>
+              <strong>Phải nộp lại toàn bộ đề thi và giấy nháp</strong> (chỉ cầm bút chì ra khỏi phòng).
+            </div>
+            <div class="pencil-rule-pill">
+              <strong>4. 5 Dạng bẫy trọng tâm</strong>
+              Bỏ chữ <em>“Được”</em> quyền GV • Điền khuyết HĐGD &amp; HĐTN • Sắp xếp 5–6 bước • Động từ tình huống • Nhóm PP &amp; Mục 5.3.
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:14px;">
+            ${teacherExams.map((ex) => renderExamCardHtml(ex, true)).join("")}
+          </div>
+        </section>
       ` : ""}
       <div class="card wrong-hub-card">
         <div style="flex:1;min-width:260px;">
@@ -936,36 +1057,11 @@
         </div>
       </div>
       <div id="mock-gen-slot"></div>
+      <div class="home-section-head" style="margin:18px 0 10px;">
+        <h3 style="margin:0;font-size:1.08rem;">Bộ Đề Thực Chiến Mở Rộng &amp; Ngân Hàng Đề Cũ (${regularExams.length} bộ đề)</h3>
+      </div>
       <div class="grid-2" style="gap:14px;">
-        ${exams.map((ex) => {
-          const best = st.examBestScores[ex.id];
-          const done = st.examsCompleted.includes(ex.id);
-          const draft = window.GDH_EXAM_ROOM && window.GDH_EXAM_ROOM.getDraft ? window.GDH_EXAM_ROOM.getDraft(ex.id) : null;
-          const draftCnt = draft ? (draft.answeredCount || Object.keys(draft.answers || {}).length) : 0;
-          const totalQ = (ex.questionIds || []).length;
-          return `
-            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;${draft ? "border-color:var(--accent);" : ""}">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-                  <span class="tag accent mono">${escHtml(ex.code)} • ${escHtml(ex.year)}</span>
-                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                    ${draft ? `<span class="tag warning mono">Đang làm ${draftCnt}/${totalQ}</span>` : ""}
-                    <span class="tag ${String(ex.badge || "").includes("Đánh đố") ? "danger" : ex.badge === "Đã đính chính" ? "warning" : String(ex.badge || "").includes("Mở rộng") ? "accent" : done ? "success" : ""}">${best !== undefined ? `Kỷ lục ${best.toFixed(2)}đ` : escHtml(ex.badge)}</span>
-                  </div>
-                </div>
-                <h3 style="margin:0 0 6px;font-size:1.08rem;">${escHtml(ex.title)}</h3>
-                <p class="muted-sm" style="margin:0;line-height:1.5;">${escHtml(ex.subtitle)}</p>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-color);gap:8px;flex-wrap:wrap;">
-                <span class="mono muted-sm" style="font-size:0.78rem;">${totalQ} câu • ${ex.durationMin} phút</span>
-                <div style="display:flex;gap:6px;align-items:center;">
-                  ${draft ? `<button class="btn btn-ghost btn-sm" data-reset-draft="${ex.id}" title="Xóa bản đang làm dở để làm lại từ đầu">${ico("rotate", 13)}</button>` : ""}
-                  <button class="btn btn-primary btn-sm" data-open-exam="${ex.id}">${draft ? `Tiếp tục (${draftCnt}/${totalQ})` : done ? "Làm lại" : "Vào thi"} ${ico("arrowRight", 14)}</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("")}
+        ${regularExams.map((ex) => renderExamCardHtml(ex, false)).join("")}
       </div>
     `;
     bindHubBar(main);
@@ -1019,6 +1115,11 @@
     }
     const openWrongNb = main.querySelector("#open-wrong-notebook");
     if (openWrongNb) openWrongNb.addEventListener("click", () => navigate("arena", { arenaSubTab: "mistakes" }));
+    const randTeacherBtn = main.querySelector("#launch-teacher-random-50");
+    if (randTeacherBtn) randTeacherBtn.addEventListener("click", () => launchRandomTeacherMock());
+    [main.querySelector("#open-teacher-guide-btn"), main.querySelector("#exams-open-tguide")].forEach((btn) => {
+      if (btn) btn.addEventListener("click", () => openTeacherReviewGuideModal("rules"));
+    });
     main.querySelectorAll("[data-reset-draft]").forEach((b) => b.addEventListener("click", () => {
       if (confirm("Xóa tiến độ đang làm dở của đề này?")) {
         window.GDH_EXAM_ROOM.clearDraft(b.dataset.resetDraft);
@@ -1064,8 +1165,8 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
         <input class="form-input" id="sit-search" placeholder="Tìm tình huống (vd: bắt nạt, 12A4, quán net, vò bài...)" value="${escHtml(appState.sitSearch)}" style="flex:1;min-width:200px;" />
         <select class="form-input" id="sit-ch-filter" style="width:auto;">
-          <option value="all">Mọi chương</option>
-          ${[1, 2, 3, 4, 5, 6].map((c) => `<option value="${c}" ${appState.sitFilterChapter === String(c) ? "selected" : ""}>Chương ${c}</option>`).join("")}
+          <option value="all">Mọi chương (1–5)</option>
+          ${[1, 2, 3, 4, 5].map((c) => `<option value="${c}" ${appState.sitFilterChapter === String(c) ? "selected" : ""}>Chương ${c}</option>`).join("")}
         </select>
         <select class="form-input" id="sit-diff-filter" style="width:auto;">
           <option value="all">Mọi mức độ</option>
@@ -1197,10 +1298,10 @@
             <span class="tag warning mono">${ico("trophy", 13)} Kỷ lục: ${st.arenaBestScore} điểm</span>
             <span class="tag accent mono">${ico("flame", 13)} Max Combo: ×${st.arenaBestCombo}</span>
           </div>
-          <div style="max-width:290px;margin:0 auto 20px;">
+          <div style="max-width:310px;margin:0 auto 20px;">
             <select id="arena-ch-sel" class="form-input">
-              <option value="all" ${appState.arenaChapterFilter === "all" ? "selected" : ""}>Tất cả 6 Chương (${getAllQuizzes().length} câu)</option>
-              ${[1, 2, 3, 4, 5, 6].map((cid) => `<option value="${cid}" ${appState.arenaChapterFilter === String(cid) ? "selected" : ""}>Chỉ Chương ${cid}</option>`).join("")}
+              <option value="all" ${appState.arenaChapterFilter === "all" ? "selected" : ""}>Tất cả ngân hàng (${getAllQuizzes().length} câu)</option>
+              ${[1, 2, 3, 4, 5, 6].map((cid) => `<option value="${cid}" ${appState.arenaChapterFilter === String(cid) ? "selected" : ""}>${cid === 6 ? "Phụ lục: Lý luận DH (đề cũ)" : `Chỉ Chương ${cid}`}</option>`).join("")}
             </select>
           </div>
           <button class="btn btn-primary btn-lg" id="arena-start-btn">${ico("play", 16)} Bắt đầu Đấu trường</button>
@@ -1253,7 +1354,7 @@
         </div>
         <div class="card quiz-main-card">
           <div class="quiz-card-head">
-            <span class="tag accent">Chương ${q.chapterId}</span>
+            <span class="tag accent">${chOptLabel(q.chapterId)}</span>
             <button class="btn btn-ghost btn-sm" id="stop-arena-btn">Kết thúc sớm</button>
           </div>
           <div class="quiz-q-stem">${q.questionHtml}</div>
@@ -1362,8 +1463,8 @@
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px;">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <select id="fc-ch" class="form-input" style="width:auto;">
-            <option value="all">Tất cả 6 Chương</option>
-            ${[1, 2, 3, 4, 5, 6].map((cid) => `<option value="${cid}" ${appState.fcChapterFilter === String(cid) ? "selected" : ""}>Chương ${cid}</option>`).join("")}
+            <option value="all">Tất cả (5 Chương + Phụ lục)</option>
+            ${[1, 2, 3, 4, 5, 6].map((cid) => `<option value="${cid}" ${appState.fcChapterFilter === String(cid) ? "selected" : ""}>${chOptLabel(cid)}</option>`).join("")}
           </select>
           <select id="fc-cat" class="form-input" style="width:auto;">
             <option value="all">Mọi nhóm thẻ</option>
@@ -1394,7 +1495,7 @@
             <span class="mono muted-sm" style="font-weight:700;">THẺ ${appState.fcIndex + 1} / ${filtered.length}</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <span class="tag ${lvMeta[1]}">${lvMeta[0]}</span>
-              <span class="tag">Ch.${card.chapterId}</span>
+              <span class="tag">${card.chapterId === 6 ? "Phụ lục" : `Ch.${card.chapterId}`}</span>
               <span class="tag accent">${escHtml(card.category)}</span>
             </div>
           </div>
@@ -1693,9 +1794,15 @@
     const items = [];
 
     if (!q) {
+      const petOn = window.GDH_PET && window.GDH_PET.isEnabled ? window.GDH_PET.isEnabled() : true;
       items.push(
+        { group: "★ Trọng tâm Cô Dặn", tag: "50 câu C1–C5", title: "Phòng Thi Thử Trọng Tâm Cô Dặn — Đề Số 1 (Chuẩn quy chế bút chì 50 câu)", action: () => navigate("exams", { examId: "exam-cokieu-1" }) },
+        { group: "★ Trọng tâm Cô Dặn", tag: "50 câu C1–C5", title: "Phòng Thi Thử Trọng Tâm Cô Dặn — Đề Số 2 (Chuẩn quy chế bút chì 50 câu)", action: () => navigate("exams", { examId: "exam-cokieu-2" }) },
+        { group: "★ Trọng tâm Cô Dặn", tag: "Ngẫu nhiên", title: "Sinh Đề Thi Thử Ngẫu Nhiên 50 Câu Theo Đúng Ma Trận Cô Dặn (C1–C5)", action: () => launchRandomTeacherMock() },
+        { group: "★ Trọng tâm Cô Dặn", tag: "Cẩm nang", title: "Xem Cẩm Nang Nội Dung Ôn, 5 Bẫy Đề Thi & Bộ Đáp Án Cứng Buổi Tổng Kết", action: () => openTeacherReviewGuideModal("rules") },
         { group: "Lối tắt", tag: "Khóa tập trung", title: "Khóa Màn Hình Học Tập chống thoát web & Xem nhật ký ra/vào (Phím L)", action: () => { if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.openModal(); } },
-        { group: "Lối tắt", tag: "Thú cưng", title: "Mở Thú Cưng Giám Thị (Mèo, Cú, Shiba, Rồng • Thanh nộ khí 1–10)", action: () => { if (window.GDH_PET) window.GDH_PET.openPanel(); } },
+        { group: "Lối tắt", tag: petOn ? "Đang BẬT" : "Đang TẮT", title: `${petOn ? "Tắt" : "Bật"} Thú Cưng Giám Thị ở góc trái màn hình`, action: () => { if (window.GDH_PET && window.GDH_PET.toggleEnabled) window.GDH_PET.toggleEnabled(); } },
+        { group: "Lối tắt", tag: "Thú cưng", title: "Mở bảng Thú Cưng Giám Thị (Mèo, Cú, Shiba, Rồng • Thanh nộ khí 1–10)", action: () => { if (window.GDH_PET) window.GDH_PET.openPanel(); } },
         { group: "Lối tắt", tag: "Điền khuyết", title: "Điền Từ Khuyết Nhớ Sâu: 40 mốc Pháp lý, Số liệu HĐTN & Tác giả", action: () => navigate("arena", { arenaSubTab: "cloze" }) },
         { group: "Lối tắt", tag: "Tạo đề", title: "Tạo Đề Thi Thử Tùy Chỉnh (chọn chương, câu từng sai, câu lưu Sao)", action: () => navigate("exams") },
         { group: "Lối tắt", tag: "Gỡ lỗi", title: "Tổng hợp Câu Từng Làm Sai & Câu Đã Lưu Sao", action: () => navigate("arena", { arenaSubTab: "mistakes" }) },
@@ -1706,9 +1813,9 @@
         { group: "Chủ đề", tag: "Voxel", title: "Chuyển sang chủ đề Minecraft Voxel", action: () => applyThemeChoice("minecraft") }
       );
     } else {
-      (data().chapters || []).forEach((ch) => {
+      allChapters().forEach((ch) => {
         if ((ch.code + " " + ch.title + " " + ch.subtitle + " " + ch.overview).toLowerCase().includes(q)) {
-          items.push({ group: "Tự học 6 Chương", tag: ch.code, title: ch.title, action: () => navigate("theory", { chapterId: ch.id, selfStudyScreen: "chapter" }) });
+          items.push({ group: ch.isBonus ? "Phụ lục tham khảo (Đề cũ)" : "Tự học 5 Chương Giáo trình", tag: ch.code, title: ch.title, action: () => navigate("theory", { chapterId: ch.id, selfStudyScreen: "chapter" }) });
         }
         (ch.sections || []).forEach((sec, sIdx) => {
           const plain = (sec.id + " " + sec.title + " " + (sec.contentHtml || "").replace(/<[^>]+>/g, " ")).toLowerCase();
@@ -1765,6 +1872,181 @@
       closeCmdPalette();
       top[Number(b.dataset.cmdI)].action();
     }));
+  }
+
+  function launchRandomTeacherMock() {
+    closeTeacherReviewGuideModal();
+    const ids = data().generateTeacherMockIds
+      ? data().generateTeacherMockIds()
+      : ((data().rawSets && data().rawSets.teacherFocusAll) || []).slice().sort(() => Math.random() - 0.5).slice(0, 50);
+    if (!ids.length) return;
+    navigate("exams", {
+      examId: {
+        id: "teacher-rand-" + Date.now(),
+        code: "Cô Dặn • Ngẫu nhiên",
+        year: "Chuẩn Thi Thật 50 Câu",
+        title: "Phòng Thi Thử Ngẫu Nhiên 50 Câu — Ma Trận Trọng Tâm Cô Dặn (C1–C5)",
+        subtitle: "50 câu phân tầng chuẩn 5 chương (10 C1 • 11 C2 • 10 C3 • 9 C4 • 10 C5) từ ngân hàng trọng tâm buổi tổng kết • Áp dụng quy chế thi thật 50 câu bằng bút chì.",
+        durationMin: 50,
+        isCustomMock: true,
+        isTeacherExam: true,
+        strictPencilRule: true,
+        questionIds: ids
+      }
+    });
+  }
+
+  function closeTeacherReviewGuideModal() {
+    const el = document.getElementById("gdh-tguide-backdrop");
+    if (el) el.remove();
+  }
+
+  function openTeacherReviewGuideModal(initialTab) {
+    closeTeacherReviewGuideModal();
+    const guide = data().teacherReviewGuide;
+    if (!guide) return;
+    let activeTab = initialTab || "rules";
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "gdh-tguide-backdrop";
+    backdrop.className = "kpeek-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", guide.title);
+
+    function renderModalContent() {
+      let bodyHtml = "";
+      if (activeTab === "rules") {
+        bodyHtml = `
+          <div class="callout callout-tip" style="margin:0 0 14px;padding:12px 15px;font-size:0.88rem;">
+            <strong>Tinh thần buổi tổng kết:</strong> ${escHtml(guide.spiritNote)}
+          </div>
+          <h4 style="margin:0 0 10px;font-size:0.98rem;color:var(--danger);">${ico("alert", 15)} Quy chế phòng thi &amp; Lưu ý sống còn</h4>
+          <div class="pencil-rule-strip" style="margin-bottom:18px;">
+            ${(guide.examRules || []).map((r) => `
+              <div class="pencil-rule-pill">
+                <strong>${escHtml(r.label)}</strong>
+                ${escHtml(r.detail)}
+              </div>
+            `).join("")}
+          </div>
+          <h4 style="margin:0 0 10px;font-size:0.98rem;color:var(--accent);">${ico("target", 15)} 5 Dạng câu hỏi &amp; Bẫy ra đề thường gặp</h4>
+          <div class="gdh-table-wrap">
+            <table class="gdh-table">
+              <thead>
+                <tr>
+                  <th style="min-width:165px;">Dạng câu hỏi</th>
+                  <th style="min-width:185px;">Xuất hiện ở phần nào</th>
+                  <th>Bẫy ra đề &amp; Mẹo xử lí nhanh của Cô</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(guide.questionFormats || []).map((f) => `
+                  <tr>
+                    <td><strong>${escHtml(f.format)}</strong></td>
+                    <td>${escHtml(f.where)}</td>
+                    <td>${escHtml(f.trapAndTip)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (activeTab === "priorities") {
+        bodyHtml = `
+          <h4 style="margin:0 0 10px;font-size:0.98rem;color:var(--danger);">★ 10 Chi tiết “Đáp Án Cứng” bắt buộc thuộc trước khi vào phòng thi</h4>
+          <div class="tguide-hard-grid">
+            ${(guide.hardAnswers || []).map((item) => `
+              <div class="tguide-hard-item">${escHtml(item)}</div>
+            `).join("")}
+          </div>
+          <h4 style="margin:6px 0 10px;font-size:0.98rem;color:var(--accent);">Checklist ôn thi theo 3 mức độ ưu tiên</h4>
+          ${(guide.priorities || []).map((p) => `
+            <div class="tguide-priority-card">
+              <div style="margin-bottom:8px;"><span class="tag ${escHtml(p.badgeClass)}">${escHtml(p.tier)}</span></div>
+              <ul style="margin:0;padding-left:18px;font-size:0.88rem;line-height:1.65;">
+                ${(p.items || []).map((it) => `<li style="margin-bottom:4px;">${escHtml(it)}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        `;
+      } else {
+        bodyHtml = (guide.chapters || []).map((c) => {
+          const chQs = ((data().quizzes && data().quizzes[c.chapterId]) || []).filter((q) => !!q.isTeacherFocus);
+          return `
+            <div class="tguide-priority-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong style="font-size:0.98rem;color:var(--accent);">${escHtml(c.title)}</strong>
+                <button type="button" class="btn btn-soft btn-sm" data-tg-quiz-ch="${c.chapterId}" style="padding:4px 10px;font-size:0.77rem;">
+                  ${ico("target", 13)} Luyện ${chQs.length} câu Cô Dặn Ch.${c.chapterId}
+                </button>
+              </div>
+              <ul style="margin:0;padding-left:18px;font-size:0.87rem;line-height:1.64;">
+                ${(c.highlights || []).map((h) => `<li style="margin-bottom:5px;">${escHtml(h)}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+        }).join("");
+      }
+
+      backdrop.innerHTML = `
+        <div class="kpeek-modal" style="max-width:980px;">
+          <div class="kpeek-head">
+            <div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="tag danger">★ Đề cương Buổi Tổng Kết</span>
+                <span class="muted-sm" style="font-size:0.8rem;">${escHtml(guide.lecturer)}</span>
+              </div>
+              <h3 style="margin:0;font-size:1.22rem;">${escHtml(guide.title)}</h3>
+            </div>
+            <button type="button" class="icon-btn" id="tg-modal-close" aria-label="Đóng">${ico("x", 18)}</button>
+          </div>
+          <div style="padding:10px 22px 0;border-bottom:1px solid var(--border-color);background:var(--bg-subtle);">
+            <div class="seg-tabs" style="margin-bottom:10px;flex-wrap:wrap;">
+              <button type="button" class="seg-tab ${activeTab === "rules" ? "active" : ""}" data-tg-tab="rules">Quy chế &amp; 5 Dạng Bẫy</button>
+              <button type="button" class="seg-tab ${activeTab === "priorities" ? "active" : ""}" data-tg-tab="priorities">10 Đáp Án Cứng &amp; Ưu Tiên 1–2–3</button>
+              <button type="button" class="seg-tab ${activeTab === "chapters" ? "active" : ""}" data-tg-tab="chapters">Trọng Tâm Từng Chương (C1–C5)</button>
+            </div>
+          </div>
+          <div class="kpeek-body">
+            ${bodyHtml}
+          </div>
+          <div class="kpeek-foot" style="flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="tg-go-de1">${ico("play", 13)} Vào thi Đề Cô Dặn 01 (50 câu)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="tg-go-de2">${ico("play", 13)} Vào thi Đề Cô Dặn 02 (50 câu)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="tg-go-rand">${ico("shuffle", 13)} Sinh Đề Ngẫu Nhiên 50 Câu</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="tg-modal-ok">Đóng</button>
+          </div>
+        </div>
+      `;
+
+      backdrop.querySelector("#tg-modal-close").addEventListener("click", closeTeacherReviewGuideModal);
+      backdrop.querySelector("#tg-modal-ok").addEventListener("click", closeTeacherReviewGuideModal);
+      backdrop.querySelectorAll("[data-tg-tab]").forEach((b) => b.addEventListener("click", () => {
+        activeTab = b.dataset.tgTab;
+        renderModalContent();
+      }));
+      backdrop.querySelectorAll("[data-tg-quiz-ch]").forEach((b) => b.addEventListener("click", () => {
+        const cid = Number(b.dataset.tgQuizCh);
+        closeTeacherReviewGuideModal();
+        navigate("theory", { chapterId: cid, theorySubTab: "quiz", quizFilter: "teacher" });
+      }));
+      backdrop.querySelector("#tg-go-de1").addEventListener("click", () => {
+        closeTeacherReviewGuideModal();
+        navigate("exams", { examId: "exam-cokieu-1" });
+      });
+      backdrop.querySelector("#tg-go-de2").addEventListener("click", () => {
+        closeTeacherReviewGuideModal();
+        navigate("exams", { examId: "exam-cokieu-2" });
+      });
+      backdrop.querySelector("#tg-go-rand").addEventListener("click", () => launchRandomTeacherMock());
+    }
+
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeTeacherReviewGuideModal(); });
+    renderModalContent();
+    document.body.appendChild(backdrop);
   }
 
   function closeShortcutsModal() {
@@ -1890,6 +2172,7 @@
     const soundSlot = document.getElementById("sound-style-slot");
     if (soundSlot && gamify().getSoundStyles) {
       const curSound = (gamify().getPrefs() && gamify().getPrefs().correctSound) || "marimba";
+      const petOn = window.GDH_PET && window.GDH_PET.isEnabled ? window.GDH_PET.isEnabled() : true;
       soundSlot.innerHTML = `
         <div style="font-size:0.74rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
           <span>Âm báo khi trả lời đúng</span>
@@ -1901,6 +2184,12 @@
               ${ico("volume", 12)} ${escHtml(s.name)}
             </button>
           `).join("")}
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.76rem;font-weight:700;color:var(--text-secondary);">🐱 Thú cưng giám thị</span>
+          <button type="button" class="btn ${petOn ? "btn-soft" : "btn-outline"} btn-sm" id="toggle-pet-popover-btn" style="padding:4px 10px;font-size:0.74rem;">
+            ${petOn ? "Đang BẬT • Tắt" : "Đang TẮT • Bật"}
+          </button>
         </div>
       `;
       soundSlot.querySelectorAll("[data-pick-sound]").forEach((b) => b.addEventListener("click", (ev) => {
@@ -1914,6 +2203,14 @@
         gamify().playTone("correct", sid);
         renderThemePopover();
       }));
+      const petToggleBtn = soundSlot.querySelector("#toggle-pet-popover-btn");
+      if (petToggleBtn && window.GDH_PET && window.GDH_PET.toggleEnabled) {
+        petToggleBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          window.GDH_PET.toggleEnabled();
+          renderThemePopover();
+        });
+      }
     }
   }
 
@@ -1969,6 +2266,7 @@
     if (window.GDH_MUSIC) window.GDH_MUSIC.init();
     if (window.GDH_PET) window.GDH_PET.init();
     if (window.GDH_FOCUS_LOCK) window.GDH_FOCUS_LOCK.init();
+    window.addEventListener("gdh:pet-toggled", () => renderThemePopover());
 
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.view === "theory" && window.GDH_SELF_STUDY) {
@@ -2028,6 +2326,7 @@
         closeQuickDrawer();
         closeMobileNav();
         closeShortcutsModal();
+        closeTeacherReviewGuideModal();
         document.getElementById("theme-popover").classList.add("hidden");
         const mPop = document.getElementById("music-popover");
         if (mPop) mPop.classList.add("hidden");
@@ -2053,7 +2352,7 @@
 
       // Quiz stepper keys 1-4 / A-D / Arrows / Enter / S (Star)
       if (appState.currentView === "theory" && appState.theorySubTab === "quiz" && appState.quizViewMode === "stepper") {
-        if (document.getElementById("gdh-kpeek-backdrop")) return;
+        if (document.getElementById("gdh-kpeek-backdrop") || document.getElementById("gdh-tguide-backdrop")) return;
         const k = e.key.toLowerCase();
         const optMap = { "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "a": 0, "b": 1, "c": 2, "d": 3 };
         if (optMap[k] !== undefined) {

@@ -691,7 +691,7 @@ body.exam-room-active .studio-main { padding-top: 22px; }
 }
 .focus-stage-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.9fr);
+  grid-template-columns: minmax(0, 2.05fr) minmax(280px, 0.85fr);
   gap: 20px;
   align-items: start;
 }
@@ -2256,4 +2256,166 @@ body.exam-room-active .study-pet-root {
 }
 @media print {
   .study-pet-root { display: none !important; }
+}
+
+/* ==========================================================================
+   DEEP TEXTBOOK THEORY FORMATTING & OPTIONAL APPENDIX BANNER
+   ========================================================================== */
+.editorial-prose h4 {
+  margin: 20px 0 8px;
+  padding: 6px 12px;
+  border-left: 4px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 9px 9px 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+.editorial-prose h4:first-child {
+  margin-top: 0;
+}
+.editorial-prose h5 {
+  margin: 14px 0 6px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.45;
+}
+.theory-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 14px;
+}
+@media (max-width: 780px) {
+  .theory-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+.theory-box {
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+.theory-box strong {
+  color: var(--text-primary);
+}
+.theory-law-box {
+  margin: 12px 0;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  background: var(--bg-subtle);
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+.step-pill-list {
+  list-style: none;
+  margin: 10px 0 14px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.step-pill-list li {
+  margin: 0 !important;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  line-height: 1.58;
+}
+.bonus-appendix-section {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-strong);
+}
+.bonus-appendix-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-left: 4px solid var(--warning);
+  background: var(--bg-surface);
+}
+
+/* ==========================================================================
+   PHÒNG THI THỬ TRỌNG TÂM CÔ DẶN (BUỔI TỔNG KẾT C1–C5 • CHUẨN 50 CÂU)
+   ========================================================================== */
+.teacher-exam-hub {
+  margin-bottom: 18px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--accent-soft) 165%);
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--shadow-md);
+}
+.teacher-hub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.pencil-rule-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pencil-rule-pill {
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.83rem;
+  line-height: 1.48;
+}
+.pencil-rule-pill strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--danger);
+  margin-bottom: 2px;
+}
+.teacher-home-spotlight {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--accent-soft) 180%);
+  border: 1.5px solid var(--accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.tguide-priority-card {
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  margin-bottom: 12px;
+}
+.tguide-hard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.tguide-hard-item {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-left: 3.5px solid var(--danger);
+  font-size: 0.87rem;
+  line-height: 1.52;
 }
