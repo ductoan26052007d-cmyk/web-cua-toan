@@ -541,8 +541,8 @@
                       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
                         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                           <span class="tag mono ${showInstant ? (isOk ? "success" : "danger") : "accent"}">Câu ${idx + 1}/${qs.length}</span>
-                          <span class="tag">Chương ${q.chapterId}${secLoc ? ` • Mục ${escHtml(secLoc.sec.id)}` : ""}</span>
-                          ${prefs.showSourceBadges && q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
+                          ${(showInstant || (!exam.isTeacherExam && !exam.strictPencilRule)) ? `<span class="tag">Chương ${q.chapterId}${secLoc ? ` • Mục ${escHtml(secLoc.sec.id)}` : ""}</span>` : ""}
+                          ${(showInstant || (!exam.isTeacherExam && !exam.strictPencilRule)) && prefs.showSourceBadges && q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
                           ${showInstant ? `<span class="tag ${isOk ? "success" : "danger"}">${isOk ? "Chính xác" : "Chưa đúng"}</span>` : ""}
                         </div>
                         <div style="display:flex;gap:6px;align-items:center;">

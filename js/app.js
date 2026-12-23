@@ -790,9 +790,9 @@
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span class="tag accent mono">Câu ${idx + 1}/${total}</span>
             ${q.isTeacherFocus ? `<span class="tag danger">★ Cô dặn</span>` : ""}
-            ${loc ? `<span class="tag">Mục ${escHtml(loc.sec.id)}</span>` : ""}
-            ${prefs.showSourceBadges && q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
-            ${q.disputeNote && prefs.showDisputeNotes ? `<span class="tag warning">Có đính chính</span>` : ""}
+            ${(isAns || !q.isTeacherFocus) && loc ? `<span class="tag">Mục ${escHtml(loc.sec.id)}</span>` : ""}
+            ${(isAns || !q.isTeacherFocus) && prefs.showSourceBadges && q.source ? `<span class="gdh-source-chip">${escHtml(q.source)}</span>` : ""}
+            ${isAns && q.disputeNote && prefs.showDisputeNotes ? `<span class="tag warning">Có đính chính</span>` : ""}
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
             ${window.GDH_KNOWLEDGE && window.GDH_KNOWLEDGE.renderBookmarkBtnHtml ? window.GDH_KNOWLEDGE.renderBookmarkBtnHtml(q.id, true) : ""}

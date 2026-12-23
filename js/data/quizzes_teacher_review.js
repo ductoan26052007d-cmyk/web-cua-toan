@@ -1,13 +1,10 @@
 /**
- * GDH Studio — Ngân hàng 100 Câu Trắc Nghiệm Trọng Tâm Cô Dặn (Buổi Tổng Kết Chương 1–5)
- * Bám sát 100% nội dung Hướng dẫn ôn tập & Lưu ý thi cuối kỳ (Cô Kiều • Chương 1–5 Giáo trình 2023):
- * - Đủ 5 dạng câu hỏi & bẫy ra đề: (1) Bỏ chữ "Được" trước quyền hạn GV & bẫy 3 chức năng XH;
- *   (2) Điền khuyết nguyên văn khái niệm HĐGD & HĐTN; (3) Sắp xếp 6 bước kế hoạch CN, 5 bước tình huống,
- *   các bước Mục 5.3 & mục tiêu cấp học; (4) Tình huống thực tế đọc kỹ động từ/mục đích (3 nguyên lý, 6 nguyên tắc);
- *   (5) Phân loại nhóm phương pháp GD & 4 hình thức Mục 5.3 kèm yêu cầu người chủ trì/quản trò.
- * - Tích hợp trọn bộ "đáp án cứng" & cập nhật thực tế: Hội đồng trường đã bị loại bỏ khỏi bộ máy quản lý nhà trường,
- *   Chuẩn GV cấp 1–2–3 = Đại học, Công cụ quan trọng nhất HĐSP = Nhân cách, Lớp 1–9 = GD cơ bản / Lớp 10–12 = ĐHNN...
- * Chia thành 2 Đề Thi Thử Chuẩn Thi Thật 50 câu (teacherExam1 & teacherExam2) hoàn toàn không trùng lặp.
+ * GDH Studio — Ngân hàng 100 Câu Trắc Nghiệm Mức Độ Khó & Đánh Đố (Phòng Thi Thử Trọng Tâm Chương 1–5)
+ * Chuẩn thi kết thúc học phần ĐHSP TP.HCM:
+ * - Không chú thích thừa (không nêu số trang, tên mục, "theo giáo trình..." trong thân câu hỏi hay phương án).
+ * - Cân bằng độ dài & cấu trúc ngữ pháp giữa 4 phương án A/B/C/D; loại bỏ hoàn toàn nhiễu cực đoan lộ liễu.
+ * - Khai thác sâu từng chi tiết tinh vi của cả 5 chương + 5 dạng bẫy trọng tâm và cập nhật bỏ Hội đồng trường.
+ * Chia thành 2 Đề Thi Thử Chuẩn Thi Thật 50 câu (teacherExam1 & teacherExam2) không trùng lặp.
  */
 (function () {
   "use strict";
@@ -25,2025 +22,2025 @@
     // CHƯƠNG 1: GIÁO VIÊN & HOẠT ĐỘNG SƯ PHẠM (20 CÂU: tk-001 .. tk-020)
     // =========================================================================
     [
-      "tk-001", 1, "1.1", "easy", 1,
-      "Theo giáo trình Giáo dục học (tr. 10–11), người giáo viên giữ <strong>hai vai trò cơ bản</strong> nào đối với xã hội và đối với hoạt động giáo dục của nhà trường?",
+      "tk-001", 1, "1.1", "hard", 1,
+      "Xét trong mối quan hệ với xã hội và với hoạt động giáo dục của nhà trường phổ thông, hai vị thế cốt lõi của người giáo viên được xác định lần lượt là:",
       [
-        "Là lực lượng trực tiếp tham gia đào tạo thế hệ trẻ cho xã hội và là lực lượng chủ đạo (nòng cốt) trong hoạt động giáo dục của nhà trường.",
-        "Là lực lượng gián tiếp hỗ trợ gia đình nuôi dưỡng trẻ em và là lực lượng hành chính quản trị tài sản trong nhà trường.",
-        "Là lực lượng duy nhất quyết định hoàn toàn sự phát triển nhân cách cá nhân và là cơ quan ban hành pháp luật giáo dục.",
-        "Là lực lượng bổ trợ ngoài giờ lên lớp cho các đoàn thể xã hội và là chủ thể duy nhất thực hiện quá trình tự giáo dục."
+        "Lực lượng trực tiếp tham gia đào tạo thế hệ trẻ và lực lượng nòng cốt giữ vai trò chủ đạo trong nhà trường.",
+        "Lực lượng gián tiếp chuyển giao di sản văn hóa và lực lượng cố vấn độc lập bên cạnh hệ thống quản trị trường.",
+        "Lực lượng quyết định trực tiếp sự hình thành nhân cách và lực lượng trung tâm điều phối các đoàn thể xã hội.",
+        "Lực lượng tổ chức tái sản xuất sức lao động và lực lượng chịu trách nhiệm quản lí hành chính cao nhất ở lớp."
       ],
       0,
       [
-        "Chính xác: Giảng viên nhấn mạnh trang 10–11 có 2 vai trò cốt lõi của GV: (1) lực lượng trực tiếp tham gia đào tạo thế hệ trẻ; (2) lực lượng chủ đạo/nòng cốt trong hoạt động giáo dục của nhà trường.",
-        "Sai: Giáo viên là lực lượng trực tiếp làm công tác chuyên môn sư phạm chứ không phải gián tiếp hay thuần túy hành chính.",
-        "Sai: Giáo dục giữ vai trò chủ đạo nhưng không phải lực lượng 'duy nhất quyết định hoàn toàn' (còn hoạt động cá nhân, môi trường, di truyền).",
-        "Sai: Tự giáo dục là hoạt động của chính bản thân người học, không phải giáo viên làm thay."
+        "Chính xác: Đối với xã hội, giáo viên là lực lượng trực tiếp đào tạo thế hệ trẻ; đối với nhà trường, đội ngũ giáo viên là lực lượng nòng cốt (chủ đạo) quyết định chất lượng giáo dục.",
+        "Sai ở cả hai vế: Giáo viên là lực lượng trực tiếp chứ không phải gián tiếp, và là lực lượng nòng cốt bên trong quá trình GD nhà trường chứ không phải cố vấn đứng bên cạnh.",
+        "Bẫy cực tinh vi: Yếu tố 'quyết định trực tiếp' sự hình thành nhân cách là hoạt động tích cực của cá nhân người học, còn giáo dục/nhà giáo giữ vai trò chủ đạo!",
+        "Sai ở vế sau: Chức năng quản lí hành chính chỉ là một phần trong công tác chủ nhiệm, không khái quát hết vai trò chủ đạo về chuyên môn sư phạm của đội ngũ giáo viên."
       ],
-      "Theo giáo trình (tr. 10–11), người giáo viên có <strong>02 vai trò trọng tâm</strong>: (1) Đối với xã hội: là <strong>lực lượng trực tiếp</strong> tham gia giáo dục, đào tạo thế hệ trẻ; (2) Đối với nhà trường: là <strong>lực lượng chủ đạo (nòng cốt)</strong> quyết định trực tiếp chất lượng giáo dục của nhà trường.",
-      "Nhớ cặp từ khóa cô dặn (tr. 10–11): Đào tạo thế hệ trẻ = TRỰC TIẾP • Hoạt động GD nhà trường = CHỦ ĐẠO / NÒNG CỐT.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 10–11)"
+      "Trong lí luận về nghề dạy học, cần tách bạch rạch ròi vai trò của nhà giáo trên hai bình diện: đối với <strong>xã hội</strong> là <strong>lực lượng trực tiếp</strong> đào tạo thế hệ trẻ; đối với <strong>nhà trường</strong> là <strong>lực lượng chủ đạo (nòng cốt)</strong> quyết định trực tiếp chất lượng giáo dục.",
+      "Xã hội = Lực lượng TRỰC TIẾP • Nhà trường = Lực lượng CHỦ ĐẠO (nòng cốt). Tránh nhầm với 'quyết định trực tiếp' của hoạt động cá nhân!",
+      "Phòng thi thử • Chương 1"
     ],
     [
       "tk-002", 1, "1.1", "medium", 2,
-      "Nhận định nào sau đây phản ánh đúng nhất mối quan hệ giữa <strong>vai trò của người giáo viên</strong> với chất lượng giáo dục nhà trường theo Chương 1 giáo trình (tr. 10–11)?",
+      "Nhận định <em>“Không một hệ thống giáo dục nào có thể vươn cao hơn tầm vóc của những người thầy làm việc trong hệ thống đó”</em> gắn liền với tác giả hoặc nhà giáo dục nào sau đây?",
       [
-        "Giáo dục nhà trường giữ vai trò chủ đạo đối với sự phát triển nhân cách học sinh, trong đó đội ngũ giáo viên là lực lượng chủ đạo, trực tiếp biến mục tiêu và chương trình giáo dục thành hiện thực.",
-        "Khi chương trình giáo dục phổ thông và sách giáo khoa đã được chuẩn hóa thì vai trò của người giáo viên không còn ảnh hưởng đáng kể đến chất lượng giáo dục.",
-        "Trong thời đại công nghệ số và trí tuệ nhân tạo, các phần mềm học tập thông minh có thể thay thế hoàn toàn vai trò giáo dục nhân cách của người thầy.",
-        "Người giáo viên chỉ đóng vai trò truyền đạt tri thức môn học trên lớp, còn nhiệm vụ giáo dục phẩm chất hoàn toàn thuộc về gia đình và xã hội."
+        "Raja Roy Singh (UNESCO).",
+        "J.A. Cômenxki (Comenius).",
+        "A.F. Đixtecvec (Diesterweg).",
+        "V.A. Xukhômlinxki."
       ],
       0,
       [
-        "Chính xác: Dù chương trình và phương tiện hiện đại đến đâu, giáo viên vẫn là lực lượng chủ đạo trong nhà trường, trực tiếp tổ chức dạy học – giáo dục để hiện thực hóa mục tiêu phát triển nhân cách.",
-        "Sai: Chương trình và SGK chỉ phát huy hiệu quả thông qua năng lực tổ chức sư phạm sáng tạo của đội ngũ giáo viên.",
-        "Sai: Máy móc chỉ là phương tiện hỗ trợ, không thể thay thế sự cảm hóa bằng nhân cách sống động của nhà giáo.",
-        "Sai: Người giáo viên thực hiện thống nhất cả chức năng dạy học ('dạy chữ') và chức năng giáo dục ('dạy người')."
+        "Chính xác: Đây là luận điểm nổi tiếng của Raja Roy Singh (UNESCO, 1994) khẳng định chất lượng đội ngũ nhà giáo là trần giới hạn của mọi hệ thống giáo dục.",
+        "J.A. Cômenxki gắn với hình ảnh 'người chuyển giao ngọn đuốc của nền văn minh' và 'dưới ánh mặt trời không có chức vụ nào ưu việt cho bằng'.",
+        "A.F. Đixtecvec gắn với câu nói phân biệt người giáo viên bình thường mang chân lí đến và người giáo viên giỏi dạy trò đi tìm chân lí.",
+        "V.A. Xukhômlinxki gắn với cảnh báo sai lầm trong lao động của người giáo viên gây hậu quả nặng nề nhất và ví tâm hồn trẻ thơ như cánh hoa hồng."
       ],
-      "Mọi chủ trương đổi mới mục tiêu, nội dung, phương pháp giáo dục đều phải thông qua hoạt động nghề nghiệp của người thầy; vì vậy giáo viên là <strong>lực lượng trực tiếp đào tạo thế hệ trẻ</strong> và <strong>lực lượng chủ đạo trong hoạt động giáo dục của nhà trường</strong>.",
-      "Máy móc, SGK hiện đại đến đâu cũng không thay thế được vai trò chủ đạo của người thầy.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 10–11)"
+      "Chuyên gia giáo dục <strong>Raja Roy Singh (UNESCO)</strong> khẳng định tầm vóc của đội ngũ nhà giáo quyết định trực tiếp chất lượng và giới hạn phát triển của cả nền giáo dục — qua đó nhấn mạnh vai trò nòng cốt không thể thay thế của người thầy.",
+      "Raja Roy Singh = Hệ thống GD không vươn cao hơn tầm vóc người thầy • Cômenxki = Ngọn đuốc văn minh • Đixtecvec = Dạy trò tìm chân lí.",
+      "Phòng thi thử • Chương 1"
     ],
     [
       "tk-003", 1, "1.1", "hard", 1,
-      "Theo Luật Giáo dục năm 2019 (Điều 69, 70), trong các nội dung dưới đây <em>(đã lược bỏ từ nối đầu câu)</em>, nội dung nào thuộc về <strong>QUYỀN</strong> (quyền hạn) chứ <strong>không phải nhiệm vụ</strong> của nhà giáo?",
+      "Theo Luật Giáo dục năm 2019, nội dung nào dưới đây là <strong>QUYỀN</strong> của nhà giáo chứ <strong>KHÔNG</strong> phải nhiệm vụ của nhà giáo?",
       [
         "Giảng dạy theo chuyên môn đào tạo.",
-        "Giảng dạy, giáo dục theo mục tiêu, nguyên lí giáo dục, thực hiện đầy đủ và có chất lượng chương trình giáo dục.",
-        "Gương mẫu thực hiện nghĩa vụ công dân, điều lệ nhà trường, quy tắc ứng xử của nhà giáo.",
-        "Giữ gìn phẩm chất, uy tín, danh dự của nhà giáo; tôn trọng, đối xử công bằng với người học; bảo vệ các quyền, lợi ích chính đáng của người học."
+        "Giảng dạy, giáo dục theo mục tiêu, nguyên lí giáo dục.",
+        "Thực hiện đầy đủ và có chất lượng chương trình giáo dục.",
+        "Học tập, rèn luyện để nâng cao trình độ chuyên môn, nghiệp vụ."
       ],
       0,
       [
-        "Chính xác (Bẫy bỏ chữ 'Được'): Nguyên văn khoản 1 Điều 70 Luật GD 2019 là '(Được) giảng dạy theo chuyên môn đào tạo' — đây là quyền lợi chuyên môn mà nhà giáo được bảo đảm thụ hưởng, không bị bố trí dạy trái chuyên môn.",
-        "Đây là NHIỆM VỤ số 1 của nhà giáo (khoản 1 Điều 69): trách nhiệm bắt buộc phải thực hiện đúng mục tiêu, nguyên lí, đầy đủ chương trình.",
-        "Đây là NHIỆM VỤ số 2 của nhà giáo (khoản 2 Điều 69): trách nhiệm gương mẫu chấp hành pháp luật, điều lệ, quy tắc ứng xử.",
-        "Đây là NHIỆM VỤ số 3 của nhà giáo (khoản 3 Điều 69): trách nhiệm đạo đức nghề nghiệp phải giữ gìn uy tín và đối xử công bằng với người học."
+        "Chính xác: Khoản 1 Điều 70 Luật Giáo dục 2019 quy định '(Được) giảng dạy theo chuyên môn đào tạo' — đây là quyền lợi chuyên môn nhà giáo được bảo đảm thụ hưởng.",
+        "Đây là khoản 1 Điều 69 (Nhiệm vụ của nhà giáo): trách nhiệm phải giảng dạy, giáo dục đúng mục tiêu và nguyên lí giáo dục.",
+        "Đây cũng thuộc khoản 1 Điều 69 (Nhiệm vụ của nhà giáo): bổn phận thực hiện đầy đủ và có chất lượng chương trình giáo dục.",
+        "Bẫy rất dễ nhầm! Khoản 4 Điều 69 quy định 'Học tập, rèn luyện để nâng cao phẩm chất đạo đức, trình độ chính trị, chuyên môn, nghiệp vụ...' là NHIỆM VỤ tự rèn luyện; còn quyền ở Điều 70 là '(Được) đào tạo, bồi dưỡng nâng cao trình độ...'."
       ],
-      "<strong>Cảnh báo bẫy đề thi cô dặn:</strong> Trong sách và Luật Giáo dục (Điều 70), các quyền hạn luôn bắt đầu bằng chữ <em>“Được...”</em>, nhưng khi ra đề trắc nghiệm người ra đề sẽ <strong>cắt bỏ chữ “Được”</strong>. Phân biệt bằng bản chất: <em>“Giảng dạy theo chuyên môn đào tạo”</em> là <strong>quyền được bảo đảm đúng chuyên môn</strong>; còn <em>“Giảng dạy, giáo dục theo mục tiêu, nguyên lí, thực hiện đầy đủ chương trình”</em> là <strong>nhiệm vụ bắt buộc</strong>.",
-      "Mẹo cô dặn: Đề cắt chữ 'Được'! Hãy tự hỏi: điều đó là QUYỀN LỢI được hưởng (dạy đúng chuyên môn đào tạo) hay TRÁCH NHIỆM phải gánh (dạy đủ chương trình, theo mục tiêu/nguyên lí)?",
-      "★ Trọng tâm Cô Dặn • Bẫy bỏ chữ 'Được' (tr. 13–16)"
+      "Khi lược bỏ chữ <em>“Được”</em> ở đầu câu, cả bốn phương án đều rất gần nhau về từ vựng chuyên môn. Điểm phân ranh theo Luật Giáo dục 2019: <strong>“Giảng dạy theo chuyên môn đào tạo”</strong> là <strong>QUYỀN</strong> (khoản 1 Điều 70), còn 3 phương án còn lại đều thuộc <strong>NHIỆM VỤ</strong> tại Điều 69.",
+      "Phân biệt cực kỹ cặp dễ dính bẫy: 'Giảng dạy theo chuyên môn đào tạo' + 'Đào tạo, bồi dưỡng...' = QUYỀN • 'Giảng dạy theo mục tiêu/nguyên lí' + 'Học tập, rèn luyện nâng cao trình độ...' = NHIỆM VỤ.",
+      "Phòng thi thử • Chương 1"
     ],
     [
       "tk-004", 1, "1.1", "hard", 1,
-      "Theo Luật Giáo dục năm 2019, khi đặt bốn mệnh đề sau cạnh nhau <em>(đều đã lược bỏ chữ “Được” ở đầu câu)</em>, mệnh đề nào là <strong>NHIỆM VỤ</strong> bắt buộc của nhà giáo (không phải quyền hạn)?",
+      "Đối chiếu quy định tại Điều 69 và Điều 70 Luật Giáo dục năm 2019, nội dung nào sau đây thuộc về <strong>NHIỆM VỤ</strong> của nhà giáo?",
       [
-        "Học tập, rèn luyện để nâng cao phẩm chất đạo đức, trình độ chính trị, chuyên môn, nghiệp vụ, đổi mới phương pháp giảng dạy, nêu gương tốt cho người học.",
-        "Đào tạo, bồi dưỡng nâng cao trình độ chính trị, chuyên môn, nghiệp vụ; hưởng nguyên lương, phụ cấp theo quy định khi cơ quan có thẩm quyền cử đi học.",
-        "Hợp đồng thỉnh giảng, nghiên cứu khoa học tại cơ sở giáo dục khác hoặc cơ sở nghiên cứu khoa học với điều kiện bảo đảm hoàn thành nhiệm vụ nơi mình công tác.",
-        "Nghỉ hè theo quy định của Chính phủ và các ngày nghỉ khác theo quy định của pháp luật."
+        "Học tập, rèn luyện để nâng cao phẩm chất đạo đức, trình độ chính trị, chuyên môn, nghiệp vụ và đổi mới phương pháp.",
+        "Đào tạo, bồi dưỡng nâng cao trình độ chính trị, chuyên môn, nghiệp vụ và hưởng nguyên lương khi được cử đi học.",
+        "Hợp đồng thỉnh giảng, nghiên cứu khoa học tại cơ sở giáo dục khác khi bảo đảm hoàn thành nhiệm vụ nơi công tác.",
+        "Tôn trọng, bảo vệ nhân phẩm, danh dự, thân thể và nghỉ hè cùng các ngày nghỉ khác theo quy định của pháp luật."
       ],
       0,
       [
-        "Chính xác: Đây là khoản 4 Điều 69 Luật GD 2019 — trách nhiệm tự thân phải không ngừng học tập, rèn luyện, đổi mới phương pháp và nêu gương tốt (NHIỆM VỤ).",
-        "Đây là QUYỀN của nhà giáo (khoản 2 Điều 70 — nguyên văn có chữ 'Được đào tạo, bồi dưỡng... được hưởng nguyên lương...').",
-        "Đây là QUYỀN của nhà giáo (khoản 3 Điều 70 — nguyên văn có chữ 'Được hợp đồng thỉnh giảng, nghiên cứu khoa học...').",
-        "Đây là QUYỀN của nhà giáo (khoản 5 Điều 70 — nguyên văn có chữ 'Được nghỉ hè...')."
+        "Chính xác: 'Học tập, rèn luyện để nâng cao phẩm chất đạo đức, trình độ chính trị, chuyên môn, nghiệp vụ, đổi mới phương pháp, nêu gương tốt' là Nhiệm vụ tại khoản 4 Điều 69.",
+        "Đây là Quyền tại khoản 2 Điều 70 Luật GD 2019 & Điều 29 TT 32/2020: nhà giáo được đào tạo, bồi dưỡng và hưởng nguyên lương, phụ cấp khi cơ quan có thẩm quyền cử đi học.",
+        "Đây là Quyền tại khoản 3 Điều 70: nhà giáo được hợp đồng thỉnh giảng, NCKH tại cơ sở khác khi hoàn thành nhiệm vụ và được Hiệu trưởng đồng ý bằng văn bản.",
+        "Đây là Quyền tại khoản 4 và khoản 5 Điều 70: nhà giáo được tôn trọng, bảo vệ nhân phẩm, danh dự, thân thể và được nghỉ hè theo quy định."
       ],
-      "Cặp dễ nhầm nhất khi đề bỏ chữ <em>“Được”</em>: <strong>“Đào tạo, bồi dưỡng nâng cao trình độ... hưởng nguyên lương khi được cử đi học”</strong> là <strong>QUYỀN HẠN</strong> nhà nước/nhà trường dành cho GV (Điều 70); còn <strong>“Học tập, rèn luyện để nâng cao phẩm chất đạo đức, trình độ..., đổi mới phương pháp, nêu gương tốt”</strong> là <strong>NHIỆM VỤ</strong> tự rèn luyện bắt buộc (Điều 69).",
-      "Có 'hưởng nguyên lương / cử đi bồi dưỡng / nghỉ hè / thỉnh giảng' → QUYỀN được hưởng. Có 'rèn luyện đạo đức, đổi mới PP, nêu gương tốt' → NHIỆM VỤ phải làm!",
-      "★ Trọng tâm Cô Dặn • Bẫy bỏ chữ 'Được' (tr. 13–16)"
+      "Cần phân biệt sắc nét cặp từ khóa <strong>“Học tập, rèn luyện để nâng cao...”</strong> (bổn phận tự thân phải làm → <strong>Nhiệm vụ</strong>, Điều 69) với <strong>“Đào tạo, bồi dưỡng nâng cao trình độ...”</strong> (chế độ nhà nước/nhà trường bảo đảm cho GV thụ hưởng → <strong>Quyền</strong>, Điều 70).",
+      "Học tập, rèn luyện + đổi mới phương pháp + nêu gương = Nhiệm vụ • Đào tạo, bồi dưỡng + thỉnh giảng + bảo vệ thân thể + nghỉ hè = Quyền.",
+      "Phòng thi thử • Chương 1"
     ],
     [
       "tk-005", 1, "1.1", "hard", 2,
-      "Đọc bốn nội dung quy định đối với nhà giáo sau đây <em>(đã lược bỏ từ “Được” ở đầu câu)</em>. Nội dung nào <strong>KHÔNG thuộc nhóm quyền hạn</strong> của nhà giáo mà thuộc nhóm <strong>nhiệm vụ</strong>?",
+      "Xét bốn mệnh đề quy định đối với nhà giáo phổ thông dưới đây, mệnh đề nào <strong>KHÔNG</strong> phải là quyền của nhà giáo theo Luật Giáo dục năm 2019 và Điều lệ trường trung học hiện hành?",
       [
-        "Tôn trọng nhân cách của người học, đối xử công bằng với người học, bảo vệ các quyền và lợi ích chính đáng của người học.",
-        "Tôn trọng, bảo vệ nhân phẩm, danh dự và thân thể.",
-        "Hợp đồng thỉnh giảng, nghiên cứu khoa học tại cơ sở giáo dục khác khi bảo đảm hoàn thành nhiệm vụ tại cơ sở mình công tác.",
-        "Nghỉ hè theo quy định của Chính phủ và các ngày nghỉ khác theo quy định của pháp luật."
+        "Tôn trọng nhân cách, đối xử công bằng và bảo vệ các quyền, lợi ích chính đáng của người học.",
+        "Tôn trọng, bảo vệ nhân phẩm, danh dự và thân thể trong quá trình thực hiện hoạt động nghề nghiệp.",
+        "Hưởng nguyên lương, phụ cấp theo lương khi cơ quan có thẩm quyền cử đi đào tạo, bồi dưỡng nâng chuẩn.",
+        "Hợp đồng thỉnh giảng, nghiên cứu khoa học tại cơ sở khác khi hoàn thành nhiệm vụ và được Hiệu trưởng đồng ý bằng văn bản."
       ],
       0,
       [
-        "Chính xác: Chủ thể phải thực hiện hành vi tôn trọng, đối xử công bằng với người học là nhà giáo → đây là NHIỆM VỤ của nhà giáo đối với học sinh (khoản 3 Điều 69).",
-        "Đây là QUYỀN của nhà giáo (khoản 4 Điều 70): nguyên văn là '(Được) tôn trọng, bảo vệ nhân phẩm, danh dự và thân thể' — tức xã hội và nhà trường phải bảo vệ nhà giáo.",
-        "Đây là QUYỀN của nhà giáo (khoản 3 Điều 70): quyền được ký hợp đồng thỉnh giảng, NCKH.",
-        "Đây là QUYỀN của nhà giáo (khoản 5 Điều 70): quyền được nghỉ hè và các ngày nghỉ theo luật."
+        "Chính xác: Hành vi tôn trọng nhân cách, đối xử công bằng và bảo vệ lợi ích chính đáng của NGƯỜI HỌC là trách nhiệm pháp lí mà nhà giáo phải thực hiện — tức NHIỆM VỤ (khoản 3 Điều 69).",
+        "Đây là QUYỀN của nhà giáo (khoản 4 Điều 70): nhà giáo là đối tượng được pháp luật và xã hội tôn trọng, bảo vệ nhân phẩm, danh dự và thân thể.",
+        "Đây là QUYỀN của nhà giáo (Điều 29 TT 32/2020) khi được cơ quan có thẩm quyền cử đi học tập, bồi dưỡng nâng cao trình độ.",
+        "Đây là QUYỀN của nhà giáo (khoản 3 Điều 70 Luật GD 2019 & Điều 29 TT 32/2020)."
       ],
-      "Bẫy đối xứng cực hay khi bỏ chữ <em>“Được”</em>: <strong>“(Được) tôn trọng, bảo vệ nhân phẩm, danh dự và thân thể”</strong> là <strong>QUYỀN</strong> nhà giáo được pháp luật bảo vệ; ngược lại <strong>“Tôn trọng nhân cách của người học, đối xử công bằng với người học...”</strong> là <strong>NHIỆM VỤ</strong> nhà giáo phải thực hiện đối với học sinh.",
-      "Bảo vệ nhân phẩm/thân thể CỦA NHÀ GIÁO = Quyền được hưởng • Tôn trọng nhân cách CỦA NGƯỜI HỌC = Nhiệm vụ phải làm.",
-      "★ Trọng tâm Cô Dặn • Bẫy bỏ chữ 'Được' (tr. 13–16)"
+      "Hai phương án đầu sử dụng gần như cùng một hệ từ ngữ về sự tôn trọng và bảo vệ nhưng đối tượng hưởng lợi trái ngược nhau: bảo vệ nhân phẩm, danh dự, thân thể của <strong>nhà giáo</strong> là <strong>Quyền</strong>; còn tôn trọng nhân cách, bảo vệ lợi ích chính đáng của <strong>người học</strong> là <strong>Nhiệm vụ</strong>.",
+      "Đọc kỹ chủ ngữ – tân ngữ khi đề bỏ chữ 'Được': Bảo vệ cho GV = Quyền • Tôn trọng & bảo vệ cho người học = Nhiệm vụ.",
+      "Phòng thi thử • Chương 1"
     ],
     [
       "tk-006", 1, "1.1", "hard", 2,
-      "Cho 5 nội dung quy định đối với giáo viên phổ thông <em>(đã lược bỏ chữ “Được”)</em>:<br/>(1) Giảng dạy theo chuyên môn đào tạo;<br/>(2) Thực hiện đầy đủ và có chất lượng chương trình giáo dục;<br/>(3) Nghỉ hè và các ngày nghỉ khác theo quy định pháp luật;<br/>(4) Tham gia quản lí và đóng góp ý kiến xây dựng nhà trường;<br/>(5) Nêu gương tốt cho người học, giữ gìn phẩm chất, uy tín, danh dự nhà giáo.<br/>Cách phân loại nào dưới đây là <strong>CHÍNH XÁC</strong>?",
+      "Cho các nhận định sau về nhiệm vụ và quyền hạn của giáo viên trường trung học theo Thông tư 32/2020/TT-BGDĐT và Luật Giáo dục năm 2019:<br/>(1) Gương mẫu thực hiện nghĩa vụ pháp lí, điều lệ nhà trường và quy tắc ứng xử.<br/>(2) Trau dồi đạo đức, nêu cao tinh thần trách nhiệm, giữ gìn phẩm chất, danh dự, uy tín nhà giáo.<br/>(3) Hợp đồng thỉnh giảng tại cơ sở giáo dục khác phải có sự đồng ý của Hiệu trưởng bằng văn bản.<br/>(4) Giảng dạy theo chuyên môn sở trường cá nhân không phụ thuộc bằng cấp đào tạo.<br/>Những nhận định nào là <strong>CHÍNH XÁC</strong>?",
       [
-        "Quyền hạn gồm (1), (3), (4); Nhiệm vụ gồm (2), (5).",
-        "Quyền hạn gồm (1), (2), (3); Nhiệm vụ gồm (4), (5).",
-        "Quyền hạn gồm (3), (4); Nhiệm vụ gồm (1), (2), (5).",
-        "Quyền hạn gồm (3); Nhiệm vụ gồm (1), (2), (4), (5)."
+        "(2) và (3).",
+        "(1) và (2).",
+        "(1), (2) và (3).",
+        "(2), (3) và (4)."
       ],
       0,
       [
-        "Chính xác: (1) Được giảng dạy theo chuyên môn đào tạo, (3) Được nghỉ hè, và (4) Được tham gia quản lí/đóng góp ý kiến (quyền dân chủ ở cơ sở) là QUYỀN HẠN; còn (2) và (5) là NHIỆM VỤ bắt buộc.",
-        "Sai vì (2) thực hiện đầy đủ và có chất lượng chương trình giáo dục là nhiệm vụ cốt lõi chứ không phải quyền tùy ý lựa chọn.",
-        "Sai vì (1) '(Được) giảng dạy theo chuyên môn đào tạo' là quyền hạn đầu tiên tại Điều 70 Luật GD 2019.",
-        "Sai vì cả (1) và (4) đều thuộc nhóm quyền hạn của giáo viên."
+        "Chính xác: Chỉ có (2) ('nêu cao tinh thần trách nhiệm') và (3) ('được sự đồng ý của Hiệu trưởng bằng văn bản' khi thỉnh giảng) là đúng nguyên văn quy định pháp lí.",
+        "Sai vì (1) đã bị tráo từ: văn bản quy định 'nghĩa vụ công dân', không phải 'nghĩa vụ pháp lí'.",
+        "Sai vì (1) dùng sai cụm từ 'nghĩa vụ pháp lí' thay cho 'nghĩa vụ công dân'.",
+        "Sai vì (4) đã bị tráo từ: Điều 70 quy định 'Được giảng dạy theo chuyên môn đào tạo', không phải 'chuyên môn sở trường cá nhân không phụ thuộc bằng cấp'."
       ],
-      "Áp dụng quy tắc bản chất cô dặn: những gì nhà giáo <strong>được bảo đảm thụ hưởng và thực thi quyền dân chủ</strong> — <em>(1) dạy đúng chuyên môn đào tạo, (3) nghỉ hè, (4) tham gia đóng góp ý kiến quản lí trường</em> — thuộc <strong>Quyền hạn</strong>; những gì là <strong>bổn phận bắt buộc phải hoàn thành</strong> — <em>(2) dạy đủ chương trình, (5) giữ gìn uy tín & nêu gương</em> — thuộc <strong>Nhiệm vụ</strong>.",
-      "Thụ hưởng & quyền dân chủ (1, 3, 4) = Quyền hạn • Bổn phận bắt buộc (2, 5) = Nhiệm vụ.",
-      "★ Trọng tâm Cô Dặn • Bẫy bỏ chữ 'Được' (tr. 13–16)"
+      "Đề thi thường cài bẫy tráo 1–2 từ ngữ pháp lí rất sát nghĩa: chuẩn văn bản là <strong>“nghĩa vụ công dân”</strong> (≠ nghĩa vụ pháp lí), <strong>“tinh thần trách nhiệm”</strong> (≠ tinh thần xung kích), <strong>“chuyên môn đào tạo”</strong> (≠ chuyên môn yêu thích/sở trường), và hợp đồng thỉnh giảng phải <strong>“được sự đồng ý của Hiệu trưởng bằng văn bản”</strong>.",
+      "Kiểm tra 3 cụm pháp lý chuẩn từng chữ: Nghĩa vụ CÔNG DÂN • Tinh thần TRÁCH NHIỆM • Chuyên môn ĐÀO TẠO • Thỉnh giảng có đồng ý của Hiệu trưởng BẰNG VĂN BẢN.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-007", 1, "1.2", "easy", 1,
-      "Trong cấu trúc các thành tố của hoạt động sư phạm ở nhà trường phổ thông (tr. 16–17), <strong>mục đích cơ bản nhất</strong> của hoạt động sư phạm là gì?",
+      "tk-007", 1, "1.2", "hard", 1,
+      "Điểm khác biệt căn bản giữa <strong>hoạt động sư phạm</strong> theo nghĩa khoa học giáo dục học với hoạt động giáo dục diễn ra trong đời sống gia đình và cộng đồng là gì?",
       [
-        "Hình thành và phát triển toàn diện nhân cách người học (phẩm chất và năng lực), chuẩn bị cho thế hệ trẻ gia nhập và cống hiến cho đời sống xã hội.",
-        "Tạo ra lợi nhuận kinh tế trực tiếp từ việc cung ứng dịch vụ đào tạo và thương mại hóa tài liệu dạy học.",
-        "Hoàn thành hồ sơ sổ sách hành chính để phục vụ công tác thanh tra, xếp hạng thi đua giữa các trường.",
-        "Truyền đạt thuộc lòng toàn bộ khối lượng tri thức hàn lâm trong sách giáo khoa mà không cần gắn với rèn luyện thái độ."
+        "Là hoạt động nghề nghiệp chuyên biệt do nhà giáo được đào tạo thực hiện có mục đích, kế hoạch và phương pháp khoa học tại các cơ sở giáo dục.",
+        "Là quá trình tương tác giáo dục phát sinh tự phát trong mọi hoàn cảnh giao tiếp xã hội nhằm truyền đạt kinh nghiệm ứng xử hằng ngày cho trẻ.",
+        "Là hoạt động tổ chức lao động sản xuất vật chất kết hợp với bồi dưỡng đạo đức nghề nghiệp do các tổ chức đoàn thể xã hội trực tiếp đảm nhận.",
+        "Là quá trình tự học và tự điều chỉnh hành vi hoàn toàn độc lập của từng cá nhân người học dưới sự tác động gián tiếp của môi trường xã hội."
       ],
       0,
       [
-        "Chính xác: Mục đích tối cao, cơ bản nhất của mọi hoạt động sư phạm là giáo dục, hình thành và phát triển nhân cách toàn diện cho thế hệ trẻ phù hợp mục tiêu giáo dục và yêu cầu xã hội.",
-        "Sai: Hoạt động sư phạm thuộc lĩnh vực tái sản xuất tinh thần – nhân cách con người, không lấy lợi nhuận thương mại làm mục đích cơ bản.",
-        "Sai: Hồ sơ sổ sách chỉ là phương tiện quản lý hành chính, không phải mục đích của hoạt động sư phạm.",
-        "Sai: Hoạt động sư phạm hướng tới phát triển toàn diện cả phẩm chất và năng lực chứ không nhồi nhét tri thức máy móc."
+        "Chính xác: Theo nghĩa khoa học, hoạt động sư phạm mang tính nghề nghiệp chuyên biệt của người thầy được đào tạo bài bản tại thiết chế trường học, diễn ra có mục đích, kế hoạch, chương trình và phương pháp khoa học.",
+        "Đây là đặc điểm của giáo dục tự phát / giáo dục theo nghĩa xã hội rộng trong đời sống thường nhật, chưa phải hoạt động sư phạm chuyên nghiệp.",
+        "Sai ở bản chất loại hình lao động: hoạt động sư phạm thuộc lĩnh vực sản xuất phi vật chất do nhà giáo đảm nhận tại cơ sở giáo dục.",
+        "Đây là khái niệm tự giáo dục của cá nhân, tách khỏi vai trò tổ chức nghề nghiệp chủ đạo của nhà sư phạm."
       ],
-      "Theo Mục 1.1.3 giáo trình (tr. 16–17), <strong>mục đích cơ bản nhất của hoạt động sư phạm</strong> là hình thành, bồi dưỡng và phát triển nhân cách toàn diện của người học đáp ứng yêu cầu phát triển của xã hội.",
-      "Mục đích cơ bản nhất của HĐSP = Hình thành & phát triển nhân cách người học.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 16–17)"
+      "Trong đời sống xã hội ai cũng có thể tham gia giáo dục theo kinh nghiệm tự phát, nhưng <strong>hoạt động sư phạm</strong> là <strong>hoạt động nghề nghiệp chuyên biệt</strong> do đội ngũ nhà giáo được đào tạo bài bản tiến hành một cách có mục đích, kế hoạch, nội dung và phương pháp khoa học trong cơ sở giáo dục.",
+      "Sư phạm (nghĩa khoa học) = Hoạt động NGHỀ NGHIỆP CHUYÊN BIỆT + được đào tạo bài bản + có mục đích, kế hoạch tại cơ sở GD.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-008", 1, "1.2", "medium", 2,
-      "Vì sao giáo trình khẳng định <strong>đối tượng của hoạt động sư phạm</strong> mang tính đặc biệt hơn bất kỳ đối tượng lao động sản xuất vật chất nào khác (tr. 17)?",
+      "tk-008", 1, "1.2", "hard", 2,
+      "Xuất phát từ đặc thù của <strong>đối tượng hoạt động sư phạm</strong> là con người đang phát triển có tâm lí và ý thức riêng, hệ quả tất yếu nào đặt ra đối với quá trình tác động của người giáo viên?",
       [
-        "Vì đối tượng là con người đang lớn lên, có tâm lí, ý thức riêng — vừa tiếp nhận tác động của nhà giáo dục, vừa chủ động chọn lọc, phản hồi và tự giáo dục.",
-        "Vì đối tượng của hoạt động sư phạm hoàn toàn thụ động như tờ giấy trắng, giáo viên muốn tạo hình như thế nào cũng cho kết quả giống hệt nhau.",
-        "Vì đối tượng của hoạt động sư phạm là hệ thống tri thức khoa học cố định được in sẵn trong sách giáo khoa các môn học.",
-        "Vì đối tượng của hoạt động sư phạm chỉ chịu sự tác động duy nhất từ người thầy trong bốn bức tường lớp học mà không chịu ảnh hưởng ngoài xã hội."
+        "Hoạt động sư phạm chỉ đạt kết quả bền vững khi chuyển hóa được quá trình giáo dục của người thầy thành quá trình tự học, tự giáo dục của người học.",
+        "Hoạt động sư phạm đòi hỏi người thầy xây dựng một khuôn mẫu tác động thống nhất tuyệt đối để giảm thiểu sự khác biệt tâm lí giữa các học sinh.",
+        "Hoạt động sư phạm tập trung ưu tiên việc kiểm soát chặt chẽ hành vi bên ngoài của người học trước khi cần quan tâm đến động cơ và nhu cầu nội tâm.",
+        "Hoạt động sư phạm có thể dự báo chính xác tuyệt đối kết quả đầu ra như quy trình kĩ thuật nếu người giáo viên tuân thủ nghiêm ngặt giáo án đã soạn."
       ],
       0,
       [
-        "Chính xác: Đối tượng của HĐSP là con người (nhân cách đang hình thành và phát triển), có đời sống nội tâm, ý thức, nhu cầu riêng, chứ không phải vật vô tri.",
-        "Sai: Quan niệm học sinh như 'tờ giấy trắng' thụ động phủ nhận tính chủ thể tự giác của con người.",
-        "Sai: Tri thức khoa học trong SGK là nội dung/công cụ sư phạm, không phải đối tượng của hoạt động sư phạm.",
-        "Sai: Con người chịu tác động phức hợp của gia đình, bạn bè, truyền thông xã hội song song với tác động của nhà trường."
+        "Chính xác: Vì người học là chủ thể có ý thức, tình cảm, vốn sống riêng và tiếp nhận tác động có chọn lọc, nên mọi tác động bên ngoài của thầy chỉ kết trái khi kích hoạt và thống nhất được với quá trình tự giáo dục của trò.",
+        "Sai: Không thể và không được xóa bỏ sự khác biệt cá nhân của người học bằng khuôn mẫu đồng loạt; trái lại phải cá biệt hóa tác động.",
+        "Sai: Tác động sư phạm phải đi từ thấu hiểu nhu cầu, động cơ bên trong để chuyển hóa thành hành vi tự giác thay vì thuần túy kiểm soát hình thức bên ngoài.",
+        "Sai: Đặc thù của đối tượng con người sống động khiến hoạt động sư phạm không thể vận hành theo cơ chế máy móc nhân – quả tuyến tính như sản xuất kĩ thuật."
       ],
-      "<strong>Đối tượng của hoạt động sư phạm</strong> là <strong>con người</strong> (thế hệ trẻ đang phát triển về thể chất và tâm lí – xã hội). Khác với vật liệu vô tri, học sinh có ý thức chủ quan, biết suy nghĩ, chọn lọc, đồng tình hoặc kháng cự lại tác động sư phạm và có khả năng tự hoàn thiện mình.",
-      "Đối tượng HĐSP = Con người có ý thức (không phải vật vô tri hay tờ giấy trắng).",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 17)"
+      "Khác với vật liệu vô tri trong sản xuất công nghiệp, <strong>đối tượng của hoạt động sư phạm</strong> là <strong>con người đang trưởng thành có ý thức, tình cảm và thái độ chọn lọc</strong>. Do đó, hoạt động sư phạm chỉ thực sự thành công khi thống nhất biện chứng giữa <em>giáo dục của thầy</em> và <em>tự giáo dục, tự hoàn thiện của trò</em>.",
+      "Đối tượng là con người có ý thức → Hệ quả cốt tử: Phải chuyển hóa GIÁO DỤC thành TỰ GIÁO DỤC của người học!",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-009", 1, "1.2", "easy", 1,
-      "Trong hệ thống các công cụ của hoạt động sư phạm (tri thức chuyên môn, ngôn ngữ, phương tiện dạy học, nhân cách nhà giáo...), yếu tố nào là <strong>công cụ quan trọng nhất, chủ yếu nhất</strong>?",
+      "tk-009", 1, "1.2", "medium", 1,
+      "Nhà giáo dục Nga K.D. Usinxki khẳng định: <em>“Không một sách giáo khoa, một lời khuyên răn hay một hình phạt, khen thưởng nào có thể thay thế được ảnh hưởng cá nhân của người thầy đối với học sinh”</em>. Luận điểm này chứng minh trực tiếp vai trò của thành tố nào trong cấu trúc hoạt động sư phạm?",
       [
-        "Nhân cách của người giáo viên.",
-        "Hệ thống máy chiếu, bảng tương tác thông minh và học liệu số.",
-        "Sách giáo khoa và tài liệu tham khảo chuẩn của môn học.",
-        "Hệ thống nội quy, quy chế kỉ luật và sổ đầu bài của nhà trường."
+        "Nhân cách của người giáo viên với tư cách là công cụ lao động quan trọng nhất, chủ yếu nhất.",
+        "Hệ thống tri thức khoa học bộ môn với tư cách là nội dung cốt lõi của chương trình giáo dục.",
+        "Nhân cách toàn diện của người học với tư cách là sản phẩm tinh thần cao quý nhất của nghề giáo.",
+        "Bầu không khí văn hóa nhà trường với tư cách là điều kiện môi trường sư phạm có chọn lọc."
       ],
       0,
       [
-        "Chính xác (Đáp án cứng cô dặn [00:09:40]): Trong các công cụ của hoạt động sư phạm, công cụ quan trọng nhất, độc đáo nhất và không máy móc nào thay thế được chính là NHÂN CÁCH của người giáo viên.",
-        "Phương tiện kĩ thuật hiện đại chỉ là công cụ vật chất hỗ trợ, không thể thay thế sức cảm hóa của nhân cách nhà giáo.",
-        "Sách giáo khoa là nguồn nội dung học tập, không phải công cụ chủ yếu nhất quyết định sự hình thành nhân cách.",
-        "Nội quy, sổ sách là công cụ quản lý hành chính – kỉ luật bổ trợ."
+        "Chính xác: Sách giáo khoa, lời khuyên răn, thưởng – phạt đều là phương tiện/công cụ bổ trợ, nhưng K.D. Usinxki khẳng định sức mạnh giáo dục sâu sắc nhất bắt nguồn từ nhân cách sống của người thầy — công cụ quan trọng nhất của HĐSP.",
+        "Sai: Câu trích dẫn đặt sách giáo khoa (tri thức) xuống dưới ảnh hưởng cá nhân (nhân cách) của người thầy.",
+        "Sai: Ở đây đang nói về 'ảnh hưởng cá nhân của người thầy' (phương tiện tác động = công cụ), không phải sản phẩm ở phía người học.",
+        "Sai: Không đề cập đến không gian hay bầu không khí môi trường vật chất/văn hóa cấp trường."
       ],
-      "Người giáo viên tác động đến học sinh không chỉ bằng tri thức, lời nói hay thiết bị dạy học mà trước hết và sâu sắc nhất là <strong>“dùng nhân cách để giáo dục nhân cách”</strong> (K.D. Usinxki). Vì vậy, <strong>nhân cách của người giáo viên là công cụ quan trọng nhất của hoạt động sư phạm</strong>.",
-      "★ Đáp án cứng cô dặn: Công cụ quan trọng nhất của HĐSP = NHÂN CÁCH CỦA NGƯỜI GIÁO VIÊN.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 17–18)"
+      "Hệ thống công cụ của hoạt động sư phạm gồm tri thức – kĩ năng nghề nghiệp, các dạng hoạt động – giao lưu, thiết bị dạy học và <strong>nhân cách của người giáo viên</strong>. Trong đó, <strong>nhân cách của người giáo viên là công cụ quan trọng nhất, chủ yếu nhất và không thể thay thế</strong>.",
+      "K.D. Usinxki: dùng nhân cách giáo dục nhân cách → Công cụ quan trọng nhất của HĐSP = NHÂN CÁCH NGƯỜI GIÁO VIÊN.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-010", 1, "1.2", "medium", 2,
-      "Hệ thống <strong>công cụ của hoạt động sư phạm</strong> mà người giáo viên sử dụng để tác động tới học sinh bao gồm đầy đủ những thành phần cơ bản nào (tr. 17–18)?",
+      "tk-010", 1, "1.2", "hard", 2,
+      "Xét cấu trúc các thành tố của hoạt động sư phạm, nhận định nào sau đây là <strong>KHÔNG ĐÚNG</strong> khi phân tích về <strong>công cụ</strong> và <strong>môi trường</strong> của hoạt động sư phạm?",
       [
-        "Hệ thống tri thức – kĩ năng chuyên môn và nghiệp vụ sư phạm; ngôn ngữ và giao tiếp sư phạm; các phương tiện, thiết bị dạy học – giáo dục; và quan trọng nhất là chính nhân cách của người giáo viên.",
-        "Chỉ bao gồm các thiết bị phần cứng như bảng phấn, máy tính, máy chiếu và phòng thí nghiệm thực hành.",
-        "Chỉ bao gồm bộ sách giáo khoa và cuốn sổ điểm điện tử do Bộ Giáo dục và Đào tạo quy định.",
-        "Bao gồm nhân cách toàn diện của người học sau khi tốt nghiệp ra trường và gia nhập thị trường lao động."
+        "Môi trường sư phạm được tổ chức có chọn lọc khoa học nên phải tách biệt hoàn toàn với những biến động của đời sống xã hội bên ngoài để bảo vệ học sinh.",
+        "Công cụ của hoạt động sư phạm bao gồm hệ thống tri thức – kĩ năng nghề nghiệp, các dạng hoạt động giao lưu, thiết bị kĩ thuật và nhân cách người thầy.",
+        "Môi trường sư phạm không chỉ bảo đảm tính an toàn, nhân văn trong hiện tại mà còn luôn mang tính định hướng tới tương lai của người học.",
+        "Hoạt động sư phạm thuộc lĩnh vực lao động sản xuất phi vật chất nên kết quả của nó không tạo ra hàng hóa hữu hình trực tiếp trên thị trường."
       ],
       0,
       [
-        "Chính xác: Công cụ của HĐSP vừa có công cụ vật chất – kĩ thuật (thiết bị, học liệu), công cụ tâm lí – nghiệp vụ (tri thức, phương pháp, ngôn ngữ), vừa có công cụ đặc thù quan trọng nhất là nhân cách nhà giáo.",
-        "Sai vì bỏ sót hoàn toàn nhóm công cụ tinh thần – nghiệp vụ và nhân cách của người thầy.",
-        "Sai vì thu hẹp phiến diện công cụ sư phạm thành sách giáo khoa và sổ điểm.",
-        "Sai vì nhân cách toàn diện của người học là SẢN PHẨM của hoạt động sư phạm chứ không phải công cụ."
+        "Chính xác (đây là nhận định KHÔNG ĐÚNG cần chọn): Giáo trình khẳng định môi trường sư phạm được tổ chức có chọn lọc trên cơ sở khoa học, NHƯNG KHÔNG tách rời, KHÔNG xa lạ với đời sống thực tiễn xã hội!",
+        "Nhận định này ĐÚNG: phản ánh đủ cấu trúc các nhóm công cụ của hoạt động sư phạm.",
+        "Nhận định này ĐÚNG: môi trường sư phạm luôn định hướng tới tương lai (đào tạo thế hệ hôm nay cho xã hội 5–20 năm sau).",
+        "Nhận định này ĐÚNG: lao động sư phạm là lao động trí óc đặc biệt thuộc lĩnh vực sản xuất phi vật chất, tạo ra nhân cách con người."
       ],
-      "Giảng viên dặn phải nắm rõ công cụ gồm những gì để không học vẹt: công cụ của HĐSP là một tổ hợp gồm <strong>tri thức & phương pháp nghiệp vụ, ngôn ngữ sư phạm, phương tiện kĩ thuật dạy học – giáo dục, và trung tâm/quan trọng nhất là nhân cách người giáo viên</strong>.",
-      "Nhớ 2 vế cô dặn: Công cụ gồm Tri thức/PP + Ngôn ngữ + Thiết bị + Nhân cách GV → Quan trọng nhất là Nhân cách GV!",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 17–18)"
+      "Một chi tiết rất tinh vi trong phần <strong>môi trường và điều kiện của hoạt động sư phạm</strong>: môi trường nhà trường có tính <strong>chọn lọc khoa học</strong> (lọc bỏ yếu tố độc hại, tổ chức chuẩn mực) nhưng tuyệt đối <strong>không đóng kín tách biệt khỏi đời sống thực tiễn xã hội</strong>, đồng thời luôn mang tính <strong>định hướng tới tương lai</strong>.",
+      "Môi trường HĐSP: Có chọn lọc khoa học + KHÔNG tách rời thực tiễn xã hội + Định hướng tới TƯƠNG LAI.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-011", 1, "1.2", "medium", 1,
-      "Nhận định nào sau đây diễn đạt <strong>ĐÚNG</strong> bản chất của <strong>sản phẩm trong hoạt động sư phạm</strong> (tr. 18)?",
+      "tk-011", 1, "1.2", "hard", 1,
+      "Khi phân tích đặc trưng của <strong>sản phẩm hoạt động sư phạm</strong>, điểm khác biệt mang tính nguyên tắc giữa sản phẩm của nghề dạy học với sản phẩm trong các ngành sản xuất vật chất là gì?",
       [
-        "Sản phẩm là những phẩm chất và năng lực (nhân cách) được hình thành, phát triển ở người học — một dạng sản phẩm tinh thần phi vật chất kết tinh từ nỗ lực chung của thầy, trò và các lực lượng giáo dục, không được phép tạo ra 'phế phẩm'.",
-        "Sản phẩm là số lượng trang giáo án, chuyên đề và bài báo cáo sáng kiến kinh nghiệm mà giáo viên nộp cuối năm học.",
-        "Sản phẩm là hàng hóa vật chất hữu hình do một mình người giáo viên đơn phương chế tạo ra và có thể hủy bỏ làm lại nếu bị lỗi.",
-        "Sản phẩm là cơ sở vật chất khang trang, hệ thống phòng học và trang thiết bị hiện đại của nhà trường."
+        "Là sản phẩm tinh thần kết tinh trong nhân cách người học do nhiều lực lượng đồng kiến tạo và không cho phép xuất hiện 'phế phẩm' để hủy bỏ làm lại.",
+        "Là kết quả chuyển biến tức thời về điểm số học tập của học sinh được đo lường đầy đủ ngay khi kết thúc một học kì hoặc một năm học nhất định.",
+        "Là thành quả lao động độc lập do một mình người giáo viên trực tiếp tạo hình trên đối tượng người học thông qua hệ thống thiết bị dạy học hiện đại.",
+        "Là hệ thống chuẩn mực đạo đức và tri thức khoa học mới do đội ngũ giáo viên phổ thông sáng tạo ra để bổ sung vào kho tàng văn hóa nhân loại."
       ],
       0,
       [
-        "Chính xác: HĐSP thuộc loại hình lao động sản xuất tinh thần (phi vật chất); sản phẩm kết tinh trong sự trưởng thành nhân cách của học sinh và nếu sai lầm sẽ để lại hậu quả nặng nề cho con người và xã hội.",
-        "Sai: Giáo án, sáng kiến kinh nghiệm chỉ là hồ sơ/công cụ phục vụ quá trình dạy học – giáo dục, không phải sản phẩm cuối cùng của HĐSP.",
-        "Sai: Sản phẩm HĐSP không phải vật chất hữu hình do một mình GV tạo ra và không thể 'vứt bỏ phế phẩm' như sản xuất công nghiệp.",
-        "Sai: Cơ sở vật chất là điều kiện/môi trường vật chất đảm bảo cho HĐSP chứ không phải sản phẩm của HĐSP."
+        "Chính xác: Sản phẩm HĐSP là nhân cách người học (sản phẩm phi vật chất), có độ trễ thời gian, là kết quả tổng hợp của tập thể sư phạm – gia đình – xã hội – tự giáo dục, và không được phép tạo 'phế phẩm' như sản xuất công nghiệp.",
+        "Sai ở chữ 'tức thời' và 'điểm số': nhân cách hình thành lâu dài có độ trễ, không thu gọn vào điểm số một học kì.",
+        "Sai: Không bao giờ do một mình giáo viên đơn phương tạo hình mà là kết tinh cộng hưởng của nhiều giáo viên, gia đình, xã hội và chính nỗ lực của người học.",
+        "Sai: Tri thức và chuẩn mực là nội dung/công cụ truyền thụ, còn sản phẩm cuối cùng của HĐSP là nhân cách phát triển ở người học."
       ],
-      "<strong>Sản phẩm của hoạt động sư phạm</strong> là sự chuyển biến tích cực về nhận thức, thái độ, hành vi — tức <strong>nhân cách toàn diện của người học</strong>. Đây là sản phẩm phi vật chất, mang tính đồng kiến tạo và nhân văn cao cả nên tuyệt đối không cho phép làm dối, làm hỏng.",
-      "Sản phẩm HĐSP = Nhân cách người học (sản phẩm phi vật chất, không được phép có 'phế phẩm').",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 18)"
+      "Sản phẩm của hoạt động sư phạm là <strong>nhân cách toàn diện của người học</strong> (sản phẩm tinh thần, phi vật chất). Chính vì mang tính <strong>đồng kiến tạo lâu dài</strong> và gắn liền với số phận một con người, nên sai lầm trong lao động sư phạm gây hậu quả nặng nề, không thể coi như phế phẩm vật chất để bỏ đi làm lại (V.A. Xukhômlinxki).",
+      "Sản phẩm HĐSP = Nhân cách người học (phi vật chất • đồng kiến tạo nhiều lực lượng • có độ trễ • không được phép tạo 'phế phẩm').",
+      "Phòng thi thử • Chương 1"
     ],
     [
       "tk-012", 1, "1.2", "hard", 2,
-      "Trong một tiết dạy Hóa học tại phòng bộ môn đạt chuẩn ánh sáng và thông gió, cô H sử dụng mô hình phân tử 3D cùng phong thái chuẩn mực, tận tâm để hướng dẫn học sinh tự rút ra kiến thức và rèn tính cẩn thận, trung thực khi ghi số liệu. Hãy phân định đúng các yếu tố tương ứng với <strong>Điều kiện/Môi trường – Công cụ – Sản phẩm</strong> của hoạt động sư phạm!",
+      "Trong tiết thực hành Vật lí tại phòng thí nghiệm đạt chuẩn ánh sáng và thông gió, cô giáo dùng bộ thí nghiệm quang học kết hợp phong thái điềm đạm, chuẩn mực để hướng dẫn học sinh lớp 11 tự đo chiết suất và hình thành tác phong trung thực khoa học. Hãy xác định đúng vị trí của: <em>(I) Phòng thí nghiệm đạt chuẩn</em>; <em>(II) Phong thái chuẩn mực của cô giáo và bộ dụng cụ quang học</em>; <em>(III) Tác phong trung thực khoa học hình thành ở học sinh</em>.",
       [
-        "Phòng bộ môn chuẩn ánh sáng, thông gió là điều kiện/môi trường; mô hình 3D và nhân cách chuẩn mực của cô H là công cụ; tri thức mới và phẩm chất cẩn thận, trung thực hình thành ở học sinh là sản phẩm.",
-        "Mô hình 3D là môi trường sư phạm; phòng bộ môn là sản phẩm; nhân cách của cô H là đối tượng của hoạt động sư phạm.",
-        "Phòng bộ môn là sản phẩm; tri thức và tính trung thực của học sinh là công cụ; cô H là đối tượng của hoạt động sư phạm.",
-        "Học sinh là công cụ của hoạt động sư phạm; mô hình 3D là mục đích; phòng bộ môn chuẩn ánh sáng là sản phẩm."
+        "(I) Môi trường/điều kiện — (II) Công cụ — (III) Sản phẩm.",
+        "(I) Công cụ vật chất — (II) Mục đích — (III) Đối tượng.",
+        "(I) Môi trường/điều kiện — (II) Đối tượng — (III) Công cụ.",
+        "(I) Sản phẩm vật chất — (II) Công cụ — (III) Mục đích."
       ],
       0,
       [
-        "Chính xác: Câu hỏi kiểm tra đúng yêu cầu hiểu bản chất cô dặn (tr. 17–19): không gian/CSVC lớp học là điều kiện – môi trường; phương tiện dạy học & nhân cách GV là công cụ; phẩm chất & năng lực hình thành ở HS là sản phẩm.",
-        "Sai hoàn toàn: Mô hình 3D là công cụ/phương tiện; nhân cách cô H là công cụ quan trọng nhất chứ không phải đối tượng.",
-        "Sai: Phòng bộ môn là điều kiện vật chất chứ không phải sản phẩm; học sinh mới là đối tượng (đồng thời là chủ thể học tập).",
-        "Sai: Học sinh là đối tượng của HĐSP, không bao giờ là 'công cụ'."
+        "Chính xác: Không gian phòng thí nghiệm đạt chuẩn là điều kiện/môi trường sư phạm; nhân cách (phong thái chuẩn mực) của GV cùng thiết bị thí nghiệm là công cụ tác động; phẩm chất trung thực hình thành nơi người học là sản phẩm.",
+        "Sai: Phòng thí nghiệm là điều kiện không gian, không phải công cụ; phong thái cô giáo là công cụ chứ không phải mục đích; học sinh mới là đối tượng.",
+        "Sai: Phong thái cô giáo và dụng cụ là công cụ (không phải đối tượng); tác phong hình thành ở HS là sản phẩm kết quả (không phải công cụ).",
+        "Sai: Phòng thí nghiệm là điều kiện có sẵn trước tiết dạy chứ không phải sản phẩm của hoạt động sư phạm; phẩm chất đã hình thành thực tế ở HS là sản phẩm."
       ],
-      "Phân biệt rạch ròi 3 khái niệm dễ nhầm cô lưu ý ở Chương 1: <strong>Điều kiện & môi trường sư phạm</strong> (không gian vật chất, bầu không khí tâm lí – văn hóa học đường nơi HĐSP diễn ra) ≠ <strong>Công cụ</strong> (nhân cách GV, ngôn ngữ, tri thức, thiết bị GV dùng để tác động) ≠ <strong>Sản phẩm</strong> (nhân cách, phẩm chất, năng lực kết tinh ở người học).",
-      "Nơi diễn ra = Môi trường/Điều kiện • Cái dùng để tác động = Công cụ • Kết quả ở người học = Sản phẩm.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 17–19)"
+      "Trong tình huống sư phạm cụ thể, cần tách bạch 5 thành tố: <strong>Mục đích</strong> (dự kiến trước khi dạy) • <strong>Đối tượng</strong> (học sinh) • <strong>Công cụ</strong> (nhân cách GV, tri thức, ngôn ngữ, thiết bị dùng để tác động) • <strong>Điều kiện/Môi trường</strong> (không gian lớp/phòng thí nghiệm, bầu không khí) • <strong>Sản phẩm</strong> (phẩm chất, năng lực thực tế hình thành ở HS).",
+      "Không gian diễn ra = Môi trường/Điều kiện • Cái GV dùng tác động = Công cụ • Cái kết tinh thực tế ở HS = Sản phẩm.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-013", 1, "1.2", "medium", 1,
-      "Hoạt động sư phạm của người giáo viên vừa mang <strong>tính khoa học</strong>, vừa mang <strong>tính nghệ thuật</strong>. Sự thống nhất của hai đặc trưng này được hiểu đúng nhất như thế nào (tr. 19)?",
+      "tk-013", 1, "1.2", "hard", 1,
+      "Khi thiết kế bài dạy, thầy Nam vận dụng lí thuyết vùng phát triển gần của Vưgốtxki để phân tầng nhiệm vụ vừa sức cho học sinh (Hành động 1). Trong giờ học, thấy một em lơ đãng buồn bã vì chuyện gia đình, thầy không phê bình ngay mà tế nhị đổi cách gọi nhóm và hẹn trò chuyện riêng cuối buổi (Hành động 2). Hai hành động trên lần lượt phản ánh rõ nét cặp tính chất nào của hoạt động sư phạm?",
       [
-        "Dựa chắc trên các quy luật tâm lí học, giáo dục học và tri thức bộ môn chính xác (tính khoa học), đồng thời vận dụng linh hoạt, tinh tế, sáng tạo trong giao tiếp và xử lí từng tình huống cá biệt (tính nghệ thuật).",
-        "Tính nghệ thuật cho phép giáo viên ứng xử hoàn toàn theo cảm hứng chủ quan cá nhân mà không cần tuân theo nguyên tắc hay quy luật sư phạm.",
-        "Tính khoa học đòi hỏi giáo viên áp dụng rập khuôn một kịch bản giáo án giống hệt nhau cho mọi lớp học và mọi cá nhân học sinh.",
-        "Chỉ những giáo viên dạy các môn Âm nhạc, Mĩ thuật, Ngữ văn mới cần tính nghệ thuật, còn giáo viên dạy Toán, Khoa học tự nhiên chỉ cần tính khoa học."
+        "Hành động 1: Tính khoa học — Hành động 2: Tính nghệ thuật.",
+        "Hành động 1: Tính nghệ thuật — Hành động 2: Tính khoa học.",
+        "Hành động 1: Tính mục đích — Hành động 2: Tính hành chính.",
+        "Hành động 1: Tính phổ biến — Hành động 2: Tính giai cấp."
       ],
       0,
       [
-        "Chính xác: Tính khoa học là nền tảng quy luật khách quan; tính nghệ thuật là sự khéo léo ứng xử sư phạm sáng tạo trước đối tượng con người muôn màu muôn vẻ.",
-        "Sai: Nghệ thuật sư phạm thoát li cơ sở khoa học sẽ rơi vào tùy tiện, cảm tính, phản giáo dục.",
-        "Sai: Áp dụng rập khuôn máy móc là giáo điều, vi phạm tính cá biệt của đối tượng giáo dục.",
-        "Sai: Mọi giáo viên ở mọi môn học và cấp học đều cần sự thống nhất giữa tính khoa học và tính nghệ thuật sư phạm."
+        "Chính xác: Vận dụng hệ thống quy luật tâm lí học – giáo dục học để thiết kế nhiệm vụ dạy học là Tính khoa học; nhạy cảm thấu hiểu tâm lí cá biệt và khéo léo ứng xử sư phạm tế nhị trong tình huống bất ngờ là Tính nghệ thuật.",
+        "Sai vì đảo ngược hoàn toàn hai tính chất khoa học và nghệ thuật.",
+        "Sai: Hành động 2 là ứng xử sư phạm tinh tế, nhân văn chứ không phải biện pháp hành chính.",
+        "Sai: Tính phổ biến và tính giai cấp là các tính chất xã hội của giáo dục nói chung, không phải cặp đặc trưng nghiệp vụ của hoạt động sư phạm."
       ],
-      "Lao động sư phạm là một <strong>khoa học</strong> vì phải nắm vững quy luật nhận thức, tâm – sinh lí lứa tuổi và chuyên môn chuẩn xác; đồng thời là một <strong>nghệ thuật</strong> vì mỗi học sinh, mỗi tình huống lớp học đều sống động, độc đáo, đòi hỏi tài khéo léo ứng xử sư phạm và sức truyền cảm từ trái tim người thầy.",
-      "Nắm chắc quy luật = Tính khoa học • Linh hoạt, khéo léo cảm hóa từng tình huống = Tính nghệ thuật.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 19)"
+      "Hoạt động sư phạm thống nhất biện chứng giữa <strong>tính khoa học</strong> (dựa trên tri thức chuẩn xác và các quy luật Tâm lí học, Sinh lí học, Giáo dục học) và <strong>tính nghệ thuật</strong> (sự nhạy bén, sáng tạo và khéo léo ứng xử sư phạm tài tình trước từng tình huống và cá nhân học sinh cụ thể).",
+      "Dựa quy luật TLH/GDH để thiết kế = Tính khoa học • Ứng xử tế nhị, cảm hóa linh hoạt từng tình huống = Tính nghệ thuật.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-014", 1, "1.3", "easy", 1,
-      "Theo Mục 1.2.1 giáo trình (tr. 20), trong cấu trúc nhân cách của người giáo viên, hệ thống các yêu cầu về <strong>phẩm chất</strong> bao gồm những nội dung cốt lõi nào?",
+      "tk-014", 1, "1.3", "hard", 1,
+      "Trong cấu trúc hệ thống phẩm chất nghề nghiệp của người giáo viên phổ thông, yếu tố nào được xác định là <strong>phẩm chất tình cảm cốt lõi, quan trọng bậc nhất</strong> tạo nên sức cảm hóa bền vững của nhà giáo?",
       [
-        "Thế giới quan khoa học, lập trường tư tưởng chính trị vững vàng; lí tưởng đào tạo thế hệ trẻ (lòng yêu nghề); lòng yêu người (yêu thương học sinh) và các phẩm chất đạo đức, ý chí gương mẫu của nhà giáo.",
-        "Chỉ cần có khả năng diễn thuyết lưu loát và sử dụng thành thạo các phần mềm trình chiếu điện tử.",
-        "Chỉ cần nắm vững kiến thức chuyên môn sâu của môn học mình phụ trách mà không cần quan tâm đến đời sống tình cảm của học sinh.",
-        "Sự nghiêm khắc tuyệt đối, giữ khoảng cách quyền uy lạnh lùng để học sinh luôn sợ hãi và phục tùng."
+        "Lòng yêu người, đặc biệt là lòng yêu thương học sinh gắn liền với sự tôn trọng và yêu cầu hợp lí.",
+        "Sự say mê nghiên cứu hàn lâm đối với tri thức chuyên sâu của bộ môn khoa học mình phụ trách.",
+        "Tính nghiêm khắc, quyết đoán trong việc duy trì tuyệt đối kỉ luật và trật tự hành chính lớp học.",
+        "Ý thức tuân thủ chặt chẽ các quy định chế độ làm việc, hồ sơ chuyên môn và tiến độ chương trình."
       ],
       0,
       [
-        "Chính xác: Giáo trình tr. 20 xác định cấu trúc phẩm chất nhà giáo gồm thế giới quan Mác – Lênin/tư tưởng chính trị, lòng yêu nghề (lí tưởng nghề dạy học), lòng yêu thương học sinh (cốt lõi đạo đức sư phạm) cùng tính công bằng, kiên trì, gương mẫu.",
-        "Diễn thuyết và sử dụng phần mềm thuộc về kĩ năng/công cụ nghiệp vụ chứ không phải hệ thống phẩm chất đạo đức.",
-        "Có tài chuyên môn mà thiếu phẩm chất đạo đức, lòng yêu trẻ thì không thể hoàn thành sứ mệnh giáo dục nhân cách.",
-        "Độc đoán, lạnh lùng gây sợ hãi đi ngược hoàn toàn với phẩm chất nhân ái, tôn trọng nhân cách học sinh."
+        "Chính xác: Trong các phẩm chất nhân cách nhà giáo (thế giới quan, lí tưởng nghề, tình cảm nghề, đạo đức ý chí), lòng yêu người — trước hết là lòng yêu thương học sinh chân thành đi cùng tôn trọng và yêu cầu hợp lí — là hạt nhân tình cảm cốt lõi nhất.",
+        "Say mê chuyên môn là một mặt quan trọng của lòng yêu nghề, nhưng chưa phải hạt nhân tình cảm hướng tới đối tượng con người (học sinh).",
+        "Nghiêm khắc hành chính nếu tách rời tình yêu thương và tôn trọng sẽ dễ rơi vào độc đoán, khô cứng.",
+        "Ý thức kỉ luật và trách nhiệm hành chính thuộc nhóm phẩm chất ý chí – tác phong, không phải hạt nhân tình cảm nghề nghiệp."
       ],
-      "Trong cấu trúc nhân cách người giáo viên (*Đức* và *Tài*), mặt <strong>Phẩm chất (Đức)</strong> gồm thế giới quan khoa học, lí tưởng nghề nghiệp, <strong>lòng yêu người – yêu nghề</strong> và các nét tính cách đạo đức – ý chí cao đẹp (công bằng, trung thực, bao dung, tự chủ, kiên nhẫn).",
-      "Phẩm chất GV (tr. 20) = Thế giới quan & lí tưởng + Yêu người (yêu HS) + Yêu nghề + Đạo đức, ý chí gương mẫu.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 20)"
+      "Nghề dạy học là nghề tương tác trực tiếp với tâm hồn con người, nên trong cấu trúc phẩm chất nghề nghiệp (thế giới quan khoa học, lí tưởng nghề nghiệp, tình cảm nghề nghiệp, đạo đức – ý chí), <strong>lòng yêu người, đặc biệt là lòng yêu thương học sinh</strong> là phẩm chất tình cảm nền tảng và quan trọng bậc nhất.",
+      "Hạt nhân tình cảm nghề giáo = LÒNG YÊU NGƯỜI, đặc biệt là LÒNG YÊU THƯƠNG HỌC SINH.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-015", 1, "1.3", "medium", 2,
-      "Theo giáo trình Giáo dục học (tr. 20–21), hệ thống <strong>các nhóm năng lực sư phạm</strong> cơ bản trong cấu trúc nhân cách người giáo viên phổ thông bao gồm những nhóm năng lực nào?",
+      "tk-015", 1, "1.3", "hard", 2,
+      "Trong hệ thống 05 nhóm năng lực nghề nghiệp của giáo viên phổ thông, kĩ năng <em>“phát hiện vấn đề nảy sinh từ thực tiễn lớp học, lập đề cương, triển khai giải pháp tác động và đánh giá hiệu quả cải tiến”</em> thuộc nhóm năng lực nào sau đây?",
       [
-        "Năng lực tìm hiểu và nắm vững học sinh; năng lực tổ chức hoạt động dạy học; năng lực tổ chức hoạt động giáo dục; năng lực hoạt động xã hội (giao tiếp, phối hợp); năng lực tự học, tự bồi dưỡng và nghiên cứu khoa học sư phạm ứng dụng.",
-        "Năng lực kinh doanh thương mại; năng lực quản trị tài chính doanh nghiệp; năng lực kiểm toán và năng lực vận hành dây chuyền cơ khí.",
-        "Chỉ gồm duy nhất năng lực giải các bài tập nâng cao khó trong đề thi học sinh giỏi quốc gia của môn học mình giảng dạy.",
-        "Năng lực làm thay toàn bộ công việc tự quản của học sinh và năng lực xử phạt hành chính đối với phụ huynh học sinh."
+        "Năng lực nghiên cứu khoa học sư phạm ứng dụng.",
+        "Năng lực nghiên cứu khoa học cơ bản liên ngành.",
+        "Năng lực tìm hiểu và nắm vững đặc điểm học sinh.",
+        "Năng lực tự học, tự bồi dưỡng và phát triển bản thân."
       ],
       0,
       [
-        "Chính xác: Đối chiếu trực tiếp trang 20–21 giáo trình như cô dặn, năng lực nhà giáo không chỉ có dạy học mà là hệ thống toàn diện 5 nhóm: tìm hiểu đối tượng HS, dạy học, giáo dục, giao tiếp – hoạt động xã hội, và phát triển bản thân (tự học, NCKHSPƯD).",
-        "Sai: Đây là các nhóm năng lực thuộc lĩnh vực kinh tế – công nghiệp, không phải cấu trúc năng lực sư phạm.",
-        "Sai: Giỏi kiến thức bộ môn mới chỉ là một điều kiện cần; giáo viên còn phải có năng lực hiểu học sinh, sư phạm hóa tri thức, tổ chức giáo dục và giao tiếp phối hợp.",
-        "Sai: Làm thay học sinh hay xử phạt hành chính phụ huynh đều sai chức năng, thẩm quyền của giáo viên."
+        "Chính xác: Đây là 4 kĩ năng thành phần đầy đủ của Nhóm năng lực nghiên cứu khoa học sư phạm ứng dụng (nhóm 3/5 nhóm năng lực GVPT).",
+        "Bẫy từ khóa! Giáo viên phổ thông cần năng lực 'Nghiên cứu khoa học SƯ PHẠM ỨNG DỤNG' nhằm cải tiến trực tiếp thực tiễn dạy học – giáo dục, không phải nghiên cứu khoa học cơ bản hàn lâm.",
+        "Nhóm tìm hiểu HS gồm tìm hiểu tâm sinh lí, hoàn cảnh, nhu cầu, tập thể lớp và dự báo phát triển của HS.",
+        "Nhóm tự học, tự bồi dưỡng gồm thích ứng đổi mới, tự bồi dưỡng suốt đời, quản trị bản thân và ứng dụng ngoại ngữ/CNTT."
       ],
-      "Đối chiếu <strong>trang 20–21 giáo trình</strong>, cấu trúc <strong>Năng lực (Tài)</strong> của người giáo viên phổ thông là tổ hợp thống nhất gồm: (1) Năng lực tìm hiểu học sinh; (2) Năng lực dạy học; (3) Năng lực giáo dục; (4) Năng lực giao tiếp sư phạm & hoạt động xã hội/phối hợp; (5) Năng lực tự học, tự bồi dưỡng & NCKH sư phạm ứng dụng.",
-      "5 trụ năng lực GV (tr. 20–21): Tìm hiểu HS + Dạy học + Giáo dục + Giao tiếp/HĐ xã hội + Tự học & NCKHSPƯD.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 20–21)"
+      "Năm nhóm năng lực nghề nghiệp của GV phổ thông gồm: (1) Tìm hiểu và nắm vững đặc điểm HS; (2) Tổ chức dạy học và giáo dục; (3) <strong>Nghiên cứu khoa học sư phạm ứng dụng</strong>; (4) Hoạt động xã hội (giao tiếp, phối hợp, tham vấn, xử lí tình huống); (5) Tự học, tự bồi dưỡng và phát triển bản thân.",
+      "Nhớ chính xác từng chữ Nhóm 3: Năng lực NGHIÊN CỨU KHOA HỌC SƯ PHẠM ỨNG DỤNG (≠ NCKH cơ bản!).",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-016", 1, "1.3", "medium", 2,
-      "Nhận thấy học sinh lớp 7 hay mất tập trung trong giờ chiều, thầy Minh chủ động thiết kế khảo sát nhỏ tìm nguyên nhân, đọc tài liệu đổi mới kĩ thuật mảnh ghép để thử nghiệm trên lớp rồi đo lường sự thay đổi mức độ hứng thú của học sinh. Việc làm này thể hiện nổi bật nhóm năng lực nào của người giáo viên (tr. 21)?",
+      "tk-016", 1, "1.3", "hard", 2,
+      "Đối chiếu 05 nhóm năng lực nghề nghiệp của giáo viên phổ thông, bộ kĩ năng gồm: <em>giao tiếp sư phạm thuyết phục; phối hợp các lực lượng trong và ngoài nhà trường; tham vấn tâm lí – hướng nghiệp; xử lí tình huống sư phạm</em> được xếp chung vào nhóm năng lực nào?",
       [
-        "Năng lực tự học, tự bồi dưỡng và nghiên cứu khoa học sư phạm ứng dụng.",
-        "Năng lực quản trị tài chính và cơ sở vật chất cấp trường.",
-        "Năng lực kiểm định chất lượng cơ sở giáo dục đại học.",
-        "Năng lực ban hành văn bản quy phạm pháp luật ngành giáo dục."
+        "Năng lực hoạt động xã hội.",
+        "Năng lực tổ chức dạy học và giáo dục.",
+        "Năng lực tìm hiểu và nắm vững đặc điểm học sinh.",
+        "Năng lực tự học, tự bồi dưỡng và phát triển bản thân."
       ],
       0,
       [
-        "Chính xác: Phát hiện vấn đề từ thực tiễn lớp học, tự nghiên cứu tài liệu, thiết kế giải pháp tác động thử nghiệm và đo kết quả cải thiện chính là nghiên cứu khoa học sư phạm ứng dụng gắn với tự bồi dưỡng.",
-        "Sai: Thầy Minh không thực hiện nghiệp vụ tài chính hay quản lý tài sản cấp trường.",
-        "Sai: Hoạt động diễn ra ngay trong lớp học THCS để cải tiến chất lượng dạy học chứ không phải kiểm định đại học.",
-        "Sai: Giáo viên không phải cơ quan ban hành văn bản quy phạm pháp luật."
+        "Chính xác: Trong phân loại 5 nhóm năng lực nghề nghiệp của GVPT, cả 4 kĩ năng (giao tiếp sư phạm, phối hợp lực lượng, tham vấn/hỗ trợ và xử lí tình huống) hợp thành Nhóm năng lực hoạt động xã hội.",
+        "Bẫy rất dễ chọn nhầm! Nhóm tổ chức dạy học và giáo dục gồm 3 kĩ năng lõi: xây dựng kế hoạch DH–GD; vận dụng sáng tạo PP/hình thức tổ chức; kiểm tra đánh giá vì sự tiến bộ của HS.",
+        "Nhóm tìm hiểu HS tập trung vào chẩn đoán đặc điểm tâm – sinh lí, nhu cầu, hoàn cảnh cá nhân, tập thể lớp và dự báo xu hướng phát triển.",
+        "Nhóm tự học, tự bồi dưỡng tập trung vào thích ứng đổi mới, tự rèn luyện, kĩ năng sống, ngoại ngữ và CNTT."
       ],
-      "<strong>Nghiên cứu khoa học sư phạm ứng dụng</strong> và <strong>tự học, tự bồi dưỡng</strong> là nhóm năng lực giúp người giáo viên hiện đại liên tục tự chẩn đoán khó khăn trong thực tiễn dạy học – giáo dục và tìm giải pháp khoa học nâng cao chất lượng nghề nghiệp.",
-      "Phát hiện khó khăn trên lớp → Thử nghiệm giải pháp mới → Đo kết quả = NCKH sư phạm ứng dụng.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 21)"
+      "Đây là chi tiết dễ nhầm nếu không học kỹ bảng 5 nhóm năng lực nghề nghiệp GVPT: các kĩ năng mang tính tương tác liên cá nhân rộng như <strong>giao tiếp sư phạm, phối hợp lực lượng, tham vấn và xử lí tình huống</strong> được xếp vào <strong>Nhóm 4 — Năng lực hoạt động xã hội</strong>.",
+      "Nhóm 4 (Hoạt động xã hội) = Giao tiếp SP + Phối hợp lực lượng + Tham vấn/tư vấn + Xử lí tình huống SP.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-017", 1, "1.3", "easy", 1,
-      "Theo Điều 72 Luật Giáo dục năm 2019, <strong>trình độ chuẩn được đào tạo</strong> của giáo viên giảng dạy ở cấp <strong>Tiểu học (cấp 1), THCS (cấp 2) và THPT (cấp 3)</strong> hiện nay được quy định như thế nào?",
+      "tk-017", 1, "1.3", "medium", 1,
+      "Theo Điều 72 Luật Giáo dục năm 2019, trường hợp một môn học ở cấp THCS hoặc THPT chưa đủ giáo viên có bằng cử nhân thuộc ngành đào tạo giáo viên thì điều kiện <strong>trình độ chuẩn được đào tạo</strong> của người được tuyển giảng dạy môn học đó là gì?",
       [
-        "Giáo viên cả ba cấp Tiểu học, THCS và THPT đều có chuẩn trình độ đào tạo là Đại học (có bằng cử nhân thuộc ngành đào tạo giáo viên trở lên, hoặc bằng cử nhân chuyên ngành phù hợp kèm chứng chỉ bồi dưỡng nghiệp vụ sư phạm).",
-        "Giáo viên Tiểu học chuẩn Trung cấp sư phạm, giáo viên THCS chuẩn Cao đẳng sư phạm, giáo viên THPT chuẩn Đại học sư phạm.",
-        "Giáo viên Tiểu học và THCS chuẩn Cao đẳng sư phạm, riêng giáo viên THPT có chuẩn trình độ Thạc sĩ.",
-        "Giáo viên Tiểu học chuẩn Cao đẳng sư phạm, còn giáo viên THCS và THPT có chuẩn trình độ Đại học."
+        "Có bằng cử nhân chuyên ngành phù hợp và có chứng chỉ bồi dưỡng nghiệp vụ sư phạm.",
+        "Có bằng cao đẳng sư phạm đúng chuyên ngành và có ít nhất 02 năm kinh nghiệm trợ giảng.",
+        "Có bằng cử nhân chuyên ngành phù hợp và cam kết hoàn thành tập sự 12 tháng tại trường.",
+        "Có bằng thạc sĩ chuyên ngành phù hợp trở lên và được miễn chứng chỉ nghiệp vụ sư phạm."
       ],
       0,
       [
-        "Chính xác (Đáp án cứng cô dặn [00:10:44]): Luật Giáo dục 2019 đã nâng chuẩn trình độ đào tạo của giáo viên cả 3 cấp phổ thông (cấp 1, cấp 2, cấp 3) lên trình độ ĐẠI HỌC (bằng cử nhân).",
-        "Sai: Đây là quy định cũ của Luật Giáo dục 2005 đã hết hiệu lực từ ngày 01/7/2020.",
-        "Sai: THPT quy định chuẩn là bằng cử nhân (Đại học) trở lên chứ không bắt buộc Thạc sĩ; Tiểu học và THCS không còn ở mức Cao đẳng.",
-        "Sai: Cao đẳng sư phạm hiện nay chỉ là chuẩn trình độ tối thiểu của giáo viên Mầm non, còn Tiểu học đã nâng lên Đại học."
+        "Chính xác: Khoản 1 Điều 72 Luật GD 2019 quy định GV Tiểu học, THCS, THPT phải có bằng cử nhân ngành đào tạo GV trở lên; trường hợp môn học chưa đủ GV có bằng cử nhân ngành đào tạo GV thì phải có bằng cử nhân chuyên ngành phù hợp VÀ có chứng chỉ bồi dưỡng nghiệp vụ sư phạm.",
+        "Sai: Trình độ chuẩn của GV cả 3 cấp Tiểu học, THCS, THPT đều là trình độ Đại học (cử nhân), không còn tuyển bằng Cao đẳng sư phạm (chỉ áp dụng cho bậc Mầm non).",
+        "Sai: Thiếu điều kiện bắt buộc là 'chứng chỉ bồi dưỡng nghiệp vụ sư phạm' theo chương trình của Bộ GD&ĐT.",
+        "Sai: Không có quy định miễn chứng chỉ bồi dưỡng nghiệp vụ sư phạm cho người tốt nghiệp chuyên ngành ngoài sư phạm khi dạy phổ thông."
       ],
-      "Theo khoản 1 Điều 72 Luật Giáo dục 2019: Giáo viên mầm non có bằng tốt nghiệp cao đẳng sư phạm trở lên; còn <strong>giáo viên Tiểu học, THCS và THPT đều phải có bằng cử nhân thuộc ngành đào tạo giáo viên trở lên (trình độ Đại học)</strong>.",
-      "★ Đáp án cứng cô dặn: Chuẩn trình độ GV cấp 1, cấp 2, cấp 3 hiện nay ĐỀU LÀ ĐẠI HỌC (Mầm non = Cao đẳng SP).",
-      "★ Trọng tâm Cô Dặn • Ch.1 (Luật GD 2019, tr. 22)"
+      "Theo <strong>Điều 72 Luật Giáo dục 2019</strong>, trình độ chuẩn của giáo viên <strong>cả 3 cấp Tiểu học, THCS và THPT đều là Đại học</strong> (bằng cử nhân thuộc ngành đào tạo giáo viên trở lên; hoặc trong trường hợp môn học thiếu nguồn tuyển thì có <strong>bằng cử nhân chuyên ngành phù hợp kèm chứng chỉ bồi dưỡng nghiệp vụ sư phạm</strong>).",
+      "Chuẩn GV cấp 1, 2, 3 = ĐẠI HỌC (Cử nhân SP; hoặc Cử nhân chuyên ngành phù hợp + Chứng chỉ NVSP). Mầm non = Cao đẳng SP.",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-018", 1, "1.3", "medium", 2,
-      "Khi đối chiếu quy định về <strong>chuẩn trình độ được đào tạo của nhà giáo</strong> tại Điều 72 Luật Giáo dục 2019 giữa các bậc học, phát biểu nào sau đây là <strong>ĐÚNG</strong>?",
+      "tk-018", 1, "1.3", "hard", 2,
+      "Đối chiếu chuẩn trình độ được đào tạo của nhà giáo tại Điều 72 Luật Giáo dục năm 2019 đối với bốn bậc học <strong>Mầm non – Tiểu học – THCS – Đại học</strong>, dãy trình độ chuẩn tối thiểu tương ứng lần lượt là:",
       [
-        "Giáo viên mầm non có chuẩn từ cao đẳng sư phạm trở lên; giáo viên tiểu học, THCS, THPT có chuẩn từ cử nhân (đại học) trở lên; giảng viên đại học có chuẩn từ thạc sĩ trở lên.",
-        "Tất cả giáo viên từ bậc mầm non đến THPT hiện nay đều có chung một mức chuẩn tối thiểu là bằng cử nhân đại học.",
-        "Người có bằng cử nhân chuyên ngành phù hợp (ngoài sư phạm) được tuyển thẳng dạy THPT mà không cần có chứng chỉ bồi dưỡng nghiệp vụ sư phạm.",
-        "Giáo viên tiểu học chỉ cần bằng cao đẳng sư phạm vì dạy học sinh nhỏ tuổi chưa cần trình độ đại học."
+        "Cao đẳng sư phạm — Cử nhân — Cử nhân — Thạc sĩ.",
+        "Trung cấp sư phạm — Cao đẳng sư phạm — Cử nhân — Thạc sĩ.",
+        "Cao đẳng sư phạm — Cao đẳng sư phạm — Cử nhân — Tiến sĩ.",
+        "Cử nhân — Cử nhân — Cử nhân — Thạc sĩ."
       ],
       0,
       [
-        "Chính xác: Nắm trọn bậc thang Điều 72 Luật GD 2019: Mầm non = Cao đẳng SP • Phổ thông (Cấp 1, 2, 3) = Đại học (Cử nhân) • Giảng dạy ĐH = Thạc sĩ trở lên.",
-        "Sai chữ 'từ bậc mầm non': Giáo viên mầm non chuẩn là Cao đẳng sư phạm trở lên, chỉ cấp 1–2–3 mới đồng loạt là Đại học.",
-        "Sai: Trường hợp môn học chưa đủ giáo viên có bằng cử nhân ngành đào tạo giáo viên thì người có bằng cử nhân chuyên ngành phù hợp BẮT BUỘC phải có chứng chỉ bồi dưỡng nghiệp vụ sư phạm.",
-        "Sai: Giáo viên tiểu học theo Luật GD 2019 bắt buộc có chuẩn trình độ Đại học (cử nhân)."
+        "Chính xác: Điều 72 Luật GD 2019 quy định: Mầm non = Cao đẳng sư phạm trở lên; Tiểu học, THCS, THPT = Cử nhân (Đại học) trở lên; Giảng viên giảng dạy trình độ đại học = Thạc sĩ trở lên (giảng dạy/hướng dẫn luận văn thạc sĩ, luận án tiến sĩ = Tiến sĩ).",
+        "Sai: Đây là các mốc chuẩn cũ từ Luật Giáo dục 2005 đã bị bãi bỏ.",
+        "Sai ở hai vị trí: Tiểu học đã nâng lên Cử nhân (Đại học) và giảng dạy trình độ đại học có chuẩn tối thiểu từ Thạc sĩ trở lên.",
+        "Sai ở vị trí đầu tiên: Mầm non có trình độ chuẩn tối thiểu là Cao đẳng sư phạm, không phải Cử nhân đại học."
       ],
-      "Cần phân biệt chính xác để tránh bẫy chữ <em>“mọi bậc học”</em>: Cả 3 cấp phổ thông <strong>(Cấp 1, Cấp 2, Cấp 3) đều có chuẩn trình độ Đại học</strong>; riêng <strong>Mầm non là Cao đẳng sư phạm</strong> và <strong>Giảng viên đại học là Thạc sĩ trở lên</strong>.",
-      "Mầm non: Cao đẳng SP • Cấp 1 + Cấp 2 + Cấp 3: ĐẠI HỌC (Cử nhân) • Đại học: Thạc sĩ.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (Điều 72 Luật GD 2019)"
+      "Cần ghi nhớ trọn bộ 4 nấc trình độ chuẩn đào tạo nhà giáo theo <strong>Điều 72 Luật Giáo dục 2019</strong>: <strong>Mầm non</strong> (Cao đẳng sư phạm) • <strong>Tiểu học, THCS, THPT</strong> (đều là Đại học / Cử nhân) • <strong>Giảng dạy đại học</strong> (Thạc sĩ trở lên) • <strong>Giảng dạy thạc sĩ/tiến sĩ</strong> (Tiến sĩ).",
+      "Bậc thang Điều 72: Mầm non (CĐSP) → Cấp 1, 2, 3 (Cử nhân/ĐH) → Giảng viên ĐH (Thạc sĩ) → Sau ĐH (Tiến sĩ).",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-019", 1, "1.3", "easy", 1,
-      "Theo Thông tư số 20/2018/TT-BGDĐT ban hành quy định <strong>Chuẩn nghề nghiệp giáo viên cơ sở giáo dục phổ thông</strong> (tr. 23–25), bộ chuẩn này được cấu trúc gồm bao nhiêu tiêu chuẩn, bao nhiêu tiêu chí và đánh giá theo những mức nào?",
+      "tk-019", 1, "1.3", "hard", 1,
+      "Theo Chuẩn nghề nghiệp giáo viên cơ sở giáo dục phổ thông (Thông tư 20/2018/TT-BGDĐT), hai tiêu chí <strong>“Tư vấn và hỗ trợ học sinh”</strong> và <strong>“Thực hiện quyền dân chủ trong nhà trường”</strong> lần lượt thuộc các tiêu chuẩn nào?",
       [
-        "Gồm 05 tiêu chuẩn, 15 tiêu chí; đánh giá theo 03 mức xếp loại đạt chuẩn là Đạt, Khá, Tốt (ngoài ra có mức Chưa đạt).",
-        "Gồm 04 tiêu chuẩn, 20 tiêu chí; đánh giá theo 04 mức là Trung bình, Khá, Giỏi, Xuất sắc.",
-        "Gồm 06 tiêu chuẩn, 18 tiêu chí; đánh giá theo 02 mức là Hoàn thành và Không hoàn thành.",
-        "Gồm 03 tiêu chuẩn, 12 tiêu chí; chỉ áp dụng riêng cho giáo viên trung học phổ thông."
+        "Tiêu chuẩn 2 (Phát triển chuyên môn, nghiệp vụ) và Tiêu chuẩn 3 (Xây dựng môi trường giáo dục).",
+        "Tiêu chuẩn 1 (Phẩm chất nhà giáo) và Tiêu chuẩn 4 (Phát triển mối quan hệ nhà trường, gia đình và xã hội).",
+        "Tiêu chuẩn 3 (Xây dựng môi trường giáo dục) và Tiêu chuẩn 4 (Phát triển mối quan hệ nhà trường, gia đình và xã hội).",
+        "Tiêu chuẩn 4 (Phát triển mối quan hệ nhà trường, gia đình và xã hội) và Tiêu chuẩn 2 (Phát triển chuyên môn, nghiệp vụ)."
       ],
       0,
       [
-        "Chính xác: Chuẩn nghề nghiệp GV cơ sở GDPT theo TT 20/2018 gồm 5 tiêu chuẩn (Phẩm chất nhà giáo; Phát triển chuyên môn, nghiệp vụ; Xây dựng môi trường GD; Phát triển mối quan hệ giữa nhà trường – gia đình – XH; Sử dụng ngoại ngữ/tiếng DT, ứng dụng CNTT, khai thác thiết bị công nghệ), 15 tiêu chí, với 3 mức đạt chuẩn Đạt – Khá – Tốt.",
-        "Sai số lượng tiêu chuẩn, tiêu chí và tên các mức đánh giá.",
-        "Sai: Không phải 6 tiêu chuẩn 18 tiêu chí.",
-        "Sai: TT 20/2018 áp dụng chung cho giáo viên cả Tiểu học, THCS và THPT với 5 tiêu chuẩn – 15 tiêu chí."
+        "Chính xác: Theo cấu trúc 5 tiêu chuẩn – 15 tiêu chí (2–5–3–3–2) của TT 20/2018, 'Tư vấn và hỗ trợ học sinh' là Tiêu chí 7 thuộc Tiêu chuẩn 2; 'Thực hiện quyền dân chủ trong nhà trường' là Tiêu chí 9 thuộc Tiêu chuẩn 3.",
+        "Sai: Tiêu chuẩn 1 chỉ gồm 2 tiêu chí (Đạo đức nhà giáo & Phong cách nhà giáo); Tiêu chuẩn 4 gồm 3 tiêu chí về phối hợp gia đình – xã hội.",
+        "Bẫy rất dễ nhầm: nhiều người tưởng 'Tư vấn hỗ trợ HS' thuộc Môi trường giáo dục (TC3), nhưng TT 20/2018 xếp nó là tiêu chí nghiệp vụ cuối cùng (Tiêu chí 7) của Tiêu chuẩn 2!",
+        "Sai ở cả hai vị trí ghép nối."
       ],
-      "Theo <strong>Thông tư 20/2018/TT-BGDĐT</strong> (tr. 23–25), Chuẩn nghề nghiệp giáo viên cơ sở GDPT gồm <strong>05 tiêu chuẩn – 15 tiêu chí</strong>, mỗi tiêu chí có <strong>03 mức đạt chuẩn tăng dần: Đạt, Khá, Tốt</strong>.",
-      "Chuẩn NNGV (TT 20/2018) = 5 tiêu chuẩn • 15 tiêu chí • 3 mức (Đạt – Khá – Tốt).",
-      "★ Trọng tâm Cô Dặn • Ch.1 (TT 20/2018, tr. 23–25)"
+      "Thông tư 20/2018/TT-BGDĐT gồm <strong>05 Tiêu chuẩn – 15 Tiêu chí</strong> theo tỷ lệ <code>2 – 5 – 3 – 3 – 2</code>:<br/>• TC1 (1–2): Đạo đức, Phong cách.<br/>• TC2 (3–7): Phát triển CM, Kế hoạch DH-GD, PPDH-GD, KTĐG, <strong>Tư vấn và hỗ trợ HS</strong>.<br/>• TC3 (8–10): Văn hóa nhà trường, <strong>Thực hiện quyền dân chủ</strong>, Trường học an toàn/phòng chống bạo lực.<br/>• TC4 (11–13): Hợp tác CMHS, Phối hợp dạy học, Phối hợp GD đạo đức.<br/>• TC5 (14–15): Ngoại ngữ/tiếng DT, Ứng dụng CNTT.",
+      "Mẹo nhớ TT 20/2018 (2–5–3–3–2): Tư vấn hỗ trợ HS = TC2 (Tiêu chí 7) • Quyền dân chủ = TC3 (Tiêu chí 9).",
+      "Phòng thi thử • Chương 1"
     ],
     [
-      "tk-020", 1, "1.4", "easy", 2,
-      "Trong quá trình phát triển nghề nghiệp liên tục của người giáo viên phổ thông (Mục 1.3, tr. 25–27), con đường nào giữ vai trò <strong>cốt lõi, thường xuyên và quyết định nhất</strong> giúp giáo viên thích ứng với yêu cầu đổi mới giáo dục?",
+      "tk-020", 1, "1.4", "hard", 2,
+      "Xét các hình thức phát triển nghề nghiệp giáo viên theo phân loại của OECD (2009) và mô hình <strong>sinh hoạt chuyên môn theo nghiên cứu bài học (Lesson Study)</strong>, cặp nhận định nào sau đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Nỗ lực tự học, tự bồi dưỡng có kế hoạch gắn liền với sinh hoạt chuyên môn theo nghiên cứu bài học và rút kinh nghiệm thực tiễn hằng ngày.",
-        "Chỉ chờ đợi các đợt tập huấn bắt buộc vài năm một lần do cấp trên triệu tập rồi làm bài thu hoạch đối phó.",
-        "Sao chép nguyên xi giáo án mẫu trên mạng Internet để giảm thời gian đầu tư soạn giảng.",
-        "Ngừng cập nhật kiến thức ngay sau khi đã nhận bằng cử nhân sư phạm chính quy."
+        "Tự đọc nghiên cứu và thảo luận đồng nghiệp thuộc kênh không chính thức; nghiên cứu bài học lấy quan sát hoạt động học của học sinh làm trọng tâm.",
+        "Hội thảo khoa học có cấu trúc và các mô-đun bồi dưỡng thường xuyên thuộc kênh không chính thức; sinh hoạt theo nghiên cứu bài học lấy việc chấm điểm, xếp loại tiết dạy của giáo viên làm trọng tâm.",
+        "Quan sát dự giờ tự nguyện với đồng nghiệp thuộc kênh chính thức bắt buộc; sinh hoạt theo nghiên cứu bài học yêu cầu mỗi giáo viên soạn và giảng dạy độc lập để so sánh năng lực cá nhân.",
+        "Các khóa đào tạo nâng chuẩn cấp văn bằng thuộc kênh không chính thức; sinh hoạt theo nghiên cứu bài học chỉ áp dụng cho tổ chức chuyên môn các môn Khoa học tự nhiên ở bậc THPT."
       ],
       0,
       [
-        "Chính xác: Mọi hình thức bồi dưỡng từ bên ngoài chỉ phát huy tác dụng khi kết hợp với ý thức tự định hướng học tập, tự bồi dưỡng suốt đời và sinh hoạt tổ/nhóm chuyên môn thực chất của chính giáo viên.",
-        "Sai: Tâm lí thụ động, đối phó khiến năng lực nghề nghiệp nhanh chóng tụt hậu.",
-        "Sai: Sao chép máy móc triệt tiêu năng lực sáng tạo sư phạm và không phù hợp đối tượng học sinh thực tế.",
-        "Sai: Đào tạo ở trường sư phạm mới là nền tảng khởi đầu; phát triển nghề nghiệp là quá trình liên tục suốt cuộc đời làm nghề."
+        "Chính xác: OECD (2009) chia 2 kênh: Chính thức (tập huấn mô-đun, hội thảo, khóa đào tạo có cấu trúc) và Không chính thức (thảo luận hằng ngày, tự đọc sách báo, dự giờ tự nguyện, tự phản tư); còn Lesson Study tập trung quan sát tiến trình và khó khăn HỌC của học sinh để cùng cải tiến bài học.",
+        "Sai ở cả hai vế: Hội thảo/mô-đun thuộc kênh CHÍNH THỨC, và Lesson Study tuyệt đối không lấy chấm điểm, bắt lỗi GV làm trọng tâm.",
+        "Sai ở cả hai vế: Dự giờ tự nguyện là kênh KHÔNG CHÍNH THỨC, và Lesson Study là quá trình hợp tác cùng thiết kế – cùng suy ngẫm của cả tổ chuyên môn.",
+        "Sai ở cả hai vế: Đào tạo cấp bằng thuộc kênh CHÍNH THỨC, và Lesson Study áp dụng cho mọi môn học, mọi cấp học."
       ],
-      "Phát triển nghề nghiệp giáo viên diễn ra qua cả con đường chính thức và không chính thức, trong đó <strong>tự học, tự bồi dưỡng suốt đời gắn với thực tiễn dạy học – giáo dục và sinh hoạt chuyên môn</strong> là động lực nội sinh quyết định nhất.",
-      "Phát triển nghề nghiệp bền vững = Tự học, tự bồi dưỡng suốt đời + Sinh hoạt chuyên môn thực chất.",
-      "★ Trọng tâm Cô Dặn • Ch.1 (tr. 25–27)"
+      "Phát triển nghề nghiệp giáo viên kết hợp cả <strong>hoạt động chính thức (Formal)</strong> và <strong>hoạt động không chính thức (Informal)</strong> (OECD, 2009); trong đó <strong>sinh hoạt chuyên môn theo nghiên cứu bài học (Lesson Study)</strong> tạo nên bước chuyển cốt lõi từ dự giờ 'đánh giá người dạy' sang <strong>quan sát, phân tích hoạt động học thực tế của học sinh</strong>.",
+      "OECD: Tập huấn/hội thảo/cấp bằng = Chính thức • Tự đọc/thảo luận hằng ngày/tự phản tư = Không chính thức • Lesson Study = Quan sát việc HỌC của HS.",
+      "Phòng thi thử • Chương 1"
     ],
 
     // =========================================================================
     // CHƯƠNG 2: BẢN CHẤT, CHỨC NĂNG & MỤC ĐÍCH GIÁO DỤC (22 CÂU: tk-021 .. tk-042)
     // =========================================================================
     [
-      "tk-021", 2, "2.1", "easy", 1,
-      "Theo giáo trình Giáo dục học (tr. 29), <strong>bản chất của giáo dục</strong> với tư cách là một hiện tượng xã hội đặc biệt của loài người được xác định là gì?",
+      "tk-021", 2, "2.1", "hard", 1,
+      "Khi phân tích bản chất của giáo dục với tư cách là một hiện tượng xã hội đặc biệt, điều gì phân biệt ranh giới giữa <strong>cơ chế kế thừa di sản xã hội thông qua giáo dục</strong> với <strong>cơ chế di truyền sinh học</strong> ở con người?",
       [
-        "Là quá trình truyền thụ và lĩnh hội có ý thức hệ thống kinh nghiệm lịch sử – xã hội từ thế hệ trước cho thế hệ sau nhằm chuẩn bị cho thế hệ trẻ tham gia đời sống xã hội và lao động sản xuất.",
-        "Là quá trình di truyền nguyên vẹn các đặc điểm giải phẫu sinh học và phản xạ không điều kiện thông qua hệ gen từ cha mẹ sang con cái.",
-        "Là sự thích nghi sinh học tự phát của cơ thể sống trước những biến đổi khắc nghiệt của khí hậu và môi trường tự nhiên.",
-        "Là hoạt động chỉ xuất hiện duy nhất từ khi nhà nước tư bản công nghiệp thành lập hệ thống trường học chính quy."
+        "Di truyền sinh học truyền lại các đặc điểm giải phẫu và tư chất qua hệ gen, còn giáo dục truyền thụ và lĩnh hội có ý thức hệ thống kinh nghiệm lịch sử – xã hội tồn tại ngoài mã gen.",
+        "Di truyền sinh học chỉ quyết định sự phát triển thể chất thời thơ ấu, còn giáo dục quyết định trực tiếp toàn bộ năng lực sáng tạo mà không cần đến hoạt động thực tiễn của cá nhân.",
+        "Di truyền sinh học bảo tồn các tập quán văn hóa và ngôn ngữ dân tộc, còn giáo dục chỉ đảm nhiệm việc trang bị tri thức khoa học kĩ thuật hiện đại tại hệ thống nhà trường chính quy.",
+        "Di truyền sinh học tạo nên bản năng thích nghi ổn định suốt đời, còn giáo dục chỉ xuất hiện ở những xã hội đã hình thành chữ viết và phân chia giai cấp đối kháng."
       ],
       0,
       [
-        "Chính xác: Ở đâu có sự truyền đạt và lĩnh hội có ý thức kinh nghiệm xã hội – lịch sử giữa người với người thì ở đó có hiện tượng giáo dục (tr. 29).",
-        "Sai: Di truyền sinh học chỉ truyền các tư chất tự nhiên qua gen, không thể truyền tri thức khoa học, văn hóa hay chuẩn mực đạo đức xã hội.",
-        "Sai: Giáo dục là hoạt động xã hội có ý thức, có mục đích của con người, không phải thích nghi sinh học tự phát.",
-        "Sai: Giáo dục mang tính phổ biến, vĩnh hằng — nảy sinh ngay từ khi xã hội loài người hình thành trong lao động."
+        "Chính xác: Kinh nghiệm lịch sử – xã hội của nhân loại (tri thức, ngôn ngữ, đạo đức, văn hóa, công cụ lao động) không được mã hóa trong gen sinh học; thế hệ sau chỉ có thể chiếm lĩnh chúng thông qua cơ chế truyền thụ – lĩnh hội có ý thức là GIÁO DỤC.",
+        "Sai ở vế sau: Hoạt động tích cực của cá nhân mới giữ vai trò quyết định trực tiếp, không thể tách giáo dục khỏi hoạt động thực tiễn của người học.",
+        "Sai: Ngôn ngữ và tập quán văn hóa là di sản xã hội truyền qua giáo dục – giao tiếp, tuyệt đối không truyền qua di truyền sinh học.",
+        "Sai: Giáo dục mang tính phổ biến, vĩnh hằng, xuất hiện ngay từ xã hội công xã nguyên thủy trước khi có chữ viết và giai cấp."
       ],
-      "<strong>Bản chất của giáo dục</strong> (tr. 29) là quá trình <strong>truyền thụ và lĩnh hội kinh nghiệm lịch sử – xã hội</strong> từ thế hệ trước cho thế hệ sau, nhờ đó xã hội loài người không ngừng tồn tại, kế thừa và phát triển.",
-      "Bản chất GD (tr. 29) = Truyền thụ (thế hệ trước) ↔ Lĩnh hội & phát triển (thế hệ sau) kinh nghiệm lịch sử – xã hội.",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 29)"
+      "Mỗi cá thể người sinh ra chỉ thừa hưởng qua <strong>di truyền sinh học</strong> các cấu tạo cơ thể và tư chất tự nhiên; còn toàn bộ kho tàng <strong>kinh nghiệm lịch sử – xã hội</strong> (tồn tại ngoài gen) bắt buộc phải được chuyển giao giữa các thế hệ bằng <strong>giáo dục</strong>.",
+      "Di truyền = truyền tư chất qua gen • Giáo dục = truyền thụ & lĩnh hội kinh nghiệm lịch sử – xã hội NGOÀI GEN.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-022", 2, "2.1", "medium", 1,
-      "Trong tự nhiên, mèo mẹ tập cho mèo con vồ mồi hay chim mẹ dẫn chim non tập bay. Theo lí luận Giáo dục học mà giảng viên nhấn mạnh (tr. 29–30), hiện tượng trên <strong>có được gọi là giáo dục không và vì sao</strong>?",
+      "tk-022", 2, "2.1", "hard", 1,
+      "Trong giới tự nhiên, nhiều loài động vật bậc cao như sư tử, khỉ hay chim săn mồi có hành vi hướng dẫn con non rình mồi và tập bay. Quan điểm nào sau đây giải thích <strong>ĐÚNG</strong> về bản chất của hiện tượng này dưới góc độ Giáo dục học?",
       [
-        "Không; vì hành vi ở động vật mang tính bản năng sinh học lặp lại nguyên mẫu, còn giáo dục chỉ có ở con người — mang tính ý thức, mục đích và thế hệ sau tiếp thu một cách chọn lọc, sáng tạo để làm giàu thêm kinh nghiệm xã hội.",
-        "Có; vì bất cứ sự bắt chước hành vi sinh tồn nào từ cá thể trưởng thành sang cá thể non trong giới sinh vật đều là hoạt động giáo dục.",
-        "Có; nhưng đó là hình thức giáo dục bậc thấp chỉ khác giáo dục con người ở chỗ động vật không sử dụng chữ viết.",
-        "Không; chỉ vì thời gian động vật kèm cặp con non quá ngắn so với số năm đi học ở trường phổ thông của con người."
+        "Không phải giáo dục vì là bản năng sinh học lặp lại nguyên mẫu; giáo dục chỉ có ở con người — có ý thức, mục đích và hoạt động sáng tạo.",
+        "Đó là hình thức giáo dục sơ khai bậc thấp của giới sinh vật, có chung bản chất với giáo dục ở xã hội công xã nguyên thủy và chỉ khác ở chỗ động vật chưa sáng tạo ra hệ thống chữ viết.",
+        "Đó là hoạt động giáo dục mang tính tự phát nhằm bảo tồn nòi giống, nhưng không được xem là hoạt động sư phạm vì thiếu chương trình, trường lớp và đội ngũ chuyên trách.",
+        "Đó không phải là giáo dục đơn thuần vì động vật chỉ truyền đạt kĩ năng tìm thức ăn trong giai đoạn con non mới sinh mà không duy trì việc rèn luyện suốt vòng đời cá thể."
       ],
       0,
       [
-        "Chính xác (Câu hỏi cô dặn rất hay ra [00:11:06]): Động vật truyền tập tính săn mồi KHÔNG phải là giáo dục! Điểm khác biệt cốt tử là con người truyền thụ có ý thức/mục đích và người học có hoạt động SÁNG TẠO cải tạo kinh nghiệm cũ.",
-        "Sai: Đồng nhất bản năng sinh học của loài vật với hiện tượng xã hội đặc biệt của loài người là quan điểm sinh vật hóa giáo dục.",
-        "Sai: Ở động vật hoàn toàn KHÔNG có giáo dục (dù ở bậc thấp), mà chỉ có bản năng và phản xạ tập nhiễm sinh học.",
-        "Sai: Sự khác biệt nằm ở bản chất ý thức xã hội và năng lực sáng tạo của con người chứ không phải độ dài thời gian."
+        "Chính xác: Giáo dục là hiện tượng xã hội ĐẶC BIỆT chỉ có ở loài người! Ở động vật hoàn toàn KHÔNG có giáo dục (dù ở dạng sơ khai hay tự phát) vì động vật chỉ truyền bản năng/tập tính sinh tồn lặp lại nguyên mẫu, thiếu ý thức xã hội và năng lực SÁNG TẠO phát triển cái mới.",
+        "Bẫy rất dễ mắc! Dù xã hội công xã nguyên thủy chưa có chữ viết hay trường lớp, con người vẫn có ý thức, ngôn ngữ, chế tạo công cụ và sáng tạo — nên có giáo dục; còn động vật thì tuyệt đối KHÔNG.",
+        "Bẫy ngữ nghĩa cực khéo: phủ nhận 'hoạt động sư phạm' nhưng lại thừa nhận đó là 'hoạt động giáo dục tự phát' là SAI bản chất (ở động vật không có cả giáo dục tự phát!).",
+        "Sai căn cứ: ranh giới không nằm ở độ dài thời gian kèm cặp con non mà nằm ở ý thức xã hội, ngôn ngữ, lao động và hoạt động SÁNG TẠO của con người."
       ],
-      "<strong>Câu hỏi kinh điển cô dặn:</strong> Động vật dạy con săn mồi <strong>KHÔNG phải là giáo dục</strong>. Giáo dục là <strong>hiện tượng xã hội đặc biệt chỉ có ở con người</strong>: quá trình truyền đạt và lĩnh hội diễn ra có ý thức, có mục đích, thông qua ngôn ngữ – lao động, và thế hệ sau không chỉ sao chép mà còn <strong>cải biến, sáng tạo</strong> ra những giá trị văn hóa – khoa học mới.",
-      "★ Mẹo cô dặn: Động vật truyền tập tính có phải GD không? → KHÔNG! Vì chỉ con người mới có Ý THỨC và hoạt động SÁNG TẠO.",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 29–30)"
+      "<strong>Điểm chốt bản chất:</strong> Hành vi truyền tập tính ở động vật <strong>tuyệt đối không phải là giáo dục</strong> (kể cả dạng 'sơ khai' hay 'tự phát'). Giáo dục là hiện tượng xã hội đặc biệt chỉ có ở loài người nhờ <strong>ý thức, mục đích, ngôn ngữ – lao động và hoạt động sáng tạo</strong> làm phong phú thêm vốn kinh nghiệm qua từng thế hệ.",
+      "Động vật truyền tập tính ≠ Giáo dục (không sơ khai, không tự phát!). Chìa khóa phân biệt: Con người có Ý THỨC và SÁNG TẠO.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-023", 2, "2.1", "medium", 2,
-      "Dấu hiệu bản chất nào dưới đây chứng minh giáo dục của con người vượt hẳn lên trên sự bắt chước bản năng của giới động vật để thúc đẩy văn minh nhân loại tiến lên không ngừng (tr. 29–30)?",
+      "tk-023", 2, "2.1", "hard", 2,
+      "Bốn nhà nghiên cứu đưa ra bốn luận giải khác nhau về mối quan hệ giữa <strong>giáo dục</strong> và sự phát triển nền văn minh nhân loại. Luận giải nào thể hiện đúng nhất nguyên nhân khiến tri thức loài người liên tục tiến bộ vượt bậc qua các thế hệ?",
       [
-        "Thế hệ trẻ không chỉ lĩnh hội, kế thừa vốn kinh nghiệm lịch sử – xã hội có sẵn mà còn phê phán, bổ sung, tìm tòi và sáng tạo ra tri thức, công cụ mới cao hơn thế hệ trước.",
-        "Thế hệ sau luôn sao chép y nguyên 100% mọi tập quán sản xuất của tổ tiên qua hàng vạn năm mà không thay đổi bất cứ chi tiết nào.",
-        "Quá trình truyền đạt ở con người hoàn toàn phụ thuộc vào phản xạ không điều kiện đã được mã hóa sẵn trong nhiễm sắc thể.",
-        "Con người chỉ tiếp nhận kinh nghiệm sinh tồn cơ bản như tìm thức ăn và tránh kẻ thù tự nhiên."
+        "Thế hệ sau không chỉ tiếp nhận nguyên xi vốn kinh nghiệm xã hội sẵn có mà còn lĩnh hội có chọn lọc, phê phán và sáng tạo thêm những giá trị mới cao hơn.",
+        "Thế hệ trước chuyển giao toàn bộ tư chất trí tuệ đã tích lũy trong cuộc đời sang thế hệ sau thông qua cơ chế chọn lọc tự nhiên và di truyền sinh học.",
+        "Mỗi thế hệ con người đều tự khám phá lại toàn bộ tri thức nhân loại từ điểm khởi đầu bằng trải nghiệm cá nhân độc lập để tránh lệ thuộc vào quá khứ.",
+        "Hệ thống giáo dục nhà trường giữ nguyên một khuôn mẫu mục đích, nội dung và phương pháp bất biến qua mọi thời đại để bảo toàn di sản truyền thống."
       ],
       0,
       [
-        "Chính xác: Ong xây tổ hay nhện giăng tơ hàng triệu năm vẫn y hệt bản năng loài; còn con người nhờ giáo dục mà kế thừa có chọn lọc và SÁNG TẠO phát triển từ công cụ đá đến kỉ nguyên vũ trụ, AI.",
-        "Sai: Sao chép nguyên mẫu không biến đổi là đặc trưng bản năng cứng nhắc của động vật, không phải giáo dục loài người.",
-        "Sai: Kinh nghiệm lịch sử – xã hội nằm trong nền văn hóa vật chất & tinh thần, không mã hóa sẵn trong nhiễm sắc thể.",
-        "Sai: Kinh nghiệm xã hội của con người bao trùm khoa học, kĩ thuật, nghệ thuật, đạo đức, pháp luật, tư tưởng..."
+        "Chính xác: Tính kế thừa có chọn lọc gắn liền với năng lực tìm tòi, cải biến và SÁNG TẠO của thế hệ sau giúp kinh nghiệm xã hội loài người tích lũy theo cấp số nhân chứ không lặp lại đơn điệu như bản năng loài vật.",
+        "Sai: Tri thức và kinh nghiệm văn hóa xã hội không truyền qua di truyền sinh học (chọn lọc tự nhiên chỉ tác động đặc điểm sinh học).",
+        "Sai: Nếu mỗi thế hệ phải làm lại từ con số 0 mà không kế thừa di sản qua giáo dục thì văn minh nhân loại sẽ giậm chân tại chỗ.",
+        "Sai: Trái ngược với tính xã hội – lịch sử của giáo dục (giáo dục luôn vận động, đổi mới theo trình độ phát triển xã hội)."
       ],
-      "Ở loài vật, kinh nghiệm loài gắn chặt với bản năng sinh học nên không tạo ra sự tiến bộ văn minh qua các thế hệ. Ở con người, việc lĩnh hội kinh nghiệm xã hội luôn gắn liền với <strong>hoạt động nhận thức có ý thức và năng lực sáng tạo</strong> làm phong phú thêm kho tàng văn hóa nhân loại.",
-      "Từ khóa vàng phân biệt Người vs Động vật cô nhấn mạnh: Ý THỨC + SÁNG TẠO.",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 29–30)"
+      "Nhờ giáo dục, thế hệ trẻ vừa <strong>rút ngắn con đường kế thừa</strong> kho tàng kinh nghiệm hàng nghìn năm của nhân loại, vừa phát huy <strong>hoạt động sáng tạo</strong> để bổ sung tri thức, công cụ và giá trị mới vượt lên thế hệ trước.",
+      "Kế thừa có chọn lọc + Hoạt động SÁNG TẠO của thế hệ sau → Động lực giúp văn minh loài người không ngừng tiến lên.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-024", 2, "2.1", "easy", 1,
-      "Giáo dục có 04 tính chất cơ bản: tính phổ biến – vĩnh hằng, tính nhân văn, tính xã hội – lịch sử và tính giai cấp. Trong xã hội có giai cấp, <strong>đặc trưng cơ bản nhất của tính giai cấp của giáo dục</strong> là gì (tr. 32–33)?",
+      "tk-024", 2, "2.1", "hard", 1,
+      "Khi phân tích <strong>tính giai cấp của giáo dục</strong> trong xã hội có giai cấp, nhận định nào sau đây phản ánh <strong>ĐÚNG</strong> biểu hiện tập trung nhất và bản chất của tính chất này?",
       [
-        "Giáo dục trở thành công cụ tư tưởng – văn hóa phục vụ mục đích chính trị và bảo vệ quyền lợi của giai cấp cầm quyền (giai cấp thống trị).",
-        "Giáo dục hoàn toàn đứng ngoài chính trị, trung lập tuyệt đối và không chịu ảnh hưởng của bất kỳ thể chế nhà nước nào.",
-        "Giáo dục tồn tại vĩnh viễn gắn liền với sự tồn tại của loài người và chỉ mất đi khi xã hội loài người diệt vong.",
-        "Giáo dục luôn giữ nguyên một mục đích, nội dung và phương pháp bất biến qua mọi thời đại lịch sử."
+        "Tính giai cấp biểu hiện tập trung nhất ở mục đích giáo dục, nhằm biến giáo dục thành công cụ tư tưởng phục vụ và bảo vệ quyền lợi của giai cấp cầm quyền.",
+        "Tính giai cấp chỉ tồn tại trong các chế độ chiếm hữu nô lệ, phong kiến, tư bản và hoàn toàn biến mất khi chuyển sang nền giáo dục xã hội chủ nghĩa.",
+        "Tính giai cấp biểu hiện tập trung nhất ở phương pháp dạy học và thiết bị kĩ thuật được trang bị trong từng nhà trường phổ thông ở mỗi giai đoạn lịch sử.",
+        "Tính giai cấp quy định giáo dục phải trung lập về chính trị để mọi giai cấp đối kháng cùng sử dụng chung một mục đích đào tạo như nhau."
       ],
       0,
       [
-        "Chính xác (Từ khóa ★ cô dặn [00:11:57]): Đặc trưng cơ bản nhất của tính giai cấp của giáo dục là phản ánh lợi ích giai cấp và bảo vệ quyền lợi của giai cấp cầm quyền.",
-        "Sai: Trong xã hội có giai cấp, không bao giờ tồn tại một nền giáo dục đứng ngoài chính trị hay phi giai cấp.",
-        "Đây là biểu hiện của 'Tính phổ biến, vĩnh hằng' của giáo dục chứ không phải tính giai cấp.",
-        "Sai: Giáo dục mang tính xã hội – lịch sử ('không nhất thành bất biến'), thay đổi theo từng phương thức sản xuất và chế độ xã hội."
+        "Chính xác: Trong xã hội có giai cấp, giai cấp thống trị luôn nắm lấy giáo dục để bảo vệ quyền lợi và hệ tư tưởng của mình — thể hiện tập trung nhất ở MỤC ĐÍCH GIÁO DỤC (đào tạo ai, phục vụ chế độ nào).",
+        "Bẫy rất sâu! Nền giáo dục xã hội chủ nghĩa VẪN mang tính giai cấp (đại diện lợi ích giai cấp công nhân và nhân dân lao động), điểm khác là tính giai cấp ấy thống nhất với tính dân chủ, nhân dân và nhân đạo!",
+        "Sai: Phương pháp và thiết bị kĩ thuật chịu chi phối mạnh bởi trình độ khoa học – công nghệ (tính xã hội – lịch sử), còn tính giai cấp tập trung cao nhất ở MỤC ĐÍCH và nội dung tư tưởng.",
+        "Sai: Trong xã hội có giai cấp không bao giờ tồn tại một nền giáo dục phi chính trị hay trung lập về mục đích giai cấp."
       ],
-      "Theo giáo trình (tr. 32–33), trong xã hội có giai cấp, giai cấp nắm quyền thống trị kinh tế – chính trị luôn nắm lấy giáo dục để truyền bá hệ tư tưởng của mình và đào tạo mẫu người phục vụ chế độ. Do đó, <strong>đặc trưng cơ bản nhất của tính giai cấp là bảo vệ quyền lợi của giai cấp cầm quyền</strong>. <em>(Ở nhà nước XHCN Việt Nam, giai cấp cầm quyền đại diện cho lợi ích của nhân dân lao động nên tính giai cấp thống nhất với tính nhân dân, dân chủ, nhân đạo).</em>",
-      "★ Mẹo cô dặn: Tính giai cấp của GD → đặc trưng cơ bản nhất = BẢO VỆ QUYỀN LỢI CỦA GIAI CẤP CẦM QUYỀN.",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 32–33)"
+      "Hai điểm cốt lõi dễ dính bẫy nhất của <strong>tính giai cấp của giáo dục</strong>: (1) Đặc trưng cơ bản là làm công cụ phục vụ và <strong>bảo vệ quyền lợi của giai cấp cầm quyền</strong>, biểu hiện <strong>tập trung nhất ở mục đích giáo dục</strong>; (2) Nền giáo dục XHCN <strong>vẫn mang tính giai cấp</strong> nhưng mang bản chất dân chủ, bình đẳng, nhân đạo vì đại diện cho đa số nhân dân lao động.",
+      "Tính giai cấp: Bảo vệ quyền lợi giai cấp cầm quyền • Tập trung nhất ở MỤC ĐÍCH GD • XHCN vẫn có tính giai cấp (dân chủ, nhân đạo).",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-025", 2, "2.1", "medium", 2,
-      "Nhận định <em>“Ứng với mỗi trình độ phát triển kinh tế – xã hội và mỗi thời đại lịch sử cụ thể đều có một mô hình mục đích, nội dung, phương pháp, hình thức tổ chức giáo dục tương ứng; giáo dục không nhất thành bất biến”</em> phản ánh tính chất nào trong 4 tính chất cơ bản của giáo dục (tr. 31–32)?",
+      "tk-025", 2, "2.1", "hard", 2,
+      "Xét hai sự kiện giáo dục sau:<br/>(I) Thời kì Pháp thuộc, thực dân Pháp hạn chế mở trường đại học và triển khai chính sách giáo dục 'ngu dân' nhằm đào tạo lớp công chức bản xứ phục vụ bộ máy cai trị thuộc địa.<br/>(II) Trước tác động của Cách mạng công nghiệp 4.0 và trí tuệ nhân tạo, Việt Nam cải cách Chương trình GDPT 2018 theo hướng phát triển năng lực số, ngoại ngữ và giải quyết vấn đề.<br/>Hai sự kiện (I) và (II) lần lượt biểu hiện nổi bật nhất tính chất cơ bản nào của giáo dục?",
       [
-        "Tính xã hội – lịch sử của giáo dục.",
-        "Tính phổ biến, vĩnh hằng của giáo dục.",
-        "Tính bản năng sinh học của giáo dục.",
-        "Tính tự phát ngẫu nhiên của giáo dục."
+        "(I) Tính giai cấp — (II) Tính xã hội – lịch sử.",
+        "(I) Tính xã hội – lịch sử — (II) Tính phổ biến, vĩnh hằng.",
+        "(I) Tính giai cấp — (II) Tính nhân văn.",
+        "(I) Tính phổ biến, vĩnh hằng — (II) Tính xã hội – lịch sử."
       ],
       0,
       [
-        "Chính xác: Sự biến đổi của mục đích, nội dung, phương pháp, hình thức giáo dục theo điều kiện kinh tế – xã hội của từng giai đoạn lịch sử chính là Tính xã hội – lịch sử.",
-        "Tính phổ biến, vĩnh hằng nói về việc giáo dục có ở mọi cộng đồng người và tồn tại mãi mãi cùng xã hội loài người, không nói về sự biến đổi theo từng thời kỳ.",
-        "Giáo dục không có tính bản năng sinh học.",
-        "Giáo dục nhà trường là hoạt động có mục đích, có kế hoạch chứ không tự phát ngẫu nhiên."
+        "Chính xác: (I) dùng giáo dục làm công cụ cai trị, bảo vệ quyền lợi của thế lực thống trị thuộc địa → Tính giai cấp; (II) cải cách mục tiêu, nội dung giáo dục để thích ứng bước tiến lực lượng sản xuất và thời đại mới ('không nhất thành bất biến') → Tính xã hội – lịch sử.",
+        "Sai ở cả hai vế: (I) nhấn mạnh sự nô dịch phục vụ bộ máy cai trị (Tính giai cấp); (II) nhấn mạnh sự thay đổi theo thời đại (Tính xã hội – lịch sử, không phải Tính vĩnh hằng).",
+        "Sai ở (II): sự điều chỉnh chương trình thích ứng CMCN 4.0 là biểu hiện trực tiếp của Tính xã hội – lịch sử.",
+        "Sai ở (I): chính sách 'ngu dân' là biểu hiện điển hình nhất của Tính giai cấp trong xã hội thuộc địa."
       ],
-      "Bốn tính chất cơ bản của giáo dục cần nắm chắc: (1) <strong>Tính phổ biến, vĩnh hằng</strong> (ở đâu/lúc nào có con người là có GD); (2) <strong>Tính nhân văn</strong> (hướng tới chân – thiện – mĩ, phát triển giá trị con người); (3) <strong>Tính xã hội – lịch sử</strong> (biến đổi theo từng chế độ, thời đại lịch sử); (4) <strong>Tính giai cấp</strong> (bảo vệ quyền lợi giai cấp cầm quyền).",
-      "Mọi nơi mọi thời cùng loài người = Phổ biến vĩnh hằng • Thay đổi theo thời đại = Xã hội – lịch sử • Bảo vệ giai cấp cầm quyền = Giai cấp.",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 30–33)"
+      "Phân biệt sắc bén hai tính chất hay bị trộn nhất: <strong>Tính giai cấp</strong> trả lời câu hỏi giáo dục <em>phục vụ lợi ích giai cấp/bộ máy cai trị nào</em>; <strong>Tính xã hội – lịch sử</strong> nhấn mạnh giáo dục <em>không nhất thành bất biến</em> mà luôn biến đổi tương ứng trình độ phát triển kinh tế – kĩ thuật của từng thời đại và đặc thù dân tộc.",
+      "Công cụ cai trị/quyền lợi giai cấp thống trị = Tính giai cấp • Cải cách theo thời đại, kinh tế, CMCN 4.0 = Tính xã hội – lịch sử.",
+      "Phòng thi thử • Chương 2"
     ],
     [
       "tk-026", 2, "2.2", "hard", 1,
-      "Cả bốn phát biểu dưới đây đều nói về tác động tích cực của giáo dục đối với xã hội. Theo giáo trình (tr. 34–35), phát biểu nào phản ánh <strong>ĐÚNG đặc trưng cốt lõi riêng</strong> của <strong>chức năng kinh tế – sản xuất</strong>?",
+      "Cả bốn nhận định dưới đây đều đúng về vai trò của giáo dục đối với sự phát triển xã hội. Nhận định nào thể hiện <strong>đặc trưng riêng cốt lõi nhất</strong> của <strong>chức năng kinh tế – sản xuất</strong>?",
       [
-        "Giáo dục tái sản xuất sức lao động xã hội, trực tiếp đào tạo nguồn nhân lực có trình độ chuyên môn, kĩ năng nghề nghiệp cao nhằm nâng cao năng suất lao động và thúc đẩy tăng trưởng kinh tế.",
-        "Giáo dục tuyên truyền đường lối, chính sách, pháp luật của Đảng và Nhà nước, bồi dưỡng ý thức công dân góp phần giữ vững ổn định chính trị và an ninh chế độ.",
-        "Giáo dục bảo tồn, truyền bá các di sản văn hóa dân tộc, xóa mù chữ, nâng cao dân trí và thu hẹp khoảng cách hưởng thụ văn hóa giữa các tầng lớp dân cư.",
-        "Giáo dục xây dựng lối sống văn minh, thẩm mĩ, bài trừ các hủ tục lạc hậu và tạo cơ hội bình đẳng giới trong đời sống tinh thần cộng đồng."
+        "Tái sản xuất sức lao động xã hội, đào tạo nguồn nhân lực có trình độ chuyên môn cao thay thế lực lượng lao động cũ và thúc đẩy tăng năng suất lao động.",
+        "Truyền bá hệ tư tưởng chính thống, củng cố niềm tin vào đường lối phát triển quốc gia và nâng cao ý thức tuân thủ pháp luật của mọi công dân.",
+        "Xóa mù chữ, nâng cao mặt bằng học vấn chung của toàn dân và tạo cơ hội bình đẳng để các tầng lớp xã hội xích lại gần nhau hơn.",
+        "Bảo tồn bản sắc văn hóa truyền thống, tiếp thu tinh hoa nghệ thuật nhân loại và định hình lối sống văn minh trong đời sống cộng đồng."
       ],
       0,
       [
-        "Chính xác (Từ khóa ★ cô dặn [00:13:00] tr. 34): Cả 4 câu viết đều đúng về mặt lí luận chung, nhưng đặc trưng riêng tập trung nhất của chức năng KINH TẾ – SẢN XUẤT là ĐÀO TẠO NGUỒN NHÂN LỰC (tái sản xuất sức lao động) phục vụ phát triển kinh tế.",
-        "Phát biểu này đúng nhưng thuộc đặc trưng riêng của chức năng CHÍNH TRỊ – TƯ TƯỞNG.",
-        "Phát biểu này đúng nhưng thuộc đặc trưng riêng của chức năng VĂN HÓA – XÃ HỘI.",
-        "Phát biểu này cũng thuộc phạm vi của chức năng VĂN HÓA – XÃ HỘI, không phải chức năng kinh tế – sản xuất."
+        "Chính xác: Cả 4 phương án đều là giá trị có thật của giáo dục đối với xã hội, nhưng đặc trưng trực tiếp của chức năng KINH TẾ – SẢN XUẤT là tái sản xuất sức lao động / đào tạo nguồn nhân lực nâng cao năng suất và tăng trưởng kinh tế.",
+        "Đúng về vai trò xã hội nhưng đây là đặc trưng riêng của chức năng CHÍNH TRỊ – TƯ TƯỞNG.",
+        "Đúng về vai trò xã hội nhưng đây là đặc trưng riêng của chức năng VĂN HÓA – XÃ HỘI (dân trí & cải biến cấu trúc xã hội).",
+        "Đúng về vai trò xã hội nhưng đây cũng là đặc trưng riêng của chức năng VĂN HÓA – XÃ HỘI."
       ],
-      "<strong>Lưu ý bẫy cô dặn ở 3 chức năng xã hội của giáo dục (tr. 34–37):</strong> Đề thi thường đưa ra 4 phương án đều là mệnh đề đúng về giáo dục khiến sinh viên bối rối. Phải khóa chặt từ khóa đặc trưng riêng: <strong>Kinh tế – sản xuất = Đào tạo nguồn nhân lực / tái sản xuất sức lao động / nâng cao năng suất lao động</strong>.",
-      "★ Mẹo cô dặn: 4 đáp án đều nghe hợp lí! Hỏi Kinh tế – sản xuất → tìm ngay cụm 'ĐÀO TẠO NGUỒN NHÂN LỰC / tái sản xuất sức lao động'.",
-      "★ Trọng tâm Cô Dặn • Bẫy 3 Chức năng XH (tr. 34–35)"
+      "Trong 3 chức năng xã hội của giáo dục, khi tất cả phương án đều viết tích cực và chuẩn học thuật, cần bám sát đích tác động trực tiếp: <strong>Kinh tế – sản xuất</strong> = <em>tái sản xuất sức lao động, đào tạo nguồn nhân lực, vốn con người chủ thể, tăng năng suất và GDP</em>.",
+      "4 phương án đều đúng về GD → Hỏi Kinh tế – sản xuất thì chốt cụm 'tái sản xuất sức lao động / đào tạo nguồn nhân lực / năng suất lao động'.",
+      "Phòng thi thử • Chương 2"
     ],
     [
       "tk-027", 2, "2.2", "hard", 2,
-      "Trong bốn nhận định đúng về vai trò xã hội của giáo dục dưới đây, nhận định nào thể hiện đúng <strong>đặc trưng riêng</strong> của <strong>chức năng chính trị – tư tưởng</strong> của giáo dục (tr. 35–36)?",
+      "Trong bốn luận điểm về các chức năng xã hội của giáo dục sau đây, luận điểm nào phản ánh chính xác <strong>đặc trưng của chức năng chính trị – tư tưởng</strong>?",
       [
-        "Giáo dục truyền bá hệ tư tưởng chính thống (ở Việt Nam là chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh), nâng cao giác ngộ chính trị, thống nhất ý chí xã hội và đào tạo thế hệ công dân trung thành, bảo vệ chế độ.",
-        "Giáo dục trang bị tay nghề kĩ thuật số và năng lực vận hành công nghệ cao cho lực lượng lao động trẻ để chuyển dịch cơ cấu các ngành kinh tế.",
-        "Giáo dục phổ cập học vấn, nâng cao mặt bằng hưởng thụ nghệ thuật, thể thao, chăm sóc sức khỏe và nâng cao chất lượng cuộc sống thường nhật của người dân.",
-        "Giáo dục đào tạo lại đội ngũ công nhân lành nghề giúp các khu công nghiệp tăng sản lượng hàng hóa xuất khẩu."
+        "Tác động trực tiếp đến ý thức hệ, phổ biến đường lối chính sách của Đảng và pháp luật Nhà nước nhằm tạo sự đồng thuận xã hội và ổn định chế độ.",
+        "Thực hiện chiến dịch phổ cập học vấn, xóa mù chữ và giảm bớt sự chênh lệch hưởng thụ tri thức giữa các vùng miền trong cấu trúc xã hội.",
+        "Đào tạo lại lực lượng lao động tại các khu công nghiệp nhằm nâng cao năng lực làm chủ công nghệ mới và gia tăng giá trị thặng dư.",
+        "Phát huy vai trò của hoạt động dạy học như con đường cơ bản nhất để bảo tồn và phát triển các giá trị văn hóa vật thể lẫn phi vật thể."
       ],
       0,
       [
-        "Chính xác: Hệ tư tưởng, đường lối chính sách, giác ngộ ý thức công dân và củng cố ổn định thể chế chính trị là đặc trưng riêng của chức năng CHÍNH TRỊ – TƯ TƯỞNG.",
-        "Đây là đặc trưng của chức năng KINH TẾ – SẢN XUẤT (trang bị kĩ năng lao động công nghệ cao, chuyển dịch cơ cấu kinh tế).",
-        "Đây là đặc trưng của chức năng VĂN HÓA – XÃ HỘI (nâng cao dân trí, đời sống văn hóa tinh thần).",
-        "Đây là đặc trưng của chức năng KINH TẾ – SẢN XUẤT (đào tạo lại nhân lực tăng năng suất sản xuất)."
+        "Chính xác: Truyền bá hệ tư tưởng (chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh), đường lối chính sách, nâng cao giác ngộ chính trị và giữ vững ổn định chế độ là đặc trưng riêng của chức năng CHÍNH TRỊ – TƯ TƯỞNG.",
+        "Đây là đặc trưng của chức năng VĂN HÓA – XÃ HỘI (xóa mù chữ, phổ cập dân trí, thu hẹp khoảng cách cấu trúc xã hội).",
+        "Đây là đặc trưng của chức năng KINH TẾ – SẢN XUẤT (đào tạo lại nhân lực, gia tăng năng suất & sản phẩm thặng dư).",
+        "Đây là đặc trưng của chức năng VĂN HÓA – XÃ HỘI (bảo tồn và phát triển giá trị văn hóa qua con đường dạy học)."
       ],
-      "Đặc trưng riêng của <strong>chức năng chính trị – tư tưởng</strong> (tr. 35–36) là tác động vào cấu trúc chính trị và ý thức hệ xã hội: truyền bá hệ tư tưởng chủ đạo, đường lối, pháp luật, xây dựng niềm tin chính trị và sự đồng thuận xã hội nhằm củng cố, bảo vệ chế độ.",
-      "Chính trị – tư tưởng = Hệ tư tưởng (Mác – Lênin, TT Hồ Chí Minh) + Đường lối, pháp luật + Ổn định, bảo vệ chế độ.",
-      "★ Trọng tâm Cô Dặn • Bẫy 3 Chức năng XH (tr. 35–36)"
+      "Đừng bị nhiễu bởi câu văn học thuật ở các phương án khác: <strong>Chức năng chính trị – tư tưởng</strong> tác động trực diện vào <strong>hệ tư tưởng, đường lối chính trị, ý thức pháp luật và sự ổn định của thể chế nhà nước</strong>.",
+      "Hệ tư tưởng + Đường lối, pháp luật + Đồng thuận & ổn định chế độ = Chức năng CHÍNH TRỊ – TƯ TƯỞNG.",
+      "Phòng thi thử • Chương 2"
     ],
     [
       "tk-028", 2, "2.2", "hard", 1,
-      "Giáo dục góp phần lưu giữ và phát triển bản sắc văn hóa dân tộc, tiếp thu tinh hoa văn hóa nhân loại, nâng cao trình độ học vấn cho toàn dân, đồng thời tạo cơ hội thăng tiến công bằng giúp biến đổi tích cực cơ cấu xã hội. Nội dung này phản ánh đặc trưng của chức năng xã hội nào (tr. 36–37)?",
+      "Khi phân tích <strong>chức năng văn hóa – xã hội</strong> và chiến lược phát triển giáo dục ở Việt Nam, tập hợp thông tin nào dưới đây là <strong>HOÀN TOÀN CHÍNH XÁC</strong>?",
       [
-        "Chức năng văn hóa – xã hội.",
-        "Chức năng kinh tế – sản xuất.",
-        "Chức năng chính trị – tư tưởng.",
-        "Chức năng sinh học – di truyền."
+        "Dạy học là con đường cơ bản nhất để bảo tồn, phát triển văn hóa; giáo dục góp phần cải biến cấu trúc xã hội bình đẳng hơn; Đại hội Đảng VII (1991) xác lập giáo dục là quốc sách hàng đầu.",
+        "Hoạt động ngoại khóa là con đường duy nhất để bảo tồn văn hóa; giáo dục giữ nguyên cấu trúc phân tầng xã hội cũ; Đại hội Đảng VI (1986) xác lập giáo dục là quốc sách hàng đầu.",
+        "Dạy học là con đường cơ bản nhất để bảo tồn văn hóa; giáo dục làm phân hóa sâu sắc hơn các tầng lớp dân cư; Đại hội Đảng VIII (1996) lần đầu nêu giáo dục là quốc sách hàng đầu.",
+        "Lao động sản xuất là con đường cơ bản nhất để truyền bá văn hóa; giáo dục không tác động tới cấu trúc xã hội; Hiến pháp 1992 mới lần đầu đề cập giáo dục là quốc sách hàng đầu."
       ],
       0,
       [
-        "Chính xác: Bảo tồn – sáng tạo giá trị văn hóa, nâng cao dân trí/trình độ văn hóa toàn dân và thúc đẩy bình đẳng, dịch chuyển cơ cấu xã hội là đặc trưng riêng của chức năng VĂN HÓA – XÃ HỘI.",
-        "Kinh tế – sản xuất tập trung trực tiếp vào tái sản xuất sức lao động, đào tạo nguồn nhân lực và tăng năng suất kinh tế.",
-        "Chính trị – tư tưởng tập trung vào truyền bá hệ tư tưởng cầm quyền, đường lối chính trị và bảo vệ chế độ.",
-        "Giáo dục không có 'chức năng sinh học – di truyền'."
+        "Chính xác: Khớp cả 3 mốc chi tiết trong sách: (1) dạy học là con đường cơ bản nhất truyền bá, phát triển văn hóa; (2) giáo dục XHCN tác động tích cực vào cấu trúc xã hội làm các giai cấp, tầng lớp xích lại gần nhau; (3) từ Đại hội Đảng VII (1991) xác định GD&ĐT là quốc sách hàng đầu.",
+        "Sai cả 3 vế: con đường cơ bản là dạy học, giáo dục XHCN cải biến cấu trúc xã hội theo hướng bình đẳng và mốc quốc sách hàng đầu là Đại hội VII (1991).",
+        "Sai ở vế giữa (giáo dục XHCN thu hẹp phân hóa chứ không đào sâu) và vế cuối (Đại hội VII năm 1991 chứ không phải Đại hội VIII).",
+        "Sai cả 3 vế: dạy học mới là con đường cơ bản nhất, giáo dục tác động mạnh đến cấu trúc xã hội và mốc khởi đầu là Đại hội VII năm 1991."
       ],
-      "Ba chức năng xã hội của giáo dục gắn bó hữu cơ nhưng có ranh giới đặc trưng rõ ràng: (1) <strong>Kinh tế – sản xuất</strong> (đào tạo nguồn nhân lực, tăng năng suất); (2) <strong>Chính trị – tư tưởng</strong> (hệ tư tưởng, đường lối, bảo vệ chế độ); (3) <strong>Văn hóa – xã hội</strong> (bảo tồn & phát triển văn hóa, nâng cao dân trí, bình đẳng & dịch chuyển cơ cấu xã hội).",
-      "Di sản văn hóa + Nâng cao trình độ văn hóa dân cư + Bình đẳng, dịch chuyển xã hội = Văn hóa – xã hội.",
-      "★ Trọng tâm Cô Dặn • Bẫy 3 Chức năng XH (tr. 36–37)"
+      "Chức năng <strong>văn hóa – xã hội</strong> gồm 3 mảng lớn: nâng cao trình độ dân trí (xóa mù chữ), bảo tồn – sáng tạo giá trị văn hóa (trong đó <strong>dạy học là con đường cơ bản nhất</strong>) và cải biến <strong>cấu trúc xã hội</strong> theo hướng dân chủ, công bằng. Từ <strong>Đại hội Đảng lần thứ VII (1991)</strong>, quan điểm <em>“Giáo dục và đào tạo là quốc sách hàng đầu”</em> được xác lập nhất quán.",
+      "Chức năng VH–XH: Con đường cơ bản = Dạy học • Tác động tích cực Cấu trúc XH • Quốc sách hàng đầu = Đại hội VII (1991).",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-029", 2, "2.2", "medium", 1,
-      "Theo lí luận Giáo dục học về sự hình thành và phát triển nhân cách (tr. 38–41), khi đặt <strong>Giáo dục</strong> giữ vai trò <strong>chủ đạo</strong>, thì trong ba yếu tố còn lại gồm <strong>(1) Bẩm sinh – di truyền, (2) Môi trường, (3) Hoạt động cá nhân</strong>, yếu tố nào giữ vai trò <strong>quyết định trực tiếp</strong>?",
+      "tk-029", 2, "2.2", "hard", 1,
+      "Trong bốn yếu tố tác động đến sự hình thành và phát triển nhân cách cá nhân, việc đồng nhất vai trò của <strong>yếu tố bẩm sinh – di truyền</strong> thành nhân tố quyết định trước số phận và tài năng con người là sai lầm của khuynh hướng nào, và theo quan điểm duy vật biện chứng thì vai trò đúng của <strong>di truyền – môi trường – hoạt động cá nhân – giáo dục</strong> lần lượt là gì?",
       [
-        "Hoạt động cá nhân (hoạt động tích cực, tự giác, tự rèn luyện của chính cá nhân).",
-        "Bẩm sinh – di truyền (hệ thống tư chất sinh học thừa hưởng từ cha mẹ).",
-        "Môi trường tự nhiên và hoàn cảnh kinh tế sẵn có của gia đình.",
-        "Cả ba yếu tố đều giữ vai trò quyết định ngang bằng nhau và tự động tạo nên nhân cách mà không cần nỗ lực chủ quan."
+        "Thuyết tiền định — Tiền đề vật chất; Điều kiện; Quyết định trực tiếp; Chủ đạo.",
+        "Thuyết duy cảm — Điều kiện; Tiền đề vật chất; Chủ đạo; Quyết định trực tiếp.",
+        "Thuyết tiền định — Điều kiện tự nhiên; Quyết định trực tiếp; Tiền đề; Chủ đạo.",
+        "Thuyết giáo dục vạn năng — Tiền đề vật chất; Điều kiện; Chủ đạo; Quyết định trực tiếp."
       ],
       0,
       [
-        "Chính xác (Câu hỏi cô đặt trực tiếp trên lớp [00:15:39]): Bẩm sinh – di truyền chỉ là TIỀN ĐỀ vật chất; Môi trường là ĐIỀU KIỆN; Giáo dục giữ vai trò CHỦ ĐẠO; còn HOẠT ĐỘNG TÍCH CỰC CỦA CÁ NHÂN là yếu tố QUYẾT ĐỊNH TRỰC TIẾP sự hình thành và phát triển nhân cách!",
-        "Sai: Tuyệt đối hóa di truyền là rơi vào 'Thuyết tiền định sinh học' (cha mẹ sinh con trời sinh tính).",
-        "Sai: Tuyệt đối hóa môi trường là rơi vào 'Thuyết hoàn cảnh máy móc' (gần mực thì đen, gần đèn thì rạng một chiều thụ động).",
-        "Sai: Mỗi yếu tố giữ một vai trò đặc thù khác nhau chứ không cào bằng và càng không thể thiếu hoạt động tự giác của chủ thể."
+        "Chính xác: Tuyệt đối hóa di truyền là Thuyết tiền định (sinh học hóa); còn 4 từ khóa vai trò chuẩn theo thứ tự Di truyền – Môi trường – Hoạt động cá nhân – Giáo dục là: Tiền đề vật chất → Điều kiện → Quyết định trực tiếp → Chủ đạo.",
+        "Sai: Thuyết duy cảm tuyệt đối hóa môi trường/tác động bên ngoài ('tờ giấy trắng'), và bị đảo ngược toàn bộ thứ tự 4 vai trò.",
+        "Sai thứ tự vai trò của cả 3 yếu tố đầu tiên.",
+        "Sai ở vế đầu (Thuyết giáo dục vạn năng tuyệt đối hóa giáo dục chứ không phải di truyền) và tráo ngược vai trò của Hoạt động cá nhân với Giáo dục!"
       ],
-      "Đối chiếu chuẩn giáo trình (tr. 38–41): (1) <strong>Bẩm sinh – di truyền</strong> = <em>tiền đề vật chất</em>; (2) <strong>Môi trường</strong> = <em>điều kiện</em>; (3) <strong>Giáo dục</strong> = <em>vai trò chủ đạo</em>; (4) <strong>Hoạt động và giao tiếp tích cực của cá nhân</strong> = <em>vai trò quyết định trực tiếp</em> (vì mọi tác động của môi trường và giáo dục chỉ chuyển hóa thành nhân cách thông qua chính hoạt động chủ động, tự giáo dục của cá nhân đó).",
-      "Công thức 4 yếu tố bất biến: Di truyền = TIỀN ĐỀ • Môi trường = ĐIỀU KIỆN • Giáo dục = CHỦ ĐẠO • Hoạt động cá nhân = QUYẾT ĐỊNH TRỰC TIẾP.",
-      "★ Trọng tâm Cô Dặn • Câu hỏi thảo luận lớp (tr. 38–41)"
+      "Cần nắm chắc cả hai trường phái bị phê phán (<strong>Thuyết tiền định</strong> tuyệt đối hóa di truyền; <strong>Thuyết duy cảm / Giáo dục vạn năng</strong> xem trẻ như <em>tờ giấy trắng</em>) và 4 từ khóa bất biến: <strong>Di truyền = Tiền đề vật chất</strong> • <strong>Môi trường = Điều kiện</strong> • <strong>Hoạt động cá nhân = Quyết định trực tiếp</strong> • <strong>Giáo dục = Chủ đạo</strong>.",
+      "Đừng bao giờ tráo Hoạt động cá nhân (QUYẾT ĐỊNH TRỰC TIẾP) với Giáo dục (CHỦ ĐẠO)!",
+      "Phòng thi thử • Chương 2"
     ],
     [
       "tk-030", 2, "2.2", "hard", 2,
-      "Trong buổi ôn tập tổng kết, giảng viên nêu hiện tượng dân gian <strong>“Cha làm thầy, con đốt sách”</strong> để phản biện mối quan hệ giữa các yếu tố phát triển nhân cách. Kết luận sư phạm nào sau đây giải thích <strong>ĐÚNG và SÂU SẮC NHẤT</strong> hiện tượng này (tr. 38–41)?",
+      "Hai trường hợp thực tiễn thường được đem ra phản biện lí luận phát triển nhân cách là hiện tượng <em>“Cha làm thầy, con đốt sách”</em> và trường hợp <em>hai anh em song sinh cùng trứng sống chung gia đình nhưng có phẩm chất, nghề nghiệp khác hẳn nhau</em>. Cả hai trường hợp này cùng khẳng định mạnh mẽ luận điểm khoa học nào?",
       [
-        "Dù cá nhân có tiền đề di truyền thuận lợi và sống trong môi trường gia đình trí thức tốt, nhưng nếu thiếu hoạt động rèn luyện tự giác tích cực của bản thân (cùng sự định hướng giáo dục – tự giáo dục đúng đắn) thì nhân cách tốt đẹp vẫn không thể tự động hình thành.",
-        "Yếu tố di truyền và môi trường gia đình hoàn toàn vô nghĩa, không có bất kỳ ảnh hưởng nào đến sự phát triển tâm lí của trẻ em.",
-        "Con cái của trí thức luôn bị thoái hóa tư chất bẩm sinh theo quy luật sinh học tất yếu nên không thể học tập tốt như cha mẹ.",
-        "Chỉ có môi trường bạn bè ngoài xã hội mới quyết định hoàn toàn 100% nhân cách con người, còn giáo dục gia đình và nhà trường đều bất lực."
+        "Tư chất di truyền và môi trường gia đình chỉ tạo tiền đề, điều kiện; chính hoạt động cá nhân tự giác gắn với định hướng giáo dục đúng đắn mới trực tiếp quyết định nhân cách.",
+        "Yếu tố bẩm sinh di truyền giữ vai trò điều kiện thứ yếu, còn môi trường bạn bè và xã hội bên ngoài nhà trường giữ vai trò quyết định tuyệt đối sự phát triển cá nhân.",
+        "Môi trường giáo dục gia đình là nhân tố giữ vai trò chủ đạo trong suốt cuộc đời, còn hoạt động tự rèn luyện của cá nhân chỉ có tác dụng điều chỉnh khi đến tuổi trưởng thành.",
+        "Khi tiền đề di truyền và điều kiện kinh tế gia đình càng thuận lợi thì vai trò chủ đạo của giáo dục nhà trường càng giảm sút trước quy luật phát triển tâm lí tự phát."
       ],
       0,
       [
-        "Chính xác: Ví dụ phản biện của cô Kiều bác bỏ cả thuyết di truyền tiền định lẫn thuyết môi trường quyết định máy móc: 'Cha làm thầy' cho thấy tiền đề và môi trường gia đình rất thuận lợi, nhưng người con vẫn 'đốt sách' nếu thiếu phương pháp giáo dục đúng và đặc biệt là thiếu HOẠT ĐỘNG CÁ NHÂN tự giác rèn luyện!",
-        "Sai: Phủ nhận sạch trơn vai trò tiền đề của di truyền và điều kiện của môi trường là cực đoan phi khoa học.",
-        "Sai: Không tồn tại quy luật sinh học 'con trí thức tất yếu thoái hóa tư chất'.",
-        "Sai: Tuyệt đối hóa môi trường tự phát và phủ nhận vai trò chủ đạo của giáo dục."
+        "Chính xác: Cả 'Cha làm thầy, con đốt sách' lẫn song sinh cùng trứng đều chứng minh không thể tiền định nhân cách từ gen hay môi trường sẵn có — yếu tố chuyển hóa trực tiếp thành nhân cách là hoạt động tích cực, tự giác của chính cá nhân đó đặt dưới tác động giáo dục phù hợp.",
+        "Sai vì rơi vào cực đoan tuyệt đối hóa môi trường xã hội bên ngoài ('quyết định tuyệt đối').",
+        "Sai: Giáo dục nhà trường (chứ không phải gia đình) giữ vai trò chủ đạo, và hoạt động cá nhân luôn quyết định trực tiếp từ nhỏ chứ không đợi đến tuổi trưởng thành.",
+        "Sai: Thuận lợi về di truyền hay gia đình là nền tảng tốt để giáo dục phát huy mạnh hơn chứ không làm giảm vai trò chủ đạo của giáo dục."
       ],
-      "Câu <em>“Cha làm thầy, con đốt sách”</em> chứng minh: tư chất di truyền và môi trường gia đình trí thức mới chỉ tạo ra <strong>tiền đề và điều kiện thuận lợi</strong>, chứ không đúc sẵn nhân cách. Nếu gia đình chủ quan buông lỏng phương pháp giáo dục và bản thân người con <strong>không tích cực hoạt động, học tập, tự rèn luyện</strong> (yếu tố quyết định trực tiếp) thì kết quả phát triển vẫn đi ngược kì vọng.",
-      "“Cha làm thầy, con đốt sách” → Bác bỏ thuyết di truyền & môi trường máy móc; khẳng định vai trò chủ đạo của GD gắn với quyết định trực tiếp của Hoạt động cá nhân!",
-      "★ Trọng tâm Cô Dặn • Ví dụ phản biện trên lớp (tr. 38–41)"
+      "Ví dụ <em>“Cha làm thầy, con đốt sách”</em> và <em>trẻ song sinh cùng trứng</em> cùng bác bỏ thuyết tiền định di truyền và thuyết hoàn cảnh máy móc: dù chung bộ gen hay sống trong gia đình trí thức, nếu cá nhân lựa chọn hướng hoạt động khác nhau hoặc thiếu rèn luyện tự giác thì nhân cách sẽ phát triển hoàn toàn khác biệt.",
+      "“Cha làm thầy, con đốt sách” & Song sinh cùng trứng → Bác bỏ thuyết tiền định/môi trường máy móc; chốt vai trò quyết định trực tiếp của Hoạt động cá nhân!",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-031", 2, "2.2", "medium", 2,
-      "Vì sao trong sự hình thành và phát triển nhân cách, <strong>giáo dục giữ vai trò chủ đạo</strong> (tr. 39–40)?",
+      "tk-031", 2, "2.2", "hard", 2,
+      "Theo quan điểm của nhà tâm lí học L.X. Vưgốtxki về mối quan hệ giữa giáo dục và sự phát triển tâm lí, giáo dục thể hiện <strong>vai trò chủ đạo “đi trước đón đầu”</strong> khi nào?",
       [
-        "Vì giáo dục vạch ra chiều hướng, mục đích phát triển nhân cách; tổ chức dẫn dắt hoạt động của người học đi trước đón đầu sự phát triển; đồng thời biết phát huy/bù đắp yếu tố bẩm sinh, cải tạo yếu tố môi trường và bồi dưỡng năng lực tự giáo dục.",
-        "Vì giáo dục có quyền năng vạn năng, có thể biến mọi trẻ em có tư chất và hoàn cảnh khác nhau thành những thiên tài giống hệt nhau theo ý muốn chủ quan.",
-        "Vì giáo dục có thể xóa bỏ và thay đổi hoàn toàn cấu trúc mã gen sinh học bẩm sinh của con người.",
-        "Vì một mình giáo dục nhà trường hoạt động độc lập cũng đủ tạo nên nhân cách mà không cần hoạt động cá nhân của người học."
+        "Khi giáo dục tác động vào vùng phát triển gần bằng những yêu cầu cao hơn vừa sức với mức hiện tại để dẫn dắt, kéo sự phát triển nhân cách đi lên.",
+        "Khi giáo dục điều chỉnh toàn bộ nội dung ngang bằng hoàn toàn với trình độ hiện có của trẻ để trẻ hoàn thành nhiệm vụ mà không cần nỗ lực hay hỗ trợ.",
+        "Khi giáo dục đặt ra mục tiêu vượt xa giới hạn phát triển tâm – sinh lí lứa tuổi nhằm rút ngắn tối đa thời gian trưởng thành tự nhiên của học sinh.",
+        "Khi giáo dục tập trung củng cố những kĩ năng trẻ đã thành thạo ổn định trước khi chờ đợi quá trình chín muồi sinh học tự nhiên diễn ra xong."
       ],
       0,
       [
-        "Chính xác: Giáo trình tr. 39–40 chỉ rõ 4 biểu hiện cốt lõi của vai trò chủ đạo của giáo dục: định hướng mục đích, đi trước đón đầu vùng phát triển gần, điều tiết/cải tạo ảnh hưởng của di truyền & môi trường, và xây dựng năng lực tự giáo dục.",
-        "Sai: Tuyệt đối hóa giáo dục thành 'vạn năng' bất chấp quy luật tâm – sinh lí và hoạt động cá nhân là sai lầm duy ý chí.",
-        "Sai: Giáo dục giúp phát huy tư chất tốt hoặc khắc phục/bù đắp khiếm khuyết chức năng (như dạy chữ nổi Braille cho trẻ khiếm thị), chứ không biến đổi mã gen sinh học.",
-        "Sai: Giáo dục chỉ phát huy vai trò chủ đạo khi kích hoạt được tính tích cực hoạt động của chính cá nhân người học."
+        "Chính xác: Vưgốtxki khẳng định giáo dục tốt phải đi trước sự phát triển bằng cách tác động vào 'vùng phát triển gần' — tức giao những nhiệm vụ cao hơn mức hiện có nhưng học sinh có thể chinh phục được nhờ sự gợi mở, dẫn dắt của nhà giáo.",
+        "Sai: Chạy ngang bằng với mức hiện tại là 'theo đuôi sự phát triển' (vùng phát triển hiện tại), không tạo động lực phát triển mới.",
+        "Sai: Vượt xa quá khả năng là đốt cháy giai đoạn, vi phạm tính vừa sức và nguyên tắc yêu cầu hợp lí.",
+        "Sai: Chờ đợi chín muồi sinh học tự nhiên mới dạy là quan điểm thụ động theo đuôi sự phát triển sinh học."
       ],
-      "<strong>Vai trò chủ đạo của giáo dục</strong> (tr. 39–40) thể hiện ở chỗ giáo dục là hoạt động có mục đích, có kế hoạch, có phương pháp khoa học do nhà sư phạm tổ chức: vừa định hướng và dẫn dắt sự phát triển, vừa chọn lọc – cải biến tác động của môi trường, bù đắp hạn chế bẩm sinh và khơi dậy năng lực <strong>tự giáo dục</strong> ở người học.",
-      "Giáo dục = CHỦ ĐẠO (định hướng + đón đầu + điều tiết di truyền/môi trường + khơi dậy tự giáo dục), không phải 'vạn năng'!",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 39–40)"
+      "Vai trò <strong>chủ đạo</strong> của giáo dục thể hiện qua 2 phương diện lớn: (1) Định hướng mục đích và dẫn dắt sự phát triển đi trước đón đầu bằng cách tác động vào <strong>“vùng phát triển gần” (L.X. Vưgốtxki)</strong>; (2) Chủ động phát hiện/bù đắp di truyền, chọn lọc/cải tạo môi trường và kích hoạt năng lực <strong>tự giáo dục</strong> ở cá nhân.",
+      "Đi trước đón đầu (Vưgốtxki) = Tác động vào VÙNG PHÁT TRIỂN GẦN (cao hơn mức hiện tại nhưng vừa sức khi có hướng dẫn).",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-032", 2, "2.3", "easy", 1,
-      "Theo Mục 2.3 giáo trình (tr. 45), trong hoạt động giáo dục, vị trí và vai trò của <strong>nhà giáo dục</strong> và <strong>người được giáo dục</strong> được xác định chính xác như thế nào?",
+      "tk-032", 2, "2.3", "hard", 1,
+      "Trong hệ thống 06 thành tố cấu trúc của quá trình giáo dục (đối tượng nghiên cứu của Giáo dục học), cặp khẳng định nào sau đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Nhà giáo dục là chủ thể giữ vai trò định hướng, tổ chức chủ đạo; còn người được giáo dục vừa là đối tượng của giáo dục, vừa là chủ thể của quá trình tự giáo dục.",
-        "Nhà giáo dục là chủ thể duy nhất của toàn bộ quá trình; còn người được giáo dục chỉ đơn thuần là đối tượng thụ động tiếp nhận mệnh lệnh.",
-        "Người được giáo dục là chủ thể giữ vai trò chủ đạo quản lí nhà trường; còn nhà giáo dục là đối tượng chịu sự giáo dục một chiều.",
-        "Trong quá trình giáo dục hoàn toàn không có đối tượng giáo dục mà chỉ có hai chủ thể tự phát hoạt động tách rời nhau."
+        "Người được giáo dục vừa là đối tượng của giáo dục vừa là chủ thể của quá trình tự giáo dục; 'Tiêu chí giáo dục' không phải là một trong 6 thành tố cấu trúc.",
+        "Nhà giáo dục là chủ thể duy nhất của quá trình giáo dục; 6 thành tố cấu trúc gồm mục đích, chủ thể, nội dung, phương pháp, tiêu chí giáo dục và kết quả.",
+        "Người được giáo dục giữ vai trò chủ thể chủ đạo định hướng quá trình; môi trường kinh tế – xã hội bên ngoài được tính là thành tố thứ 6 bên trong cấu trúc.",
+        "Cấu trúc quá trình giáo dục gồm 6 thành tố cố định vận hành khép kín bên trong nhà trường mà không chịu sự chi phối của môi trường xã hội bên ngoài."
       ],
       0,
       [
-        "Chính xác (Cô nhấn mạnh nguyên ý trang 45 [00:16:27]): Chủ thể giáo dục là nhà giáo dục; người được giáo dục có tính hai mặt biện chứng — VỪA LÀ ĐỐI TƯỢNG, VỪA LÀ CHỦ THỂ!",
-        "Sai: Xem người học chỉ là đối tượng thụ động là phủ nhận bản chất tương tác hai mặt của quá trình giáo dục hiện đại.",
-        "Sai: Đảo ngược vai trò chủ đạo sư phạm của nhà giáo dục.",
-        "Sai: Người được giáo dục vẫn là đối tượng tiếp nhận hệ thống tác động sư phạm có định hướng từ nhà giáo dục."
+        "Chính xác: 6 thành tố nội tại gồm (1) Mục đích–mục tiêu, (2) Chủ thể GD (nhà GD), (3) Đối tượng GD (người được GD — vừa là đối tượng vừa là chủ thể tự GD), (4) Nội dung, (5) Phương pháp–hình thức–phương tiện, (6) Kết quả. 'Tiêu chí giáo dục' là bẫy kinh điển, không nằm trong 6 thành tố!",
+        "Sai cả 2 vế: Người học cũng là chủ thể (chủ thể tự giáo dục), và 'Tiêu chí giáo dục' không phải 1 trong 6 thành tố cấu trúc.",
+        "Sai cả 2 vế: Nhà giáo dục mới giữ vai trò chủ đạo định hướng; môi trường bên ngoài là bối cảnh tương tác xung quanh chứ không phải thành tố thứ 6 nội tại.",
+        "Sai: Quá trình giáo dục là hệ thống mở luôn tương tác chặt chẽ với môi trường bên trong (nhà trường, gia đình) và môi trường bên ngoài (KT-CT-VH-XH)."
       ],
-      "Theo giáo trình <strong>trang 45</strong>: Trong quá trình giáo dục, <strong>chủ thể tác động sư phạm</strong> giữ vai trò tổ chức, hướng dẫn chủ đạo là <strong>nhà giáo dục</strong> (cá nhân nhà giáo, tập thể sư phạm, gia đình...); còn <strong>người được giáo dục</strong> mang vị thế kép đặc biệt: <strong>vừa là đối tượng của giáo dục, vừa là chủ thể tự giác của quá trình tự giáo dục</strong>.",
-      "★ Đáp án cứng tr. 45 cô dặn: Người được giáo dục = VỪA LÀ ĐỐI TƯỢNG, VỪA LÀ CHỦ THỂ!",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 45)"
+      "Ghi nhớ chính xác cấu trúc <strong>6 thành tố quá trình giáo dục</strong>: <em>Mục đích/mục tiêu – Chủ thể (Nhà GD) – Đối tượng (Người được GD: vừa là đối tượng vừa là chủ thể) – Nội dung – Phương pháp/hình thức/phương tiện – Kết quả</em>. (Không có 'Tiêu chí giáo dục'!).",
+      "6 thành tố = Mục đích + Nhà GD + Người học (vừa đối tượng vừa chủ thể) + Nội dung + PP/HT/PT + Kết quả. Loại ngay 'Tiêu chí GD'!",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-033", 2, "2.4", "easy", 2,
-      "Về mặt bản chất lí luận (tr. 48–49), khái niệm <strong>mục đích giáo dục</strong> được định nghĩa là gì?",
+      "tk-033", 2, "2.3", "hard", 2,
+      "Xét mối quan hệ giữa Giáo dục học với các khoa học liên ngành và mốc ra đời của Giáo dục học với tư cách một khoa học độc lập, tổ hợp khẳng định nào sau đây là <strong>ĐÚNG</strong>?",
       [
-        "Là mô hình nhân cách con người (hệ thống các phẩm chất và năng lực) mà giáo dục cần hình thành, đào tạo nhằm đáp ứng yêu cầu của xã hội trong một giai đoạn lịch sử nhất định.",
-        "Là danh mục các thiết bị dạy học và kinh phí ngân sách nhà trường dự kiến mua sắm trong một năm tài chính.",
-        "Là bảng phân công thời khóa biểu giảng dạy hàng tuần của các tổ chuyên môn trong nhà trường phổ thông.",
-        "Là những mong muốn ngẫu nhiên, tùy hứng của riêng từng cá nhân giáo viên trong một tiết học lẻ."
+        "Tách khỏi Triết học đầu thế kỉ XVII (J.A. Cômenxki); Triết học Mác – Lênin là cơ sở phương pháp luận, Sinh lí học là cơ sở tự nhiên, Tâm lí học là cơ sở trực tiếp nhất.",
+        "Giáo dục học tách khỏi Tâm lí học vào đầu thế kỉ XIX gắn với J.H. Pextalôgi; Sinh lí học là cơ sở phương pháp luận, Triết học là cơ sở xã hội và Xã hội học là cơ sở khoa học tự nhiên.",
+        "Giáo dục học tách khỏi Triết học vào cuối thế kỉ XVIII gắn với J.J. Rútxô; Tâm lí học là cơ sở phương pháp luận chung, Đạo đức học là cơ sở khoa học tự nhiên của Giáo dục học.",
+        "Giáo dục học tách khỏi Xã hội học vào đầu thế kỉ XVII gắn với A.X. Macarencô; Triết học Mác – Lênin là cơ sở tự nhiên và Sinh lí học là cơ sở phương pháp luận của Giáo dục học."
       ],
       0,
       [
-        "Chính xác (Từ khóa cô nhấn mạnh [00:18:18]): Mục đích của giáo dục chính là MÔ HÌNH NHÂN CÁCH dự kiến trước (phẩm chất, đạo đức, năng lực) phản ánh đơn đặt hàng của xã hội đối với giáo dục.",
-        "Sai: Thiết bị và kinh phí là điều kiện vật chất – tài chính.",
-        "Sai: Thời khóa biểu là kế hoạch điều hành tiến độ dạy học.",
-        "Sai: Mục đích giáo dục mang tính khách quan lịch sử – xã hội ở tầm vĩ mô, không phải ý muốn tùy hứng cá nhân."
+        "Chính xác: Đầu thế kỉ XVII, J.A. Cômenxki (với 'Phép giảng dạy vĩ đại' 1632) đưa Giáo dục học tách khỏi Triết học thành khoa học độc lập; 3 nền tảng liên ngành khớp 100%: Triết học Mác – Lênin (phương pháp luận), Sinh lí học (tự nhiên), Tâm lí học (tâm lí ứng dụng trực tiếp nhất).",
+        "Sai mốc thế kỉ, sai tác giả và tráo hoàn toàn vai trò các khoa học liên ngành.",
+        "Sai mốc thế kỉ, sai tác giả và tráo vai trò của Tâm lí học với Đạo đức học.",
+        "Sai tác giả (Macarencô ở thế kỉ XX) và tráo ngược vai trò Triết học với Sinh lí học."
       ],
-      "<strong>Mục đích giáo dục</strong> (tr. 48–49) là <strong>mô hình nhân cách</strong> (kiểu người với những phẩm chất đạo đức và năng lực nhất định) được dự kiến trước trong ý thức của nhà giáo dục và toàn xã hội, đóng vai trò kim chỉ nam định hướng cho toàn bộ nội dung, phương pháp, hình thức tổ chức giáo dục.",
-      "★ Từ khóa cô dặn: Mục đích giáo dục = MÔ HÌNH NHÂN CÁCH dự kiến trước.",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 48–49)"
+      "Ghi nhớ nhanh 4 điểm cốt lõi của mục <strong>Giáo dục học là một khoa học độc lập</strong>: (1) Mốc tách khỏi Triết học: <strong>đầu thế kỉ XVII — J.A. Cômenxki</strong> (*Didactica Magna*, 1632); (2) Cơ sở phương pháp luận = <strong>Triết học Mác – Lênin</strong>; (3) Cơ sở khoa học tự nhiên = <strong>Sinh lí học người</strong>; (4) Cơ sở tâm lí trực tiếp = <strong>Tâm lí học đại cương, lứa tuổi và sư phạm</strong>.",
+      "Tách khỏi Triết học: Đầu TK XVII (Cômenxki) • PPL = Triết học • Tự nhiên = Sinh lí học • Trực tiếp = Tâm lí học.",
+      "Phòng thi thử • Chương 2"
     ],
     [
       "tk-034", 2, "2.4", "hard", 1,
-      "Theo giáo trình Giáo dục học (tr. 51–53), xét trên <strong>bình diện xã hội</strong>, mục đích giáo dục Việt Nam trong giai đoạn hiện nay tập trung thực hiện ba mục tiêu chiến lược nào?",
+      "Khi phân tích mục đích giáo dục Việt Nam trên <strong>bình diện xã hội</strong>, phát biểu nào sau đây phản ánh <strong>KHÔNG ĐÚNG</strong> bản chất của ba mục tiêu chiến lược và mối quan hệ giữa chúng?",
       [
-        "Nâng cao dân trí, đào tạo nhân lực, bồi dưỡng nhân tài.",
-        "Hình thành phẩm chất chủ yếu và phát triển năng lực cốt lõi của từng cá nhân người học.",
-        "Phát triển đức, trí, thể, mĩ và kĩ năng tự phục vụ cá nhân trong sinh hoạt gia đình.",
-        "Xóa bỏ hoàn toàn các trường tư thục và chỉ duy trì loại hình trường công lập."
+        "Bồi dưỡng nhân tài là mục tiêu đại trà theo chiều rộng nhằm nâng mặt bằng học vấn chung cho mọi tầng lớp dân cư, còn nâng cao dân trí là mục tiêu mũi nhọn theo chiều sâu.",
+        "Dân trí được hiểu là trình độ hiểu biết và trình độ văn hóa chung của người dân trong từng thời kì lịch sử nhất định, tạo nền tảng cho dân chủ và văn minh xã hội.",
+        "Đào tạo nhân lực gắn trực tiếp với chức năng kinh tế – sản xuất, cung ứng lực lượng lao động có chuyên môn, kĩ năng và tác phong công nghiệp đáp ứng thời đại mới.",
+        "Trong cấu trúc phát triển của 'Tài', các bậc thang nâng cao tuần tự từ thấp đến cao gồm: Khiếu (năng khiếu) → Năng lực → Tài năng → Thiên tài."
       ],
       0,
       [
-        "Chính xác (Bẫy đọc đề cô dặn kỹ [00:18:18]): Mục đích GD Việt Nam được phân tích ở 2 bình diện — khi đề hỏi BÌNH DIỆN XÃ HỘI thì đáp án bắt buộc là bộ 3: (1) Nâng cao dân trí, (2) Đào tạo nhân lực, (3) Bồi dưỡng nhân tài!",
-        "Bẫy kinh điển! 'Phẩm chất và năng lực' (hay Đức – Trí – Thể – Mĩ) là mục đích giáo dục xét trên BÌNH DIỆN CÁ NHÂN (NHÂN CÁCH), không phải bình diện xã hội!",
-        "Đây cũng thuộc bình diện phát triển nhân cách cá nhân người học.",
-        "Sai hoàn toàn với chủ trương đa dạng hóa các loại hình trường lớp và xã hội hóa giáo dục của Nhà nước ta."
+        "Chính xác (đây là phát biểu KHÔNG ĐÚNG cần tìm): Bị đảo ngược hoàn toàn chiều rộng và chiều sâu! 'Nâng cao dân trí' mới là phát triển theo CHIỀU RỘNG cho toàn dân, còn 'Bồi dưỡng nhân tài' là phát triển mũi nhọn theo CHIỀU SÂU!",
+        "Phát biểu này ĐÚNG nguyên ý giáo trình: dân trí luôn gắn với chuẩn mực của từng thời kì lịch sử nhất định.",
+        "Phát biểu này ĐÚNG: đào tạo nhân lực đáp ứng trực tiếp nhu cầu kinh tế – sản xuất và CMCN 4.0.",
+        "Phát biểu này ĐÚNG chuẩn cấu trúc 4 tầng của 'Tài': Khiếu → Năng lực → Tài năng → Thiên tài."
       ],
-      "<strong>Cảnh báo bẫy đọc đề của cô Kiều:</strong> Phải gạch chân ngay đề đang hỏi bình diện nào!<br/>• <strong>Bình diện XÃ HỘI:</strong> (1) <em>Nâng cao dân trí</em> (nền tảng chiều rộng) – (2) <em>Đào tạo nhân lực</em> (lực lượng lao động có chuyên môn) – (3) <em>Bồi dưỡng nhân tài</em> (mũi nhọn chiều sâu).<br/>• <strong>Bình diện NHÂN CÁCH (CÁ NHÂN):</strong> Phát triển toàn diện <em>Phẩm chất và Năng lực</em> (Đức – Trí – Thể – Mĩ).",
-      "★ Đọc kỹ đề hỏi bình diện nào! Bình diện XÃ HỘI = Dân trí – Nhân lực – Nhân tài • Bình diện NHÂN CÁCH (Cá nhân) = Phẩm chất & Năng lực.",
-      "★ Trọng tâm Cô Dặn • Bẫy 2 Bình diện Mục đích GD (tr. 51–53)"
+      "Trên <strong>bình diện xã hội</strong>, mục đích giáo dục Việt Nam gồm 3 mục tiêu gắn kết: (1) <strong>Nâng cao dân trí</strong> (nền tảng phát triển theo <em>chiều rộng</em>); (2) <strong>Đào tạo nhân lực</strong> (trụ cột trực tiếp cho sản xuất, kinh tế); (3) <strong>Bồi dưỡng nhân tài</strong> (đột phá theo <em>chiều sâu</em>, với 4 tầng: <em>Khiếu → Năng lực → Tài năng → Thiên tài</em>).",
+      "Dân trí = CHIỀU RỘNG (trong từng thời kì lịch sử) • Nhân tài = CHIỀU SÂU (Khiếu → Năng lực → Tài năng → Thiên tài).",
+      "Phòng thi thử • Chương 2"
     ],
     [
       "tk-035", 2, "2.4", "hard", 2,
-      "Khi phân tích mục đích giáo dục Việt Nam trên hai bình diện (tr. 51–53), cặp ghép nối nào dưới đây là <strong>HOÀN TOÀN CHÍNH XÁC</strong>?",
+      "Xét mục đích giáo dục Việt Nam trên <strong>hai bình diện xã hội và cá nhân</strong>, đồng thời đối chiếu vai trò các thành tố trong cấu trúc nhân cách hành động của cá nhân, nhận định nào sau đây là <strong>ĐÚNG</strong>?",
       [
-        "Bình diện cá nhân (nhân cách) hướng tới hình thành, phát triển toàn diện phẩm chất và năng lực người học; Bình diện xã hội hướng tới nâng cao dân trí, đào tạo nhân lực và bồi dưỡng nhân tài.",
-        "Bình diện cá nhân hướng tới nâng cao dân trí, đào tạo nhân lực, bồi dưỡng nhân tài; Bình diện xã hội hướng tới rèn luyện thể chất và năng khiếu cá nhân.",
-        "Ở bình diện xã hội, bồi dưỡng nhân tài là mục tiêu đại trà theo chiều rộng cho 100% dân cư, còn nâng cao dân trí chỉ dành riêng cho nhóm học sinh năng khiếu đặc biệt.",
-        "Hai bình diện cá nhân và xã hội hoàn toàn đối lập, loại trừ lẫn nhau trong quá trình thực hiện mục đích giáo dục."
+        "Xã hội: nâng cao dân trí, đào tạo nhân lực, bồi dưỡng nhân tài; Cá nhân: phát triển phẩm chất và năng lực, trong đó thái độ giữ vai trò định hướng – tạo động cơ, còn tri thức và kĩ năng là phương tiện.",
+        "Bình diện xã hội hướng tới hình thành 5 phẩm chất và 10 năng lực cốt lõi; bình diện cá nhân hướng tới nâng cao dân trí, đào tạo nhân lực, trong đó tri thức giữ vai trò định hướng động cơ, còn thái độ là phương tiện thực hiện.",
+        "Bình diện xã hội và bình diện cá nhân cùng hướng tới phát triển 4 tầng của 'Tài', trong đó kĩ năng thực hành giữ vai trò định hướng giá trị đạo đức, còn thái độ là điều kiện vật chất của hoạt động.",
+        "Bình diện cá nhân chỉ nhấn mạnh phát triển năng lực trí tuệ và nghề nghiệp, còn phẩm chất đạo đức và ý thức công dân thuộc phạm vi mục đích trên bình diện xã hội."
       ],
       0,
       [
-        "Chính xác: Ghép đúng cả hai bình diện cô Kiều nhấn mạnh: Cá nhân/Nhân cách = Phẩm chất & Năng lực; Xã hội = Dân trí – Nhân lực – Nhân tài.",
-        "Sai vì tráo ngược nội dung của bình diện xã hội sang bình diện cá nhân và ngược lại.",
-        "Sai vì đảo ngược bản chất từng mục tiêu: 'Nâng cao dân trí' mới là nền tảng mặt bằng học vấn chung theo chiều rộng cho toàn dân, còn 'Bồi dưỡng nhân tài' là đỉnh cao mũi nhọn chiều sâu!",
-        "Sai: Hai bình diện thống nhất biện chứng — khi mỗi cá nhân phát triển tốt phẩm chất, năng lực thì toàn xã hội mới nâng cao được dân trí, nhân lực và nhân tài."
+        "Chính xác: Khớp trọn vẹn cả 2 bình diện (Xã hội = Dân trí – Nhân lực – Nhân tài; Cá nhân = Phẩm chất & Năng lực) lẫn cấu trúc 3 thành tố hành động (Thái độ/phẩm chất = định hướng, tạo động cơ; Tri thức & Kĩ năng = điều kiện, phương tiện thực hiện).",
+        "Sai vì tráo ngược hoàn toàn bình diện xã hội với bình diện cá nhân, đồng thời đảo vai trò của thái độ với tri thức.",
+        "Sai ở cả ranh giới 2 bình diện lẫn vai trò của kĩ năng và thái độ.",
+        "Sai: Cả phẩm chất (đạo đức, ý thức công dân) và năng lực đều thuộc bình diện cá nhân (phát triển toàn diện con người Việt Nam theo Điều 2 Luật GD 2019)."
       ],
-      "Trong 3 mục tiêu ở <strong>bình diện xã hội</strong>: <em>Nâng cao dân trí</em> tạo mặt bằng học vấn, văn hóa nền tảng cho toàn dân; <em>Đào tạo nhân lực</em> cung cấp đội ngũ lao động có kĩ năng nghề nghiệp phục vụ CNH – HĐH; <em>Bồi dưỡng nhân tài</em> phát hiện, ươm mầm những cá nhân xuất sắc tạo đột phá phát triển đất nước. Ba mục tiêu này gắn chặt với việc hoàn thiện <strong>phẩm chất và năng lực</strong> ở <strong>bình diện cá nhân</strong>.",
-      "Cá nhân = Phẩm chất + Năng lực • Xã hội = Dân trí (nền rộng) + Nhân lực (trụ cột nghề) + Nhân tài (mũi nhọn sâu).",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 51–53)"
+      "Ghi nhớ bảng đối chiếu cực hay bị gài bẫy: <strong>Bình diện xã hội</strong> = <em>Dân trí – Nhân lực – Nhân tài</em> • <strong>Bình diện cá nhân (nhân cách)</strong> = <em>Phẩm chất & Năng lực</em> (trong đó <strong>Thái độ</strong> = <em>định hướng, tạo động cơ</em>; <strong>Tri thức & Kĩ năng</strong> = <em>điều kiện, phương tiện</em>).",
+      "Xã hội = Dân trí, Nhân lực, Nhân tài • Cá nhân = Phẩm chất & Năng lực (Thái độ = định hướng/động cơ; Tri thức & Kĩ năng = điều kiện/phương tiện).",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-036", 2, "2.4", "medium", 1,
-      "Theo Điều 29 Luật Giáo dục năm 2019 (giáo trình tr. 55), đoạn trích sau đây quy định mục tiêu của cấp học nào?<br/><em>“...nhằm trang bị kiến thức công dân; bảo đảm cho học sinh củng cố, phát triển kết quả của giáo dục trung học cơ sở, hoàn thiện học vấn phổ thông và có hiểu biết thông thường về kĩ thuật, hướng nghiệp; có điều kiện phát huy năng lực cá nhân để lựa chọn hướng phát triển, tiếp tục học chương trình giáo dục đại học, giáo dục nghề nghiệp hoặc tham gia lao động...”</em>",
+      "tk-036", 2, "2.4", "hard", 1,
+      "Theo Điều 29 Luật Giáo dục năm 2019, cặp từ khóa phân biệt sự nâng bậc về định hướng kĩ thuật và hướng nghiệp giữa <strong>mục tiêu giáo dục THCS</strong> với <strong>mục tiêu giáo dục THPT</strong> là:",
       [
-        "Giáo dục trung học phổ thông (THPT).",
-        "Giáo dục trung học cơ sở (THCS).",
-        "Giáo dục tiểu học.",
-        "Giáo dục mầm non."
+        "THCS: có hiểu biết ban đầu về kĩ thuật và hướng nghiệp — THPT: có hiểu biết thông thường về kĩ thuật, hướng nghiệp và hoàn thiện học vấn phổ thông.",
+        "THCS: có hiểu biết thông thường về kĩ thuật và hướng nghiệp — THPT: có trình độ chuyên sâu về kĩ thuật nghề nghiệp tương đương bậc trung cấp.",
+        "THCS: hình thành cơ sở ban đầu về kĩ thuật công nghiệp — THPT: trang bị kiến thức công dân và có hiểu biết ban đầu về kĩ thuật, hướng nghiệp.",
+        "THCS: hoàn thiện học vấn phổ thông cơ sở và chọn phân ban — THPT: củng cố nền tảng tiểu học và có hiểu biết cơ bản về kĩ thuật, hướng nghiệp."
       ],
       0,
       [
-        "Chính xác (Đoạn trích trang 55 cô đọc mẫu trực tiếp [00:19:39]): Các cụm từ khóa 'trang bị kiến thức công dân', 'củng cố, phát triển kết quả của GD THCS', 'hoàn thiện học vấn phổ thông' là dấu hiệu định danh tuyệt đối của cấp THPT!",
-        "Sai: Mục tiêu THCS là 'củng cố và phát triển kết quả của giáo dục tiểu học; bảo đảm cho học sinh có học vấn phổ thông nền tảng, hiểu biết cần thiết tối thiểu về kĩ thuật và hướng nghiệp...'.",
-        "Sai: Mục tiêu Tiểu học là 'hình thành cơ sở ban đầu cho sự phát triển về đạo đức, trí tuệ, thể chất, thẩm mĩ, năng lực của học sinh; chuẩn bị cho học sinh tiếp tục học THCS'.",
-        "Sai: Giáo dục mầm non giúp trẻ phát triển thể chất, tình cảm, trí tuệ, thẩm mĩ, hình thành những yếu tố đầu tiên của nhân cách, chuẩn bị cho trẻ vào lớp một."
+        "Chính xác: Điều 29 Luật GD 2019 dùng đúng hai cặp từ nâng bậc rất sát nhau: THCS là 'học vấn phổ thông nền tảng, có hiểu biết BAN ĐẦU về kĩ thuật và hướng nghiệp'; THPT là 'trang bị kiến thức công dân, hoàn thiện học vấn phổ thông và có hiểu biết THÔNG THƯỜNG về kĩ thuật, hướng nghiệp'.",
+        "Sai: Đảo 'thông thường' xuống THCS và gán sai trình độ trung cấp cho THPT.",
+        "Sai vì tráo chữ 'hiểu biết ban đầu' sang cấp THPT (cụm 'cơ sở ban đầu' lại là mục tiêu của Tiểu học!).",
+        "Sai hoàn toàn mốc kế thừa giữa các cấp học."
       ],
-      "<strong>Mẹo nhận diện nhanh mục tiêu 3 cấp GDPT (Điều 29 Luật GD 2019, tr. 55):</strong><br/>• <strong>Tiểu học:</strong> <em>“hình thành cơ sở ban đầu... chuẩn bị tiếp tục học THCS”</em>.<br/>• <strong>THCS:</strong> <em>“củng cố, phát triển kết quả của GD tiểu học; có học vấn phổ thông nền tảng, hiểu biết cần thiết tối thiểu về kĩ thuật và hướng nghiệp...”</em>.<br/>• <strong>THPT:</strong> <em>“trang bị kiến thức công dân; củng cố, phát triển kết quả của GD THCS, hoàn thiện học vấn phổ thông...”</em>.",
-      "★ Từ khóa trang 55 cô dặn học thuộc: 'Cơ sở ban đầu' = Tiểu học • 'Học vấn phổ thông nền tảng' = THCS • 'Trang bị kiến thức công dân + hoàn thiện học vấn phổ thông' = THPT!",
-      "★ Trọng tâm Cô Dặn • Ch.2 (Điều 29 Luật GD 2019, tr. 55)"
+      "Bẫy từ khóa kinh điển của <strong>Điều 29 Luật Giáo dục 2019</strong> chỉ khác nhau đúng 2 chữ:<br/>• <strong>Tiểu học:</strong> hình thành <strong>cơ sở ban đầu</strong>.<br/>• <strong>THCS:</strong> học vấn phổ thông nền tảng, <strong>hiểu biết ban đầu</strong> về kĩ thuật và hướng nghiệp.<br/>• <strong>THPT:</strong> trang bị kiến thức công dân, hoàn thiện học vấn phổ thông, <strong>hiểu biết thông thường</strong> về kĩ thuật, hướng nghiệp.",
+      "So sánh 3 chữ khóa Điều 29: Tiểu học = CƠ SỞ ban đầu • THCS = hiểu biết BAN ĐẦU • THPT = kiến thức công dân + hiểu biết THÔNG THƯỜNG.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-037", 2, "2.4", "medium", 2,
-      "Cho ba mệnh đề tóm lược cốt lõi mục tiêu của các cấp học phổ thông theo Điều 29 Luật Giáo dục năm 2019 (tr. 55):<br/>(I) Bảo đảm cho học sinh có học vấn phổ thông nền tảng, hiểu biết cần thiết tối thiểu về kĩ thuật và hướng nghiệp để tiếp tục học THPT hoặc chương trình giáo dục nghề nghiệp.<br/>(II) Trang bị kiến thức công dân, hoàn thiện học vấn phổ thông và phát huy năng lực cá nhân để lựa chọn hướng phát triển lên đại học, giáo dục nghề nghiệp hoặc tham gia lao động.<br/>(III) Hình thành cơ sở ban đầu cho sự phát triển về đạo đức, trí tuệ, thể chất, thẩm mĩ, năng lực của học sinh.<br/>Thứ tự sắp xếp <strong>ĐÚNG theo bậc thang phát triển từ cấp Tiểu học → THCS → THPT</strong> là:",
+      "tk-037", 2, "2.4", "hard", 2,
+      "Cho ba đoạn trích rút gọn từ mục tiêu các cấp học phổ thông theo Luật Giáo dục năm 2019:<br/>(1) Củng cố, phát triển kết quả của cấp học trước; bảo đảm học vấn phổ thông nền tảng, có hiểu biết ban đầu về kĩ thuật và hướng nghiệp.<br/>(2) Trang bị kiến thức công dân; củng cố, phát triển kết quả cấp học trước, hoàn thiện học vấn phổ thông và có hiểu biết thông thường về kĩ thuật, hướng nghiệp.<br/>(3) Hình thành cơ sở ban đầu cho sự phát triển về đạo đức, trí tuệ, thể chất, thẩm mĩ, năng lực của học sinh.<br/>Thứ tự đúng tương ứng với <strong>Tiểu học → THCS → THPT</strong> và nhận diện vị trí <strong>“cấp học bản lề”</strong> là:",
       [
-        "(III) → (I) → (II).",
-        "(I) → (III) → (II).",
-        "(III) → (II) → (I).",
-        "(II) → (I) → (III)."
+        "(3) → (1) → (2); cấp học giữ vị trí bản lề là THPT.",
+        "(3) → (2) → (1); cấp học giữ vị trí bản lề là THCS.",
+        "(1) → (3) → (2); cấp học giữ vị trí bản lề là THPT.",
+        "(3) → (1) → (2); cấp học giữ vị trí bản lề là THCS."
       ],
       0,
       [
-        "Chính xác: (III) Cơ sở ban đầu = Tiểu học → (I) Học vấn phổ thông nền tảng = THCS → (II) Kiến thức công dân & hoàn thiện học vấn phổ thông = THPT.",
-        "Sai vì đặt mục tiêu THCS (I) lên trước mục tiêu Tiểu học (III).",
-        "Sai vì đặt mục tiêu THPT (II) trước mục tiêu THCS (I).",
-        "Sai vì sắp xếp ngược từ THPT xuống Tiểu học."
+        "Chính xác: (3) Cơ sở ban đầu = Tiểu học → (1) Học vấn nền tảng, hiểu biết ban đầu = THCS → (2) Kiến thức công dân, hoàn thiện học vấn PT, hiểu biết thông thường = THPT; và THPT giữ vị trí 'bản lề' trước ngưỡng cửa đại học, giáo dục nghề nghiệp hoặc tham gia lao động.",
+        "Sai thứ tự (2) và (1) và nhầm cấp học bản lề.",
+        "Sai thứ tự khi đặt mục tiêu THCS (1) lên trước Tiểu học (3).",
+        "Bẫy ở vế thứ hai! Thứ tự (3) → (1) → (2) đúng nhưng cấp học giữ vị trí 'bản lề' chuyển tiếp từ học vấn phổ thông sang nghề nghiệp/đại học là THPT, không phải THCS."
       ],
-      "Dạng câu <strong>sắp xếp thứ tự mục tiêu giáo dục phổ thông</strong> cô Kiều lưu ý: luôn đi theo nấc thang kế thừa hợp quy luật từ <strong>Cơ sở ban đầu (Tiểu học - III) → Học vấn phổ thông nền tảng (THCS - I) → Trang bị kiến thức công dân, hoàn thiện học vấn phổ thông (THPT - II)</strong>.",
-      "Thứ tự 3 nấc mục tiêu GDPT: Cơ sở ban đầu (TH) → Học vấn nền tảng (THCS) → Kiến thức công dân & hoàn thiện học vấn PT (THPT).",
-      "★ Trọng tâm Cô Dặn • Dạng sắp xếp Mục tiêu GDPT (tr. 55)"
+      "Nắm chắc thứ tự kế thừa mục tiêu 3 cấp phổ thông <strong>Tiểu học (3) → THCS (1) → THPT (2)</strong>, trong đó giáo dục <strong>THPT</strong> giữ vị trí <strong>“bản lề”</strong> hoàn thiện học vấn phổ thông để người học lựa chọn tiếp tục lên đại học, học nghề hoặc tham gia đời sống lao động.",
+      "Thứ tự 3 cấp: (3) Cơ sở ban đầu → (1) Nền tảng/hiểu biết ban đầu → (2) Công dân/hoàn thiện/thông thường • Vị trí 'bản lề' = THPT.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-038", 2, "2.4", "easy", 1,
-      "Theo khoản 2 Điều 3 Luật Giáo dục năm 2019 (giáo trình tr. 56), <strong>nguyên lí giáo dục</strong> của nền giáo dục Việt Nam bao gồm đầy đủ những luận điểm nào?",
+      "tk-038", 2, "2.4", "hard", 1,
+      "Khoản 1 và Khoản 2 Điều 3 Luật Giáo dục năm 2019 phân biệt rõ <strong>tính chất của nền giáo dục Việt Nam</strong> với <strong>nguyên lí giáo dục</strong>. Cặp ghép nối nào dưới đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Học đi đôi với hành; lí luận gắn liền với thực tiễn; giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội.",
-        "Dân chủ, khoa học, hiện đại; lấy người học làm trung tâm; xã hội hóa toàn bộ chi phí giáo dục.",
-        "Nâng cao dân trí; đào tạo nhân lực; bồi dưỡng nhân tài phục vụ công nghiệp hóa, hiện đại hóa.",
-        "Yêu nước, nhân ái, chăm chỉ, trung thực, trách nhiệm kết hợp với mười năng lực cốt lõi."
+        "Tính chất: nhân dân, dân tộc, khoa học, hiện đại — Nguyên lí: học đi đôi với hành, lí luận gắn liền với thực tiễn, giáo dục nhà trường kết hợp gia đình và xã hội.",
+        "Tính chất: học đi đôi với hành, lí luận gắn liền với thực tiễn — Nguyên lí: nền giáo dục XHCN có tính nhân dân, dân tộc, khoa học, hiện đại lấy chủ nghĩa Mác – Lênin làm nền tảng.",
+        "Tính chất: mở, liên thông gồm giáo dục chính quy và thường xuyên — Nguyên lí: đảm bảo tính mục đích, giáo dục trong tập thể và tôn trọng nhân cách kết hợp yêu cầu hợp lí.",
+        "Tính chất: nâng cao dân trí, đào tạo nhân lực, bồi dưỡng nhân tài — Nguyên lí: phát triển toàn diện phẩm chất, năng lực kết hợp học đi đôi với hành và xã hội hóa giáo dục."
       ],
       0,
       [
-        "Chính xác (Trọng tâm số 1 cô dặn mỗi năm ra 1–3 câu [00:20:30]): Nguyên lí giáo dục Việt Nam gồm đúng 3 luận điểm thống nhất: (1) Học đi đôi với hành; (2) Lí luận gắn liền với thực tiễn; (3) Giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội.",
-        "Nhầm với Tính chất của nền giáo dục Việt Nam (nhân dân, dân tộc, khoa học, hiện đại) và phương pháp phát huy tính tích cực.",
-        "Nhầm với 3 mục tiêu chiến lược của Mục đích giáo dục Việt Nam trên bình diện xã hội.",
-        "Nhầm với 5 phẩm chất chủ yếu và 10 năng lực cốt lõi của Chương trình GDPT 2018."
+        "Chính xác: Khoản 1 Điều 3 quy định Tính chất nền GDVN (XHCN, nhân dân, dân tộc, khoa học, hiện đại, nền tảng Mác – Lênin & TT HCM); Khoản 2 Điều 3 quy định Nguyên lí giáo dục gồm đúng 3 luận điểm: học đi đôi với hành; lí luận gắn liền với thực tiễn; GD nhà trường kết hợp với GD gia đình và GD xã hội.",
+        "Sai vì tráo ngược hoàn toàn nội dung của Khoản 1 (Tính chất) với Khoản 2 (Nguyên lí).",
+        "Bẫy rất dễ nhầm: 'mở, liên thông' là tính chất của Hệ thống GDQD (Điều 4); còn 'tính mục đích, trong tập thể, tôn trọng + yêu cầu hợp lí' là các NGUYÊN TẮC hoạt động giáo dục, không phải Nguyên lí giáo dục!",
+        "Sai vì trộn Mục đích giáo dục (bình diện xã hội & cá nhân) vào Tính chất và Nguyên lí giáo dục."
       ],
-      "Theo Điều 3 Luật Giáo dục 2019 (tr. 56–57), hoạt động giáo dục được thực hiện theo nguyên lí gồm <strong>03 luận điểm</strong> bất di bất dịch: <strong>Học đi đôi với hành; lí luận gắn liền với thực tiễn; giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội</strong>.",
-      "★ Trọng tâm ra 1–3 câu mỗi năm: 3 luận điểm Nguyên lí GD = Học đi đôi với hành + Lí luận gắn thực tiễn + Nhà trường kết hợp Gia đình & Xã hội.",
-      "★ Trọng tâm Cô Dặn • 3 Nguyên lý GD (tr. 56–57)"
+      "Phải phân định rạch ròi ba khái niệm pháp lí dễ bị đánh tráo nhất: <strong>Tính chất nền GDVN</strong> (Khoản 1 Điều 3: nhân dân, dân tộc, khoa học, hiện đại) ≠ <strong>Nguyên lí giáo dục</strong> (Khoản 2 Điều 3: học đi đôi với hành; lí luận gắn thực tiễn; nhà trường kết hợp gia đình & xã hội) ≠ <strong>Nguyên tắc hoạt động giáo dục</strong> (6 nguyên tắc cụ thể chỉ đạo HĐGD ở trường phổ thông).",
+      "Đừng nhầm: Tính chất (Khoản 1 Đ.3) ≠ Nguyên lí GD (Khoản 2 Đ.3: 3 luận điểm) ≠ 6 Nguyên tắc HĐGD (Chương 3)!",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-039", 2, "2.4", "medium", 1,
-      "Trong giờ Tiếng Anh lớp 8, ngay sau khi giới thiệu cấu trúc câu chỉ đường, cô Lan tổ chức cho học sinh bắt cặp đóng vai du khách và người dân địa phương thực hành hỏi – chỉ đường trên bản đồ khu phố quanh trường. Cách tổ chức dạy học của cô Lan thể hiện trực tiếp và nổi bật nhất luận điểm nào trong <strong>nguyên lí giáo dục</strong>?",
+      "tk-039", 2, "2.4", "hard", 1,
+      "Xét hai hoạt động tổ chức dạy học sau đây:<br/>• <strong>Hoạt động A:</strong> Ngay sau khi tìm hiểu cấu trúc câu điều kiện trong tiết Tiếng Anh lớp 9, học sinh thực hành đặt câu và đóng vai hội thoại cặp đôi ngay tại lớp để sử dụng thành thạo mẫu câu.<br/>• <strong>Hoạt động B:</strong> Sau khi học chuyên đề Hiệu ứng nhà kính và bảo toàn năng lượng ở môn Khoa học tự nhiên, học sinh thực hiện khảo sát mức tiêu thụ điện và lượng rác thải nhựa tại khu dân cư nơi mình sống để đề xuất giải pháp tiết kiệm năng lượng cho địa phương.<br/>Hai hoạt động A và B lần lượt phản ánh nổi bật nhất nội dung nào của <strong>nguyên lí giáo dục</strong>?",
       [
-        "Học đi đôi với hành.",
-        "Giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội.",
-        "Giáo dục trong tập thể và bằng tập thể theo nguyên tắc tác động song song.",
-        "Tôn trọng nhân cách học sinh kết hợp với yêu cầu hợp lí."
+        "Hoạt động A: Học đi đôi với hành — Hoạt động B: Lí luận gắn liền với thực tiễn.",
+        "Hoạt động A: Lí luận gắn liền với thực tiễn — Hoạt động B: Học đi đôi với hành.",
+        "Hoạt động A: Học đi đôi với hành — Hoạt động B: Giáo dục nhà trường kết hợp với giáo dục gia đình và xã hội.",
+        "Hoạt động A: Lí luận gắn liền với thực tiễn — Hoạt động B: Giáo dục nhà trường kết hợp với giáo dục gia đình và xã hội."
       ],
       0,
       [
-        "Chính xác: Lĩnh hội tri thức (học cấu trúc câu) gắn liền ngay với thao tác rèn luyện kĩ năng vận dụng (thực hành hội thoại chỉ đường) để biến tri thức thành kĩ năng, kĩ xảo chính là 'Học đi đôi với hành'.",
-        "Tình huống diễn ra giữa cô và trò ngay trong tiết học trên lớp, chưa có sự tham gia phối hợp của phụ huynh hay lực lượng xã hội.",
-        "Đây là tên một nguyên tắc hoạt động giáo dục (Chương 3), không phải luận điểm của Nguyên lí giáo dục.",
-        "Đây cũng là một nguyên tắc hoạt động giáo dục (Chương 3), không phải Nguyên lí giáo dục."
+        "Chính xác: (A) chuyển hóa tri thức vừa học (cấu trúc ngữ pháp) thành thao tác luyện tập tạo kĩ năng nói ngay trong giờ học → Học đi đôi với hành; (B) dùng tri thức khoa học để khảo sát, giải thích và giải quyết bài toán sống động của đời sống kinh tế – môi trường địa phương → Lí luận gắn liền với thực tiễn.",
+        "Bẫy phân biệt hai mặt rất gần nhau của Nguyên lí GD! Đảo ngược A và B làm mất ranh giới giữa 'luyện thao tác tạo kĩ năng' (Hành) và 'gắn tri thức với bài toán đời sống xã hội' (Thực tiễn).",
+        "Sai ở B: trọng tâm tình huống B là kết nối tri thức khoa học với thực tiễn môi trường sống, chưa mô tả cơ chế phối hợp 3 chủ thể quản lí Nhà trường – Gia đình – Xã hội.",
+        "Sai ở cả hai vế A và B."
       ],
-      "Trong 3 luận điểm của Nguyên lí giáo dục: <strong>Học đi đôi với hành</strong> nhấn mạnh mối quan hệ thống nhất giữa nhận thức tri thức (<em>học</em>) và rèn luyện thao tác, kĩ năng, kĩ xảo (<em>hành</em>): học để hành có cơ sở khoa học, hành để củng cố và kiểm chứng điều đã học.",
-      "Bẫy thường gặp: Đừng nhầm tên '3 Nguyên lí giáo dục' (Ch.2) với '6 Nguyên tắc hoạt động giáo dục' (Ch.3)! Nắm kiến thức → luyện tập thực hành kĩ năng ngay = Học đi đôi với hành.",
-      "★ Trọng tâm Cô Dặn • Tình huống Nguyên lý GD (tr. 56–57)"
+      "Phân biệt tinh tế hai luận điểm hay bị nhầm nhất trong Nguyên lí giáo dục:<br/>• <strong>Học đi đôi với hành:</strong> nhấn mạnh quan hệ <em>nhận thức tri thức → luyện tập thao tác tạo kĩ năng, kĩ xảo</em>.<br/>• <strong>Lí luận gắn liền với thực tiễn:</strong> nhấn mạnh đưa <em>tri thức khoa học (lí luận) kết nối với bài toán thực tế đời sống, sản xuất, môi trường kinh tế – xã hội</em> (<em>“Thực tiễn không có lí luận thì mù quáng, lí luận không liên hệ thực tiễn là lí luận suông”</em> — Hồ Chí Minh).",
+      "Tri thức → luyện thao tác tạo kĩ năng = Học đi đôi với hành • Kiến thức KH → giải quyết bài toán đời sống địa phương = Lí luận gắn với thực tiễn.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-040", 2, "2.4", "medium", 2,
-      "Khi dạy chuyên đề vi sinh vật ở môn Sinh học lớp 10 tại một huyện nông nghiệp, thầy Hùng dẫn dắt học sinh dùng kiến thức về quá trình phân giải của vi sinh vật để giải thích hiện tượng ô nhiễm rơm rạ sau thu hoạch tại xã nhà và hướng dẫn các em ủ chế phẩm phân hữu cơ sinh học giúp gia đình. Hoạt động này quán triệt rõ nét nhất yêu cầu nào của <strong>nguyên lí giáo dục</strong>?",
+      "tk-040", 2, "2.4", "hard", 2,
+      "Lời căn dặn của Chủ tịch Hồ Chí Minh: <em>“Thực tiễn không có lí luận hướng dẫn thì thành thực tiễn mù quáng. Lí luận mà không liên hệ với thực tiễn là lí luận suông”</em> trực tiếp khẳng định yêu cầu bản chất nào của <strong>nguyên lí giáo dục</strong>?",
       [
-        "Lí luận gắn liền với thực tiễn (kết hợp chặt chẽ với học đi đôi với hành).",
-        "Chỉ truyền thụ lí thuyết hàn lâm thuần túy tách rời đời sống kinh tế địa phương.",
-        "Khoán trắng việc dạy học môn Sinh học cho gia đình nông dân tự hướng dẫn ở nhà.",
-        "Đề cao kinh nghiệm sản xuất thủ công truyền thống và phủ nhận vai trò của tri thức khoa học hiện đại."
+        "Lí luận gắn liền với thực tiễn — khắc phục lối dạy học kinh viện sách vở cũng như kinh nghiệm chủ nghĩa mò mẫm thiếu căn cứ khoa học.",
+        "Học đi đôi với hành — yêu cầu phân bổ thời lượng thực hành thí nghiệm luôn chiếm tối thiểu 50% tổng số tiết của mọi môn học phổ thông.",
+        "Giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội — bảo đảm tính thống nhất giữa môi trường học đường và đời sống cộng đồng.",
+        "Nguyên tắc đảm bảo tính hệ thống và tính liên tục — đòi hỏi các bài học phải sắp xếp theo cấu trúc đồng tâm, nâng cao dần qua từng khối lớp."
       ],
       0,
       [
-        "Chính xác: Đưa vấn đề thực tế sống động của địa phương vào bài học và dùng lí luận khoa học để giải thích, cải tạo thực tiễn đời sống – sản xuất chính là biểu hiện mẫu mực của 'Lí luận gắn liền với thực tiễn' gắn cùng 'Học đi đôi với hành'.",
-        "Sai: Thầy Hùng đã kết nối trực tiếp bài học với bài toán môi trường – nông nghiệp tại địa phương.",
-        "Sai: Thầy Hùng giữ vai trò chủ đạo thiết kế và hướng dẫn khoa học chứ không khoán trắng.",
-        "Sai: Thầy dùng kiến thức khoa học vi sinh hiện đại để cải tiến thực tiễn sản xuất chứ không phủ nhận khoa học."
+        "Chính xác: Câu nói kinh điển của Chủ tịch Hồ Chí Minh chỉ rõ quan hệ hai chiều không thể tách rời giữa lí luận (soi đường khoa học) và thực tiễn (kiểm chứng, mục đích ứng dụng), chống cả hai thái cực 'lí luận suông' (kinh viện) lẫn 'thực tiễn mù quáng' (kinh nghiệm mò mẫm).",
+        "Sai: Không có quy định cứng 'tối thiểu 50% số tiết thực hành ở mọi môn', và câu trích dẫn nói trực tiếp về cặp phạm trù Lí luận – Thực tiễn.",
+        "Sai: Câu trích dẫn không đề cập trực tiếp đến cơ chế phối hợp 3 lực lượng Nhà trường – Gia đình – Xã hội.",
+        "Sai: Tính hệ thống và liên tục là một trong 6 nguyên tắc HĐGD, không phải nội dung được câu trích dẫn nhấn mạnh."
       ],
-      "<strong>Lí luận gắn liền với thực tiễn</strong> (tr. 56–57) đòi hỏi việc giảng dạy tri thức khoa học ở nhà trường phải bắt nhịp với hơi thở của đời sống kinh tế – văn hóa – xã hội đất nước và địa phương, giúp học sinh thấy rõ ý nghĩa sống động của lí luận và biết vận dụng tri thức vào giải quyết vấn đề thực tế.",
-      "Dùng kiến thức khoa học giải thích & giải quyết bài toán đời sống/sản xuất thực tế = Lí luận gắn liền với thực tiễn.",
-      "★ Trọng tâm Cô Dặn • Tình huống Nguyên lý GD (tr. 56–57)"
+      "<strong>Lí luận gắn liền với thực tiễn</strong> trong Nguyên lí giáo dục đòi hỏi chống đồng thời hai căn bệnh: <em>giáo điều kinh viện</em> (học lí thuyết suông xa rời cuộc sống) và <em>thực dụng mò mẫm</em> (làm theo thói quen kinh nghiệm thiếu nền tảng khoa học dẫn đường).",
+      "Chống 'lí luận suông' + Chống 'thực tiễn mù quáng' = Nguyên lí LÍ LUẬN GẮN LIỀN VỚI THỰC TIỄN.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-041", 2, "2.4", "medium", 2,
-      "Trước tình trạng học sinh bị lôi kéo sử dụng thuốc lá điện tử ngoài cổng trường, Ban Giám hiệu và GVCN đã chủ trì họp thống nhất với Ban đại diện cha mẹ học sinh và Công an, Đoàn Thanh niên phường cùng kí quy chế giám sát, tuyên truyền và hỗ trợ học sinh từ trường về đến khu dân cư. Biện pháp này vận dụng trực tiếp luận điểm nào của <strong>nguyên lí giáo dục</strong> và theo cơ chế vai trò nào?",
+      "tk-041", 2, "2.4", "hard", 2,
+      "Để ngăn chặn tình trạng học sinh bị lôi kéo vào các hội nhóm độc hại trên mạng xã hội và sử dụng chất kích thích ngoài cổng trường, Ban Giám hiệu cùng GVCN đã xây dựng quy chế phối hợp đồng bộ với cha mẹ học sinh và tổ chức Đoàn, Công an địa phương. Biện pháp này thực hiện luận điểm thứ ba của nguyên lí giáo dục theo cơ chế phân vai chuẩn nào?",
       [
-        "Giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội — trong đó giáo dục nhà trường giữ vai trò chủ đạo định hướng sự phối hợp.",
-        "Giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội — trong đó gia đình giữ vai trò chủ đạo chuyên môn sư phạm.",
-        "Học đi đôi với hành trong phòng thí nghiệm bộ môn của nhà trường.",
-        "Xã hội hóa để chuyển giao hoàn toàn trách nhiệm quản lí học sinh của nhà trường sang cho chính quyền địa phương."
+        "Giáo dục nhà trường giữ vai trò chủ đạo định hướng nội dung, phương pháp phối hợp; giáo dục gia đình và giáo dục xã hội chủ động phối hợp đồng hành cùng nhà trường.",
+        "Giáo dục gia đình giữ vai trò chủ đạo định hướng giá trị đạo đức; giáo dục nhà trường và giáo dục xã hội đóng vai trò hỗ trợ thực thi quy chế quản lí hành chính.",
+        "Giáo dục xã hội giữ vai trò chủ đạo quyết định hành vi thực tế; giáo dục nhà trường và giáo dục gia đình giữ vai trò bổ trợ tuyên truyền nhận thức ban đầu.",
+        "Ba môi trường giáo dục hoạt động độc lập theo chức năng riêng biệt, trong đó không có lực lượng nào giữ vai trò chủ đạo để bảo đảm tính khách quan."
       ],
       0,
       [
-        "Chính xác: Đây là sự thống nhất 3 môi trường giáo dục theo luận điểm thứ ba của Nguyên lí giáo dục, với quy tắc bất biến: Nhà trường giữ vai trò CHỦ ĐẠO phối hợp, Gia đình và Xã hội CHỦ ĐỘNG phối hợp.",
-        "Sai ở vế sau: Gia đình giữ vai trò nền tảng tình cảm đầu đời và chủ động phối hợp, còn vai trò CHỦ ĐẠO định hướng sư phạm thuộc về NHÀ TRƯỜNG.",
-        "Sai: Tình huống mô tả cơ chế phối hợp 3 lực lượng giáo dục trong và ngoài trường chứ không phải thực hành bài học môn học.",
-        "Sai: Phối hợp 3 lực lượng là đồng hành thống nhất chứ không phải đùn đẩy, chuyển giao trách nhiệm."
+        "Chính xác: Cơ chế chuẩn trong cả Nguyên lí GD lẫn Nguyên tắc HĐGD số 2 là: Giáo dục nhà trường giữ vai trò CHỦ ĐẠO (chủ đạo phối hợp), còn Gia đình và Xã hội CHỦ ĐỘNG phối hợp thống nhất cùng nhà trường.",
+        "Bẫy rất dễ mắc! Gia đình có vị trí nền tảng tình cảm rất quan trọng, nhưng vai trò CHỦ ĐẠO về chuyên môn sư phạm và định hướng phối hợp thuộc về NHÀ TRƯỜNG.",
+        "Sai: Môi trường xã hội tác động đa chiều (có cả luồng tiêu cực tự phát) nên không thể giữ vai trò chủ đạo sư phạm.",
+        "Sai: Nếu 3 môi trường hoạt động độc lập thiếu người cầm nhịp chủ đạo sẽ sinh ra tác động mâu thuẫn, triệt tiêu lẫn nhau."
       ],
-      "Luận điểm <strong>Giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội</strong> khẳng định quá trình hình thành nhân cách diễn ra ở mọi không gian sống; để không xuất hiện 'lực nhiễu' triệt tiêu nhau, ba lực lượng phải thống nhất mục tiêu, yêu cầu dưới <strong>vai trò chủ đạo của nhà trường</strong>.",
-      "Phối hợp 3 lực lượng (Nguyên lí GD thứ 3): Nhà trường = CHỦ ĐẠO • Gia đình & Xã hội = CHỦ ĐỘNG phối hợp.",
-      "★ Trọng tâm Cô Dặn • Tình huống Nguyên lý GD (tr. 57)"
+      "Trong luận điểm <strong>Giáo dục nhà trường kết hợp với giáo dục gia đình và giáo dục xã hội</strong>, nguyên tắc phân vai không thể nhầm lẫn là: <strong>Nhà trường = CHỦ ĐẠO phối hợp</strong> (nhờ có đội ngũ sư phạm chuyên nghiệp và chương trình khoa học); <strong>Gia đình & Xã hội = CHỦ ĐỘNG phối hợp</strong>.",
+      "Cặp từ khóa vàng: Nhà trường = CHỦ ĐẠO phối hợp • Gia đình & Xã hội = CHỦ ĐỘNG phối hợp.",
+      "Phòng thi thử • Chương 2"
     ],
     [
-      "tk-042", 2, "2.4", "easy", 2,
-      "Khi phân biệt hai khái niệm <strong>Mục đích giáo dục</strong> và <strong>Mục tiêu giáo dục</strong> trong Chương 2 (tr. 48–50), nhận định nào sau đây là <strong>ĐÚNG</strong>?",
+      "tk-042", 2, "2.4", "hard", 2,
+      "Xét quan hệ giữa <strong>mục đích giáo dục</strong> và <strong>mục tiêu giáo dục</strong> cùng hệ thống ý nghĩa của chúng, nhận định nào sau đây là <strong>KHÔNG CHÍNH XÁC</strong>?",
       [
-        "Mục đích giáo dục mang tầm vĩ mô, khái quát cho toàn hệ thống giáo dục quốc dân trong cả một giai đoạn lịch sử; còn mục tiêu giáo dục là sự cụ thể hóa mục đích giáo dục vào từng bậc học, cấp học, môn học, chủ đề hay bài học cụ thể.",
-        "Mục tiêu giáo dục có phạm vi rộng lớn hơn, bao hàm toàn bộ mục đích giáo dục của quốc gia.",
-        "Mục đích giáo dục có thể đo lường, kiểm tra hoàn tất ngay sau 45 phút của một tiết học đơn lẻ.",
-        "Hai khái niệm mục đích giáo dục và mục tiêu giáo dục hoàn toàn tách rời, không có mối liên hệ kế thừa nào."
+        "Mục tiêu giáo dục có phạm vi bao quát rộng hơn, bao hàm nhiều mục đích giáo dục bộ phận ứng với từng môn học hoặc tiết học cụ thể.",
+        "Mục đích giáo dục là mô hình nhân cách dự kiến ở tầm vĩ mô cho toàn nền giáo dục quốc dân trong một giai đoạn lịch sử nhất định.",
+        "Xác định đúng mục đích, mục tiêu giáo dục mang lại 3 chức năng: định hướng hoạt động, làm tiêu chuẩn đánh giá và kích thích động lực phấn đấu.",
+        "Việc hoàn thành có hệ thống từng mục tiêu giáo dục ở các cấp học, môn học là con đường từng bước hiện thực hóa mục đích giáo dục."
       ],
       0,
       [
-        "Chính xác: Mục đích giáo dục là đích đến tổng quát tầm vĩ mô (cấp quốc gia/thời đại); mục tiêu giáo dục là các nấc thang cụ thể hóa, lượng hóa được ở từng cấp học, môn học, bài học.",
-        "Sai vì đảo ngược phạm vi: Mục đích giáo dục bao hàm và chi phối hệ thống các mục tiêu giáo dục bộ phận.",
-        "Sai: Sau 45 phút một tiết học chỉ đo lường được mục tiêu bài học (YCCĐ cụ thể), còn mục đích giáo dục là kết quả tổng hợp lâu dài của cả quá trình đào tạo.",
-        "Sai: Hoàn thành hệ thống các mục tiêu giáo dục cụ thể chính là con đường từng bước hiện thực hóa mục đích giáo dục."
+        "Chính xác (đây là nhận định KHÔNG CHÍNH XÁC cần chọn): Đã đảo ngược quan hệ bao hàm! MỤC ĐÍCH giáo dục (vĩ mô, toàn thể) mới rộng hơn và BAO HÀM các MỤC TIÊU giáo dục (vi mô, bộ phận), không phải ngược lại.",
+        "Nhận định này ĐÚNG: phản ánh bản chất vĩ mô của khái niệm Mục đích giáo dục.",
+        "Nhận định này ĐÚNG: đây là đúng 3 chức năng/ý nghĩa cốt lõi của mục đích, mục tiêu giáo dục (định hướng – tiêu chuẩn/thước đo đánh giá – kích thích động lực).",
+        "Nhận định này ĐÚNG: phản ánh quan hệ biện chứng giữa cái bộ phận (mục tiêu) và cái toàn thể (mục đích)."
       ],
-      "Mối quan hệ <strong>Mục đích giáo dục ↔ Mục tiêu giáo dục</strong> là mối quan hệ giữa cái chung vĩ mô (lí tưởng nhân cách toàn nền giáo dục) với những nấc thang cụ thể hóa theo từng cấp học, ngành học, môn học và bài học.",
-      "Mục đích GD = Vĩ mô, tổng quát toàn nền GD • Mục tiêu GD = Cụ thể hóa cho từng cấp học, môn học, bài học.",
-      "★ Trọng tâm Cô Dặn • Ch.2 (tr. 48–50)"
+      "Luôn khóa chắc chiều quan hệ: <strong>Mục đích giáo dục (vĩ mô, toàn thể) ⊃ Mục tiêu giáo dục (vi mô, bộ phận)</strong>. Cả hai cùng thực hiện <strong>03 chức năng</strong>: (1) Định hướng; (2) Tiêu chuẩn đánh giá chất lượng; (3) Kích thích động lực cho thầy và trò.",
+      "Mục đích (lớn, vĩ mô) BAO HÀM Mục tiêu (nhỏ, vi mô) • 3 chức năng: Định hướng – Tiêu chuẩn đánh giá – Động lực.",
+      "Phòng thi thử • Chương 2"
     ],
 
     // =========================================================================
-    // CHƯƠNG 3: HỆ THỐNG GDQD, CƠ CẤU TRƯỜNG & HĐ GIÁO DỤC (20 CÂU: tk-043 .. tk-062)
+    // CHƯƠNG 3 (PHẦN ĐẦU): HỆ THỐNG GDQD, CƠ CẤU TRƯỜNG & HĐGD (tk-043 .. tk-050)
     // =========================================================================
     [
-      "tk-043", 3, "3.1", "easy", 1,
-      "Theo Khung cơ cấu hệ thống giáo dục quốc dân và Luật Giáo dục năm 2019 (tr. 62–66), thời gian học tập chuẩn theo niên chế của các bậc <strong>Giáo dục mẫu giáo – Tiểu học – Trung học cơ sở – Trung học phổ thông</strong> lần lượt là:",
+      "tk-043", 3, "3.1", "hard", 1,
+      "Xét cơ cấu hệ thống giáo dục quốc dân Việt Nam theo Luật Giáo dục năm 2019 và Khung cơ cấu hệ thống giáo dục quốc dân, cặp khẳng định nào sau đây là <strong>ĐÚNG</strong>?",
       [
-        "Mẫu giáo 3 năm (từ 3–6 tuổi); Tiểu học 5 năm (lớp 1–5); THCS 4 năm (lớp 6–9); THPT 3 năm (lớp 10–12).",
-        "Mẫu giáo 2 năm; Tiểu học 5 năm; THCS 3 năm; THPT 4 năm.",
-        "Mẫu giáo 4 năm; Tiểu học 4 năm; THCS 4 năm; THPT 4 năm.",
-        "Mẫu giáo 3 năm; Tiểu học 6 năm; THCS 3 năm; THPT 3 năm."
+        "Hệ thống giáo dục quốc dân là hệ thống mở, liên thông gồm giáo dục chính quy và giáo dục thường xuyên; thời gian học chuẩn của Mẫu giáo, Tiểu học, THCS và THPT lần lượt là 3 – 5 – 4 – 3 năm.",
+        "Hệ thống giáo dục quốc dân gồm hai loại hình chính là giáo dục công lập và giáo dục tư thục; thời gian học chuẩn của Mẫu giáo, Tiểu học, THCS và THPT lần lượt là 3 – 5 – 4 – 3 năm.",
+        "Hệ thống giáo dục quốc dân là hệ thống mở, liên thông gồm giáo dục chính quy và giáo dục thường xuyên; độ tuổi vào lớp 1, lớp 6 và lớp 10 (tính theo năm) lần lượt là 6 – 12 – 15 tuổi.",
+        "Hệ thống giáo dục quốc dân phân thành 3 bậc học chính là mầm non, phổ thông và đại học; thời gian học chuẩn của Tiểu học, THCS và THPT lần lượt là 6 – 3 – 3 năm."
       ],
       0,
       [
-        "Chính xác (Cô nhắc nhớ số năm học các bậc [00:21:47]): Mẫu giáo = 3 năm (3–6 tuổi; trước đó nhà trẻ từ 3 tháng đến 3 tuổi); Giáo dục phổ thông 12 năm gồm Tiểu học 5 năm + THCS 4 năm + THPT 3 năm.",
-        "Sai số năm của Mẫu giáo, THCS (4 năm chứ không phải 3) và THPT (3 năm chứ không phải 4).",
-        "Sai mô hình 4–4–4, không phải hệ thống giáo dục quốc dân Việt Nam hiện hành.",
-        "Sai mô hình 6–3–3, Việt Nam hiện áp dụng khung phổ thông 5 – 4 – 3."
+        "Chính xác: Điều 4 Luật GD 2019 xác định hệ thống GDQD là hệ thống mở, liên thông gồm giáo dục chính quy và giáo dục thường xuyên; khung thời gian chuẩn: Mẫu giáo 3 năm (3–6 tuổi), Tiểu học 5 năm, THCS 4 năm, THPT 3 năm.",
+        "Bẫy rất tinh vi ở vế đầu! 'Công lập – Dân lập – Tư thục' là phân loại theo LOẠI HÌNH SỞ HỮU TRƯỜNG (Điều 47), còn hai phương thức cấu thành hệ thống GDQD (Điều 4) là 'Giáo dục chính quy' và 'Giáo dục thường xuyên'!",
+        "Bẫy ở con số tuổi vào lớp 6: vào lớp 1 lúc 6 tuổi + 5 năm Tiểu học → vào lớp 6 lúc 11 tuổi (không phải 12 tuổi!), vào lớp 10 lúc 15 tuổi.",
+        "Sai ở cả hai vế: có 4 bậc/trình độ (bỏ sót Giáo dục nghề nghiệp) và khung phổ thông Việt Nam là 5–4–3 chứ không phải 6–3–3."
       ],
-      "Ghi nhớ nhanh <strong>số năm học từ Mầm non đến Phổ thông</strong> (tr. 62–65): <em>Nhà trẻ</em> (3 tháng – 3 tuổi) → <strong>Mẫu giáo: 3 năm</strong> (3 – 6 tuổi) → <strong>Tiểu học: 5 năm</strong> (lớp 1–5, vào lớp 1 lúc 6 tuổi) → <strong>THCS: 4 năm</strong> (lớp 6–9, vào lớp 6 lúc 11 tuổi) → <strong>THPT: 3 năm</strong> (lớp 10–12, vào lớp 10 lúc 15 tuổi).",
-      "Số năm Mầm non & Phổ thông: Mẫu giáo 3n • Tiểu học 5n • THCS 4n • THPT 3n (Khung phổ thông 5–4–3 = 12 năm).",
-      "★ Trọng tâm Cô Dặn • Hệ thống GD quốc dân (tr. 62–65)"
+      "Tổng hợp nhanh các mốc xương sống của <strong>Hệ thống GDQD (Điều 4, 6, 28 Luật GD 2019)</strong>:<br/>• Tính chất & bộ phận: <strong>Mở, liên thông</strong> gồm <strong>Giáo dục chính quy</strong> &amp; <strong>Giáo dục thường xuyên</strong> (4 bậc: Mầm non, Phổ thông, Nghề nghiệp, Đại học).<br/>• Số năm &amp; tuổi đầu cấp: <strong>Mẫu giáo 3n</strong> • <strong>Tiểu học 5n (6t)</strong> • <strong>THCS 4n (11t)</strong> • <strong>THPT 3n (15t)</strong>.",
+      "Đừng lẫn: Chính quy + Thường xuyên (cơ cấu GDQD) ≠ Công lập + Tư thục (loại hình trường) • Tuổi đầu cấp: 6 – 11 – 15 • Năm học: 3 – 5 – 4 – 3.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-044", 3, "3.1", "easy", 2,
-      "Theo Khung cơ cấu hệ thống giáo dục quốc dân Việt Nam hiện hành (QĐ 1981/QĐ-TTg & Luật GD 2019, tr. 64–66), thời gian đào tạo chuẩn đối với trình độ <strong>Cao đẳng – Đại học – Thạc sĩ – Tiến sĩ</strong> được quy định lần lượt là bao nhiêu năm?",
+      "tk-044", 3, "3.1", "hard", 2,
+      "Đối chiếu Khung cơ cấu hệ thống giáo dục quốc dân và các yếu tố quy định cơ cấu hệ thống này, nhận định nào sau đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Cao đẳng từ 2 đến 3 năm; Đại học từ 3 đến 5 năm; Thạc sĩ từ 1 đến 2 năm; Tiến sĩ từ 3 đến 4 năm.",
-        "Cao đẳng 4 năm; Đại học 6 năm; Thạc sĩ 3 năm; Tiến sĩ 5 năm cố định cho mọi ngành.",
-        "Cao đẳng 1 năm; Đại học 2 đến 3 năm; Thạc sĩ 3 đến 4 năm; Tiến sĩ 1 đến 2 năm.",
-        "Cao đẳng 3 đến 4 năm; Đại học 4 đến 5 năm; Thạc sĩ 2 đến 3 năm; Tiến sĩ 2 năm."
+        "Thời gian đào tạo chuẩn trình độ Cao đẳng là 2–3 năm, Đại học 3–5 năm, Thạc sĩ 1–2 năm, Tiến sĩ 3–4 năm; xu thế thời đại và trình độ kinh tế – xã hội thuộc nhóm yếu tố khách quan quy định cơ cấu hệ thống.",
+        "Thời gian đào tạo chuẩn trình độ Cao đẳng là 2–3 năm, Đại học 3–5 năm, Thạc sĩ 1–2 năm, Tiến sĩ 3–4 năm; quan điểm xác định mục đích và năng lực quản lí giáo dục thuộc nhóm yếu tố khách quan quy định cơ cấu hệ thống.",
+        "Thời gian đào tạo chuẩn trình độ Cao đẳng là 3–4 năm, Đại học 4–5 năm, Thạc sĩ 2–3 năm, Tiến sĩ 3–4 năm; trình độ khoa học – công nghệ và chế độ chính trị thuộc nhóm yếu tố chủ quan.",
+        "Trình độ Cao đẳng thuộc bậc giáo dục đại học với thời gian 2–3 năm; trình độ Trung cấp thuộc giáo dục phổ thông với thời gian đào tạo cố định là 3 năm."
       ],
       0,
       [
-        "Chính xác: Theo Khung cơ cấu hệ thống GDQD (tr. 64–66): Cao đẳng (thuộc GD nghề nghiệp) đào tạo 2–3 năm tùy ngành và đầu vào; Đại học 3–5 năm; Thạc sĩ 1–2 năm; Tiến sĩ 3–4 năm (đối với người có bằng thạc sĩ là 3 năm, có bằng đại học xuất sắc lên thẳng là 4 năm).",
-        "Sai vì ấn định cứng thời gian quá dài không đúng Khung cơ cấu hệ thống GDQD 2016.",
-        "Sai vì tráo ngược thời gian của Đại học/Cao đẳng và Thạc sĩ/Tiến sĩ.",
-        "Sai khung số năm chuẩn của cả bốn trình độ."
+        "Chính xác: Khớp cả 4 khung số năm đào tạo (CĐ 2–3n; ĐH 3–5n; ThS 1–2n; TS 3–4n) lẫn phân nhóm yếu tố quy định cơ cấu GDQD (Khách quan: xu thế thời đại, KT–XH, KHCN, chính trị, truyền thống văn hóa; Chủ quan: mục đích, chương trình, tổ chức đào tạo, quản lí nhà nước về GD).",
+        "Bẫy ở vế thứ hai! Khung số năm đúng nhưng 'quan điểm xác định mục đích và năng lực quản lí GD' thuộc nhóm yếu tố CHỦ QUAN, không phải khách quan.",
+        "Sai ở cả khung số năm lẫn phân nhóm yếu tố (KHCN và chính trị thuộc nhóm khách quan).",
+        "Bẫy pháp lí cực hay! Theo Luật GD 2019 và Luật GDNN, cả Trung cấp và Cao đẳng đều thuộc bậc GIÁO DỤC NGHỀ NGHIỆP (không thuộc GD đại học hay GD phổ thông!)."
       ],
-      "Ghi nhớ <strong>số năm học sau phổ thông</strong> cô Kiều dặn đọc nhớ ý chính (tr. 64–66): <em>Trung cấp</em>: 1–2 năm (tốt nghiệp THPT) hoặc 2–3 năm (tốt nghiệp THCS); <strong>Cao đẳng: 2–3 năm</strong>; <strong>Đại học: 3–5 năm</strong>; <strong>Thạc sĩ: 1–2 năm</strong>; <strong>Tiến sĩ: 3–4 năm</strong>.",
-      "Số năm sau PT: Cao đẳng (2–3n) • Đại học (3–5n) • Thạc sĩ (1–2n) • Tiến sĩ (3–4n).",
-      "★ Trọng tâm Cô Dặn • Hệ thống GD quốc dân (tr. 64–66)"
+      "Ghi nhớ hai chi tiết sâu của Hệ thống GDQD: (1) Thời gian chuẩn sau phổ thông: <strong>Cao đẳng 2–3 năm</strong> (thuộc GD nghề nghiệp), <strong>Đại học 3–5 năm</strong>, <strong>Thạc sĩ 1–2 năm</strong>, <strong>Tiến sĩ 3–4 năm</strong>; (2) Cơ cấu hệ thống chịu quy định của <em>nhóm yếu tố khách quan</em> (KT-XH, KHCN, chính trị, văn hóa, thời đại) và <em>nhóm yếu tố chủ quan</em> (mục đích, chương trình, quản lí GD).",
+      "CĐ (2–3n, thuộc GDNN!) • ĐH (3–5n) • ThS (1–2n) • TS (3–4n) • Mục đích & Quản lí GD = Yếu tố CHỦ QUAN.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-045", 3, "3.1", "easy", 1,
-      "Theo Luật Giáo dục năm 2019 và Chương trình GDPT 2018, 12 năm giáo dục phổ thông được phân chia thành <strong>hai giai đoạn giáo dục</strong> nào?",
+      "tk-045", 3, "3.1", "medium", 1,
+      "Theo Luật Giáo dục năm 2019 và Chương trình giáo dục phổ thông năm 2018, 12 năm giáo dục phổ thông được phân chia thành hai giai đoạn nào, và cấp THCS thuộc giai đoạn nào?",
       [
-        "Từ lớp 1 đến lớp 9 (Tiểu học và THCS) là giai đoạn giáo dục cơ bản; từ lớp 10 đến lớp 12 (THPT) là giai đoạn giáo dục định hướng nghề nghiệp.",
-        "Từ lớp 1 đến lớp 5 (Tiểu học) là giai đoạn giáo dục cơ bản; từ lớp 6 đến lớp 12 (THCS và THPT) là giai đoạn giáo dục định hướng nghề nghiệp.",
-        "Từ lớp 1 đến lớp 9 là giai đoạn giáo dục hướng nghiệp chuyên sâu; từ lớp 10 đến lớp 12 là giai đoạn giáo dục đào tạo nghề trình độ cao đẳng.",
-        "Từ lớp 1 đến lớp 6 là giai đoạn giáo dục nhập môn; từ lớp 7 đến lớp 12 là giai đoạn giáo dục phân ban hàn lâm."
+        "Giai đoạn giáo dục cơ bản (lớp 1 đến lớp 9) và giai đoạn giáo dục định hướng nghề nghiệp (lớp 10 đến lớp 12); cấp THCS thuộc giai đoạn giáo dục cơ bản.",
+        "Giai đoạn giáo dục cơ bản (lớp 1 đến lớp 5) và giai đoạn giáo dục định hướng nghề nghiệp (lớp 6 đến lớp 12); cấp THCS thuộc giai đoạn định hướng nghề nghiệp.",
+        "Giai đoạn giáo dục nền tảng (lớp 1 đến lớp 9) và giai đoạn giáo dục chuyên sâu phân ban (lớp 10 đến lớp 12); cấp THCS thuộc giai đoạn nền tảng.",
+        "Giai đoạn giáo dục phổ cập bắt buộc (lớp 1 đến lớp 8) và giai đoạn giáo dục hướng nghiệp phân luồng (lớp 9 đến lớp 12); cấp THCS nằm chuyển tiếp cả hai giai đoạn."
       ],
       0,
       [
-        "Chính xác (Đáp án cứng cô kiểm tra trực tiếp trên khung chat lớp [00:22:38]): Lớp 1 đến lớp 9 = Giáo dục CƠ BẢN • Lớp 10 đến lớp 12 = Giáo dục ĐỊNH HƯỚNG NGHỀ NGHIỆP!",
-        "Sai mốc phân ranh giới: Cấp THCS (lớp 6–9) vẫn nằm trong giai đoạn giáo dục cơ bản chứ chưa sang giai đoạn định hướng nghề nghiệp.",
-        "Sai: THPT là giáo dục phổ thông giai đoạn định hướng nghề nghiệp chứ không phải đào tạo nghề trình độ cao đẳng.",
-        "Sai hoàn toàn tên gọi và ranh giới phân chia theo Luật Giáo dục 2019."
+        "Chính xác: CT GDPT 2018 phân rõ 9 năm đầu (Tiểu học + THCS, tức lớp 1–9) là Giai đoạn giáo dục cơ bản; 3 năm THPT (lớp 10–12) là Giai đoạn giáo dục định hướng nghề nghiệp.",
+        "Bẫy rất hay gặp! Vì tên hoạt động trải nghiệm từ lớp 6 đã có thêm chữ ', hướng nghiệp' nên nhiều người nhầm lớp 6–9 sang giai đoạn định hướng nghề nghiệp; thực tế THCS vẫn thuộc giai đoạn GD CƠ BẢN!",
+        "Bẫy đổi thuật ngữ: Chương trình quy định tên chính thức là 'giáo dục cơ bản' và 'giáo dục định hướng nghề nghiệp', không phải 'chuyên sâu phân ban'.",
+        "Sai mốc lớp (ranh giới là hết lớp 9, không phải hết lớp 8)."
       ],
-      "Theo Điều 28 Luật Giáo dục 2019 và CT GDPT 2018: Giáo dục phổ thông chia làm 02 giai đoạn rõ rệt: <strong>Giai đoạn giáo dục cơ bản</strong> gồm cấp Tiểu học và cấp THCS (<strong>lớp 1 – lớp 9</strong>); <strong>Giai đoạn giáo dục định hướng nghề nghiệp</strong> là cấp THPT (<strong>lớp 10 – lớp 12</strong>).",
-      "★ Đáp án cứng cô dặn: Lớp 1 → 9 = GIÁO DỤC CƠ BẢN • Lớp 10 → 12 = GIÁO DỤC ĐỊNH HƯỚNG NGHỀ NGHIỆP.",
-      "★ Trọng tâm Cô Dặn • Phân giai đoạn GDPT (tr. 63 & 84)"
+      "Ghi nhớ ranh giới tuyệt đối của 12 năm giáo dục phổ thông: <strong>Lớp 1 đến lớp 9 (Tiểu học + THCS) = Giai đoạn giáo dục cơ bản</strong>; <strong>Lớp 10 đến lớp 12 (THPT) = Giai đoạn giáo dục định hướng nghề nghiệp</strong>.",
+      "Lớp 1–9 (kể cả THCS!) = GIÁO DỤC CƠ BẢN • Lớp 10–12 (THPT) = GIÁO DỤC ĐỊNH HƯỚNG NGHỀ NGHIỆP.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-046", 3, "3.2", "easy", 1,
-      "Theo cập nhật thực tế về đổi mới, tinh gọn bộ máy quản lí nhà trường công lập mà giảng viên đặc biệt lưu ý khi ôn tập mục Cơ cấu tổ chức nhà trường (tr. 67–68), <strong>tổ chức nào sau đây đã bị loại bỏ khỏi bộ máy quản lí nhà trường công lập</strong> (từ mầm non, phổ thông đến cao đẳng, đại học)?",
+      "tk-046", 3, "3.2", "medium", 1,
+      "Theo chủ trương cập nhật, đổi mới và tinh gọn bộ máy quản lí các cơ sở giáo dục công lập hiện nay (từ mầm non, phổ thông đến cao đẳng, đại học), thiết chế nào sau đây đã được <strong>loại bỏ</strong> khỏi cơ cấu bộ máy quản lí nhà trường công lập?",
       [
         "Hội đồng trường.",
-        "Tổ chuyên môn.",
-        "Tổ văn phòng.",
-        "Hội đồng thi đua và khen thưởng."
+        "Hội đồng thi đua và khen thưởng.",
+        "Hội đồng kỉ luật học sinh.",
+        "Hội đồng tư vấn."
       ],
       0,
       [
-        "Chính xác (★ CẬP NHẬT THỰC TẾ SỐNG CÒN CÔ DẶN [00:23:14]): Cô nhấn mạnh 2 lần trong buổi tổng kết rằng phần Cơ cấu tổ chức nhà trường đọc sơ để hiểu, NHƯNG BẮT BUỘC NHỚ chi tiết: Tổ chức đã bị loại bỏ khỏi bộ máy quản lí các cơ sở GD công lập là HỘI ĐỒNG TRƯỜNG!",
-        "Tổ chuyên môn vẫn là bộ phận cốt lõi trực tiếp triển khai sinh hoạt chuyên môn, dạy học và giáo dục trong mọi nhà trường.",
-        "Tổ văn phòng vẫn duy trì thực hiện công tác hành chính, văn thư, kế toán, y tế, bảo vệ nhà trường.",
-        "Hội đồng thi đua và khen thưởng vẫn được Hiệu trưởng thành lập vào đầu mỗi năm học."
+        "Chính xác: Theo chủ trương tinh gọn, đổi mới bộ máy quản lí nhà trường công lập mới nhất (từ mầm non, phổ thông đến CĐ, ĐH), Hội đồng trường là thiết chế đã bị loại bỏ khỏi cơ cấu quản lí nhà trường công lập.",
+        "Hội đồng thi đua và khen thưởng vẫn do Hiệu trưởng thành lập vào đầu mỗi năm học và làm Chủ tịch.",
+        "Hội đồng kỉ luật học sinh vẫn được thành lập theo từng vụ việc để xét hoặc xóa kỉ luật học sinh.",
+        "Hội đồng tư vấn vẫn được Hiệu trưởng thành lập khi cần thiết theo yêu cầu công việc cụ thể."
       ],
-      "<strong>★ Chi tiết “Đáp án cứng” cập nhật thực tế cô Kiều dặn kỹ:</strong> Trong giáo trình xuất bản năm 2023 (tr. 67–68) vẫn còn in mục <em>Hội đồng trường</em>; tuy nhiên theo chủ trương mới nhất về sắp xếp, tinh gọn bộ máy quản lí các cơ sở giáo dục công lập (từ mầm non, phổ thông đến cao đẳng, đại học), <strong>Hội đồng trường đã được bãi bỏ/loại bỏ</strong> để tăng cường vai trò lãnh đạo trực tiếp, toàn diện của cấp ủy Đảng gắn với trách nhiệm người đứng đầu cơ sở giáo dục.",
-      "★ ĐÁP ÁN CỨNG BẮT BUỘC NHỚ: Tổ chức đã bị loại bỏ khỏi bộ máy quản lí trường công lập = HỘI ĐỒNG TRƯỜNG!",
-      "★ Trọng tâm Cô Dặn • Cập nhật thực tế Mục 3.1.4 (tr. 67)",
-      "Giáo trình 2023 (tr. 67–68) in trước đợt tinh gọn bộ máy nên vẫn mô tả Hội đồng trường; tại buổi tổng kết 16/12/2026, giảng viên dặn bắt buộc nhớ cập nhật thực tế: Hội đồng trường đã bị loại bỏ khỏi bộ máy quản lí trường công lập."
+      "<strong>Cập nhật thực tế quan trọng về cơ cấu tổ chức nhà trường công lập:</strong> Dù văn bản trước đây (TT 32/2020 và bản in 2023) có mô tả cơ quan quản trị là Hội đồng trường, nhưng theo chủ trương đổi mới bộ máy quản lí cơ sở giáo dục công lập hiện nay (từ mầm non, phổ thông đến cao đẳng, đại học), <strong>Hội đồng trường đã bị loại bỏ</strong> nhằm tăng cường vai trò lãnh đạo trực tiếp của tổ chức Đảng gắn với trách nhiệm người đứng đầu.",
+      "★ Cập nhật thực tế bắt buộc nhớ: Tổ chức bị loại bỏ khỏi bộ máy quản lí trường công lập = HỘI ĐỒNG TRƯỜNG.",
+      "Phòng thi thử • Chương 3",
+      "Giáo trình in năm 2023 (tr. 67–68) vẫn còn mục Hội đồng trường; khi thi cần đặc biệt ghi nhớ cập nhật thực tế đã loại bỏ Hội đồng trường ở các cơ sở giáo dục công lập."
     ],
     [
-      "tk-047", 3, "3.2", "medium", 2,
-      "Khi đối chiếu mục Cơ cấu tổ chức bộ máy nhà trường trong giáo trình (tr. 67–70) với chủ trương cập nhật thực tế hiện nay đối với các cơ sở giáo dục công lập (mầm non, phổ thông, cao đẳng, đại học), nhận định nào sau đây là <strong>ĐÚNG</strong>?",
+      "tk-047", 3, "3.2", "hard", 2,
+      "Cho các nhận định sau về cơ cấu tổ chức và quy chế hoạt động trong nhà trường phổ thông công lập (có tính đến cập nhật mới về bộ máy quản lí):<br/>(1) Tổ chuyên môn và Tổ văn phòng đều thực hiện sinh hoạt định kì ít nhất 02 tuần một lần.<br/>(2) Hội đồng thi đua khen thưởng được thành lập theo từng vụ việc, còn Hội đồng kỉ luật được thành lập vào đầu mỗi năm học.<br/>(3) Tổ chức Hội đồng trường hiện nay đã được loại bỏ khỏi bộ máy quản lí các cơ sở giáo dục công lập.<br/>(4) Sĩ số tối đa của lớp Tiểu học là 35 học sinh/lớp, của lớp THCS và THPT là 45 học sinh/lớp.<br/>Có bao nhiêu nhận định trên là <strong>CHÍNH XÁC</strong>?",
       [
-        "Không tổ chức Hội đồng trường trong các cơ sở giáo dục công lập; nhà trường vận hành dưới sự lãnh đạo của tổ chức Đảng, sự quản lí điều hành của Hiệu trưởng/Giám đốc cùng các tổ chuyên môn, tổ văn phòng, các hội đồng tư vấn – thi đua – kỉ luật và đoàn thể.",
-        "Tổ chuyên môn đã bị bãi bỏ hoàn toàn khỏi cơ cấu trường trung học phổ thông công lập, mọi giáo viên làm việc độc lập không sinh hoạt chuyên môn.",
-        "Chức danh Hiệu trưởng và Phó Hiệu trưởng đã bị loại bỏ, giao toàn bộ quyền điều hành chuyên môn hằng ngày cho Ban đại diện cha mẹ học sinh.",
-        "Tổ chức Đoàn TNCS Hồ Chí Minh và Đội TNTP Hồ Chí Minh không còn hoạt động trong nhà trường phổ thông."
+        "3 nhận định: (1), (3) và (4).",
+        "Cả 4 nhận định: (1), (2), (3) và (4).",
+        "2 nhận định: (1) và (4).",
+        "2 nhận định: (2) và (3)."
       ],
       0,
       [
-        "Chính xác: Đây là bức tranh chuẩn xác kết hợp kiến thức cơ cấu tổ chức nhà trường (tr. 67–70) với cập nhật thực tế cô Kiều nhấn mạnh: tổ chức bị loại bỏ ở khu vực công lập là Hội đồng trường, các bộ phận lãnh đạo Đảng – BGH – Tổ chuyên môn – Tổ văn phòng – Đoàn thể vẫn giữ nguyên vai trò.",
-        "Sai: Tổ chuyên môn là đơn vị chuyên môn thiết yếu, sinh hoạt định kì ít nhất 2 tuần/lần, không hề bị bãi bỏ.",
-        "Sai: Hiệu trưởng vẫn là người chịu trách nhiệm quản lí, điều hành các hoạt động và chất lượng giáo dục của nhà trường.",
-        "Sai: Đoàn Thanh niên và Đội Thiếu niên vẫn là các tổ chức đoàn thể chính trị – xã hội quan trọng rèn luyện học sinh trong trường học."
+        "Chính xác: (1) đúng (Tổ chuyên môn & Tổ văn phòng sinh hoạt ít nhất 2 tuần/lần); (3) đúng (cập nhật thực tế bỏ Hội đồng trường công lập); (4) đúng (TH ≤ 35 HS/lớp, THCS & THPT ≤ 45 HS/lớp). Riêng (2) SAI vì bị đảo ngược!",
+        "Sai vì (2) bị tráo ngược: Hội đồng thi đua khen thưởng thành lập vào ĐẦU MỖI NĂM HỌC, còn Hội đồng kỉ luật mới thành lập THEO TỪNG VỤ VIỆC!",
+        "Sai vì bỏ sót nhận định đúng (3) về cập nhật loại bỏ Hội đồng trường ở cơ sở giáo dục công lập.",
+        "Sai vì chọn nhầm (2) và bỏ sót (1), (4)."
       ],
-      "Ghi nhớ gọn phần Cơ cấu tổ chức nhà trường (tr. 67–70) theo đúng lời cô dặn: nắm chức năng chung của Hiệu trưởng, Tổ chuyên môn, Tổ văn phòng, Đoàn thể, Lớp học và <strong>nhớ chắc chi tiết cập nhật: Hội đồng trường đã bị loại bỏ khỏi bộ máy quản lí các cơ sở giáo dục công lập</strong>.",
-      "Cập nhật cơ cấu trường công lập: Bỏ HỘI ĐỒNG TRƯỜNG • Giữ vững Cấp ủy Đảng + Hiệu trưởng/PHT + Tổ chuyên môn + Tổ văn phòng + Đoàn thể.",
-      "★ Trọng tâm Cô Dặn • Cập nhật thực tế Mục 3.1.4 (tr. 67)"
+      "Đối chiếu 4 chi tiết cực hay bị gài bẫy trong cơ cấu nhà trường phổ thông: (1) Cả <strong>Tổ chuyên môn</strong> và <strong>Tổ văn phòng</strong> sinh hoạt ít nhất <strong>2 tuần/lần</strong>; (2) <strong>HĐ thi đua khen thưởng</strong> lập <em>đầu mỗi năm học</em> ≠ <strong>HĐ kỉ luật</strong> lập <em>theo từng vụ việc</em>; (3) Cập nhật thực tế: <strong>loại bỏ Hội đồng trường</strong> công lập; (4) Sĩ số: <strong>Tiểu học ≤ 35</strong>, <strong>THCS/THPT ≤ 45</strong>.",
+      "HĐ thi đua = đầu năm học • HĐ kỉ luật = theo vụ việc • Tổ CM & Tổ VP = 2 tuần/lần • Bỏ Hội đồng trường công lập!",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-048", 3, "3.3", "medium", 1,
-      "Điền cặp cụm từ <strong>nguyên văn chính xác</strong> theo giáo trình Giáo dục học (Mục 3.2.1, tr. 71) vào chỗ trống trong định nghĩa sau:<br/><em>“Hoạt động giáo dục là hoạt động tương tác, biện chứng, thống nhất giữa <strong>(1)....................</strong> và <strong>(2)....................</strong> nhằm hình thành và phát triển toàn diện phẩm chất, năng lực học sinh phù hợp với mục tiêu giáo dục và yêu cầu của xã hội.”</em>",
+      "tk-048", 3, "3.3", "hard", 1,
+      "Chọn cặp cụm từ chính xác điền vào chỗ trống trong định nghĩa sau:<br/><em>“Hoạt động giáo dục là hoạt động tương tác, biện chứng, thống nhất giữa <strong>(1)....................</strong> và <strong>(2)....................</strong> nhằm hình thành và phát triển toàn diện phẩm chất, năng lực học sinh phù hợp với mục tiêu giáo dục và yêu cầu của xã hội.”</em>",
       [
         "(1) hoạt động chủ đạo của nhà giáo dục — (2) hoạt động tự giác, tích cực, chủ động của học sinh",
-        "(1) mệnh lệnh hành chính một chiều của hiệu trưởng — (2) sự vâng lời thụ động tuyệt đối của học sinh",
-        "(1) hoạt động giảng dạy tri thức tự nhiên — (2) hoạt động lao động sản xuất vật chất tại xí nghiệp",
-        "(1) sự đầu tư tài chính của cha mẹ học sinh — (2) hệ thống cơ sở vật chất công nghệ của nhà trường"
+        "(1) hoạt động trung tâm của nhà giáo dục — (2) hoạt động tiếp nhận, lĩnh hội có định hướng của học sinh",
+        "(1) hoạt động quyết định trực tiếp của nhà giáo dục — (2) hoạt động tự phát, sáng tạo của học sinh",
+        "(1) hoạt động tổ chức quản lí của nhà trường — (2) hoạt động thực hành, rèn luyện kĩ năng của học sinh"
       ],
       0,
       [
-        "Chính xác (★ Dạng điền khuyết nguyên văn cô dặn [00:24:05] tr. 71): Hai vế đối xứng làm nên tính tương tác biện chứng của HĐGD là 'hoạt động chủ đạo của nhà giáo dục' và 'hoạt động tự giác, tích cực, chủ động của học sinh'.",
-        "Sai hoàn toàn bản chất dân chủ, phát huy tính chủ thể người học của giáo dục hiện đại.",
-        "Sai vì đánh đồng hoạt động giáo dục với sản xuất công nghiệp.",
-        "Sai vì tài chính và CSVC chỉ là điều kiện đảm bảo chứ không phải hai chủ thể tương tác trong định nghĩa HĐGD."
+        "Chính xác: Hai cụm từ nguyên văn trong định nghĩa Hoạt động giáo dục là '(1) hoạt động chủ đạo của nhà giáo dục' và '(2) hoạt động tự giác, tích cực, chủ động của học sinh'.",
+        "Bẫy rất sát nghĩa! Giáo dục học hiện đại coi người học là trung tâm, còn nhà giáo dục giữ vai trò CHỦ ĐẠO (không dùng 'hoạt động trung tâm của nhà giáo dục').",
+        "Sai ở cả hai vế: nhà giáo dục giữ vai trò chủ đạo (không phải quyết định trực tiếp), và hoạt động của HS mang tính tự giác chứ không phải tự phát.",
+        "Thu hẹp phạm vi định nghĩa sang 'quản lí của nhà trường' và 'rèn luyện kĩ năng', thiếu cụm từ cốt lõi 'chủ đạo' và 'tự giác, tích cực, chủ động'."
       ],
-      "<strong>Nguyên văn định nghĩa Hoạt động giáo dục cần thuộc lòng để làm dạng Điền khuyết (tr. 71):</strong><br/><em>“Hoạt động giáo dục là hoạt động tương tác, biện chứng, thống nhất giữa <strong>hoạt động chủ đạo của nhà giáo dục</strong> và <strong>hoạt động tự giác, tích cực, chủ động của học sinh</strong> nhằm hình thành và phát triển toàn diện phẩm chất, năng lực học sinh phù hợp với mục tiêu giáo dục và yêu cầu của xã hội.”</em>",
-      "★ Điền khuyết tr. 71: (1) hoạt động CHỦ ĐẠO của nhà giáo dục ↔ (2) hoạt động TỰ GIÁC, TÍCH CỰC, CHỦ ĐỘNG của học sinh.",
-      "★ Trọng tâm Cô Dặn • Điền khuyết Khái niệm HĐGD (tr. 71)"
+      "Ghi nhớ chuẩn từng từ khóa của định nghĩa <strong>Hoạt động giáo dục</strong>: sự tương tác, biện chứng, thống nhất giữa <strong>(1) hoạt động chủ đạo của nhà giáo dục</strong> và <strong>(2) hoạt động tự giác, tích cực, chủ động của học sinh</strong> nhằm phát triển toàn diện phẩm chất, năng lực học sinh.",
+      "Điền khuyết HĐGD: (1) hoạt động CHỦ ĐẠO của nhà giáo dục ↔ (2) hoạt động TỰ GIÁC, TÍCH CỰC, CHỦ ĐỘNG của học sinh.",
+      "Phòng thi thử • Chương 3"
     ],
     [
       "tk-049", 3, "3.3", "hard", 2,
-      "Hoàn thành <strong>nguyên văn mệnh đề nêu bản chất của hoạt động giáo dục</strong> trong giáo trình (Mục 3.2.1, tr. 71):<br/><em>“Bản chất của hoạt động giáo dục là hoạt động trong đó, nhà giáo dục tổ chức khoa học các hoạt động học tập, rèn luyện, giao tiếp, các hoạt động xã hội – thực tiễn phong phú, đa dạng... nhằm định hướng, thúc đẩy học sinh chuyển hóa những <strong>(1)....................</strong> thành <strong>(2)....................</strong> của học sinh.”</em>",
+      "Chọn cặp cụm từ chính xác điền vào chỗ trống khi khái quát <strong>bản chất của hoạt động giáo dục</strong> ở nhà trường phổ thông:<br/><em>“Bản chất của hoạt động giáo dục là hoạt động trong đó, nhà giáo dục tổ chức khoa học các hoạt động học tập, rèn luyện, giao tiếp, các hoạt động xã hội – thực tiễn phong phú, đa dạng... nhằm định hướng, thúc đẩy học sinh chuyển hóa những <strong>(1)....................</strong> thành <strong>(2)....................</strong> của học sinh.”</em>",
       [
         "(1) kinh nghiệm, giá trị, chuẩn mực xã hội — (2) ý thức, thái độ, phẩm chất, năng lực thực tiễn",
-        "(1) tư chất giải phẫu sinh lí bẩm sinh — (2) phản xạ không điều kiện mang tính bản năng",
-        "(1) quy định xử phạt kỉ luật hành chính — (2) điểm số xếp hạng thi đua cuối học kì",
-        "(1) kiến thức lí thuyết thuần túy trong sách — (2) khả năng ghi nhớ tái hiện máy móc"
+        "(1) tri thức, định lí, công thức khoa học — (2) kĩ năng, kĩ xảo, thói quen tư duy logic",
+        "(1) yêu cầu, nội quy, quy định của nhà trường — (2) kỉ luật, nề nếp, thành tích thi đua",
+        "(1) tư chất, năng khiếu, bản năng vốn có — (2) nhận thức, tình cảm, năng lực thẩm mĩ"
       ],
       0,
       [
-        "Chính xác: Bản chất sâu xa của HĐGD (tr. 71) là quá trình 'nội tâm hóa / chuyển hóa' từ cái khách quan bên ngoài (kinh nghiệm, giá trị, chuẩn mực xã hội) thành cái chủ quan bên trong của nhân cách người học (ý thức, thái độ, phẩm chất, năng lực thực tiễn).",
-        "Sai: Phản xạ không điều kiện và tư chất bẩm sinh là yếu tố sinh học, không phải chuẩn mực xã hội cần chuyển hóa.",
-        "Sai: Xử phạt và điểm số thi đua không phải bản chất chuyển hóa giá trị nhân cách của HĐGD.",
-        "Sai: Ghi nhớ máy móc lí thuyết chỉ dừng ở bề nổi nhận thức, chưa hình thành thái độ, niềm tin và năng lực hành vi thực tiễn."
+        "Chính xác: Cơ chế nội tâm hóa trong bản chất của hoạt động giáo dục là chuyển hóa từ cái khách quan bên ngoài '(1) kinh nghiệm, giá trị, chuẩn mực xã hội' thành cái chủ quan bên trong '(2) ý thức, thái độ, phẩm chất, năng lực thực tiễn' của học sinh.",
+        "Bẫy cực dễ nhầm! Tri thức, định lí, công thức → kĩ năng, kĩ xảo tư duy là chức năng trội thiên về quá trình DẠY HỌC, không phải toàn bộ bản chất chuyển hóa giá trị xã hội của Hoạt động giáo dục.",
+        "Thu hẹp bản chất HĐGD thành chấp hành nội quy hành chính và thành tích thi đua bên ngoài.",
+        "Sai bản chất nguồn chuyển hóa: HĐGD chuyển hóa kinh nghiệm, giá trị, chuẩn mực xã hội chứ không phải bản năng sinh học."
       ],
-      "Nắm chắc cơ chế chuyển hóa trong <strong>bản chất hoạt động giáo dục (tr. 71)</strong> giúp giải trọn mọi câu điền khuyết Chương 3: nhà giáo dục tổ chức cuộc sống, hoạt động và giao tiếp để học sinh tự <strong>chuyển hóa những kinh nghiệm, giá trị, chuẩn mực xã hội</strong> (bên ngoài) thành <strong>ý thức, thái độ, phẩm chất, năng lực thực tiễn</strong> (bên trong bản thân HS).",
-      "★ Điền khuyết bản chất HĐGD (tr. 71): Chuyển hóa [kinh nghiệm, giá trị, chuẩn mực xã hội] → thành [ý thức, thái độ, phẩm chất, năng lực thực tiễn].",
-      "★ Trọng tâm Cô Dặn • Điền khuyết Bản chất HĐGD (tr. 71)"
+      "Điểm cốt tử của <strong>bản chất hoạt động giáo dục</strong> là quá trình chuyển hóa cái khách quan (<strong>kinh nghiệm, giá trị, chuẩn mực xã hội</strong>) thành cái chủ quan bên trong nhân cách học sinh (<strong>ý thức, thái độ, phẩm chất, năng lực thực tiễn</strong>) thông qua tổ chức các hoạt động và giao tiếp phong phú.",
+      "Bản chất HĐGD: Chuyển hóa [kinh nghiệm, giá trị, chuẩn mực xã hội] → [ý thức, thái độ, phẩm chất, năng lực thực tiễn].",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-050", 3, "3.3", "medium", 1,
-      "Em T (lớp 9) bị nhóm bạn xấu ngoài khu phố rủ rê nên nhiễm thói quen trốn tiết chơi game. Sau 2 tuần được cô chủ nhiệm trò chuyện và tiến bộ, tuần này T lại tái phạm khi gặp chuyện buồn ở gia đình. Hiểu rõ quy luật sư phạm, cô chủ nhiệm không nản lòng hay miệt thị em mà bình tĩnh phối hợp cùng phụ huynh tiếp tục kiên trì đồng hành giúp T sửa đổi. Cách ứng xử của cô xuất phát trực tiếp từ <strong>đặc điểm nào của hoạt động giáo dục</strong> (tr. 74–75)?",
+      "tk-050", 3, "3.3", "hard", 1,
+      "Một học sinh lớp 9 đã hiểu rõ tác hại của việc nói tục và trốn tiết, thậm chí từng hứa sửa đổi sau khi trò chuyện với giáo viên, nhưng hai tuần sau em lại tái phạm khi chịu tác động từ nhóm bạn xấu và sự bất hòa trong gia đình. Hiện tượng này minh họa sâu sắc nhất cho <strong>đặc điểm nào của hoạt động giáo dục</strong> và đặt ra yêu cầu gì?",
       [
-        "Hoạt động giáo dục có tính phức hợp, lâu dài và liên tục (đòi hỏi nhà giáo dục phải hết sức kiên nhẫn, bền bỉ).",
-        "Hoạt động giáo dục mang tính tức thời, có thể hoàn tất dứt điểm ngay sau một buổi kỉ luật.",
-        "Hoạt động giáo dục tách rời hoàn toàn khỏi hoạt động dạy học và tự giáo dục của học sinh.",
-        "Hoạt động giáo dục có thể áp dụng một công thức đồng loạt giống nhau cho mọi học sinh không phân biệt hoàn cảnh."
+        "Tính phức hợp, lâu dài và liên tục — đòi hỏi nhà giáo dục phải kiên nhẫn, bền bỉ tiến hành 'giáo dục lại' và chủ động kiểm soát các 'lực nhiễu' tiêu cực.",
+        "Tính cá biệt — đòi hỏi nhà giáo dục thiết kế riêng một bộ nội quy đặc thù cho từng cá nhân mà không cần phối hợp với các tác động tập thể.",
+        "Tính mục đích — đòi hỏi nhà giáo dục xác định lại chuẩn đầu ra phẩm chất của chương trình phổ thông để hạ thấp yêu cầu phù hợp với học sinh đó.",
+        "Tính thống nhất với hoạt động dạy học — đòi hỏi nhà giáo dục tăng cường thời lượng kiểm tra viết lí thuyết đạo đức cho đến khi học sinh thuộc bài."
       ],
       0,
       [
-        "Chính xác (Cô giảng nhấn mạnh [00:24:39]): Tính phức hợp (nhiều nguồn tác động đan xen từ bạn xấu, game, biến cố gia đình) và tính lâu dài, liên tục (thói quen tốt cần thời gian củng cố, sửa thói quen xấu dễ tái phát) đòi hỏi người GV phải KIÊN NHẪN!",
-        "Sai: Không có phẩm chất nhân cách bền vững nào hình thành tức thời chỉ sau một lần nhắc nhở hay kỉ luật.",
-        "Sai: Đặc điểm thứ 4 của HĐGD khẳng định HĐGD thống nhất chặt chẽ với hoạt động dạy học và tự giáo dục.",
-        "Sai: Trái ngược hoàn toàn với đặc điểm thứ 3 là HĐGD mang tính cá biệt."
+        "Chính xác: Học sinh đồng thời chịu tác động đan xen của nhiều nguồn ('lực nhiễu' từ bạn xấu, gia đình bất hòa → tính phức hợp) và quá trình xóa nếp cũ, tạo thói quen mới ('giáo dục lại') dễ trồi sụt tái phạm → tính lâu dài, liên tục, đòi hỏi sự kiên nhẫn bền bỉ!",
+        "Sai: Tính cá biệt nhấn mạnh sự khác biệt khí chất/tâm lí giữa các cá nhân trước cùng một tác động, không giải thích hiện tượng 'lực nhiễu' đa nguồn và sự tái phát thói quen cũ.",
+        "Sai: Không được hạ thấp chuẩn mực mục đích giáo dục khi gặp học sinh chậm tiến.",
+        "Sai: Đề bài đã nêu rõ học sinh 'đã hiểu rõ tác hại' (nhận thức đã biết) nhưng hành vi vẫn tái phạm, nên tăng kiểm tra viết lí thuyết không giải quyết gốc rễ."
       ],
-      "Trong 4 đặc điểm của hoạt động giáo dục (tr. 73–76), đặc điểm <strong>tính phức hợp, lâu dài và liên tục</strong> chỉ rõ: học sinh chịu nhiều tác động phức tạp (cả tích cực lẫn tiêu cực như 'lực nhiễu'), còn sự chuyển biến từ nhận thức đến thói quen hành vi bền vững cần thời gian dài và có thể thăng trầm — nên nhà giáo dục phải <strong>kiên trì, bền bỉ, không nóng vội</strong>.",
-      "Nhiều tác động đan xen + Dễ tái phát + Đòi hỏi GV kiên nhẫn bền bỉ = Tính PHỨC HỢP, LÂU DÀI VÀ LIÊN TỤC.",
-      "★ Trọng tâm Cô Dặn • 4 Đặc điểm HĐGD (tr. 74–75)"
+      "Trong <strong>04 đặc điểm của hoạt động giáo dục</strong>, đặc điểm <strong>tính phức hợp, lâu dài và liên tục</strong> chỉ rõ hai thách thức lớn: (1) Học sinh chịu tác động đa chiều dễ xuất hiện <strong>“lực nhiễu”</strong> làm suy giảm ảnh hưởng của nhà trường; (2) Việc thay đổi hành vi lệch chuẩn (<strong>“giáo dục lại”</strong>) diễn ra gian nan, dễ tái phát, đòi hỏi người thầy <strong>kiên trì, bền bỉ, không nóng vội</strong>.",
+      "Nhiều nguồn tác động ('lực nhiễu') + Hành vi dễ tái phát + 'Giáo dục lại' cần kiên nhẫn = Tính PHỨC HỢP, LÂU DÀI VÀ LIÊN TỤC.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-051", 3, "3.3", "easy", 2,
-      "Theo Mục 3.2.2 giáo trình (tr. 73–76), <strong>04 đặc điểm cơ bản của hoạt động giáo dục</strong> ở nhà trường phổ thông bao gồm những đặc điểm nào?",
+      "tk-051", 3, "3.3", "hard", 2,
+      "Cùng nhận một lời phê bình nhẹ của giáo viên về việc chưa hoàn thành bài tập nhóm, em A tiếp thu tích cực và chủ động sửa chữa, trong khi em B lại tự ái thu mình và có xu hướng né tránh giao tiếp với thầy cô. Hiện tượng trên đòi hỏi người giáo viên phải đặc biệt quán triệt <strong>đặc điểm nào của hoạt động giáo dục</strong>?",
       [
-        "(1) Có tính mục đích; (2) Có tính phức hợp, lâu dài và liên tục; (3) Mang tính cá biệt; (4) Thống nhất biện chứng giữa hoạt động dạy học, hoạt động giáo dục trải nghiệm và tự giáo dục của học sinh.",
-        "(1) Có tính ngẫu hứng; (2) Có tính ngắn hạn tức thời; (3) Có tính đồng loạt rập khuôn; (4) Tách biệt hoàn toàn với dạy học các môn văn hóa.",
-        "(1) Có tính thương mại; (2) Có tính hành chính mệnh lệnh; (3) Có tính khép kín trong lớp học; (4) Không phụ thuộc vào ý thức người học.",
-        "(1) Có tính di truyền sinh học; (2) Có tính bất biến qua mọi thời đại; (3) Chỉ diễn ra ở cấp tiểu học; (4) Do một mình giáo viên quyết định."
+        "Tính cá biệt của hoạt động giáo dục.",
+        "Tính mục đích của hoạt động giáo dục.",
+        "Tính phức hợp và lâu dài của hoạt động giáo dục.",
+        "Tính thống nhất giữa dạy học và tự giáo dục."
       ],
       0,
       [
-        "Chính xác: Khớp trọn vẹn 4 đặc điểm cô Kiều hệ thống ở trang 5 tài liệu ôn tập (tr. 73–76 giáo trình): Mục đích • Phức hợp, lâu dài & liên tục • Cá biệt • Hoạt động GD tổng thể (thống nhất dạy học – HĐGD trải nghiệm – tự giáo dục).",
-        "Sai cả 4 ý (đều là các tính chất trái ngược với đặc điểm khoa học của HĐGD).",
-        "Sai: HĐGD không mang tính thương mại, mệnh lệnh một chiều hay khép kín.",
-        "Sai: HĐGD mang tính xã hội – lịch sử, diễn ra xuyên suốt mọi cấp học và cần sự tự giác của học sinh."
+        "Chính xác: Mỗi học sinh có khí chất, hoàn cảnh, tổn thương tâm lí và ngưỡng nhạy cảm khác nhau nên cùng một tác động giáo dục lại tạo ra phản ứng khác biệt — đó là biểu hiện trực tiếp của Tính cá biệt trong hoạt động giáo dục.",
+        "Tính mục đích đề cập đến việc mọi tác động giáo dục đều phải hướng tới chuẩn phẩm chất, năng lực đã định.",
+        "Tính phức hợp, lâu dài nhấn mạnh việc học sinh chịu đa nguồn ảnh hưởng đan xen ('lực nhiễu') và thói quen cần thời gian dài bền bỉ mới định hình.",
+        "Tính thống nhất nhấn mạnh mối liên hệ biện chứng giữa dạy học, hoạt động trải nghiệm và tự giáo dục."
       ],
-      "Ghi nhớ sơ đồ tư duy <strong>4 đặc điểm của HĐGD</strong> (tr. 73–76):<br/>1. <strong>Tính mục đích</strong> (mọi tác động của nhà GD đều hướng đích);<br/>2. <strong>Tính phức hợp, lâu dài và liên tục</strong> (đòi hỏi kiên nhẫn);<br/>3. <strong>Tính cá biệt</strong> (phù hợp từng cá nhân, từng tình huống);<br/>4. <strong>Tính tổng thể thống nhất</strong> (thống nhất giữa dạy học, HĐGD trải nghiệm và tự giáo dục của HS).",
-      "4 đặc điểm HĐGD: Mục đích • Phức hợp – Lâu dài – Liên tục • Cá biệt • Thống nhất Dạy học – Trải nghiệm – Tự GD.",
-      "★ Trọng tâm Cô Dặn • 4 Đặc điểm HĐGD (tr. 73–76)"
+      "Trong 04 đặc điểm của hoạt động giáo dục, <strong>tính cá biệt</strong> chỉ rõ mọi tác động giáo dục luôn diễn ra với từng cá nhân cụ thể trong những tình huống cụ thể có tâm lí, khí chất và hoàn cảnh riêng biệt — do đó giáo viên phải tránh lối ứng xử rập khuôn, đồng loạt.",
+      "Cùng 1 lời nhắc, hai HS phản ứng tâm lí hoàn toàn khác nhau → Tính CÁ BIỆT của HĐGD.",
+      "Phòng thi thử • Chương 3"
     ],
     [
       "tk-052", 3, "3.3", "hard", 1,
-      "Theo giáo trình Giáo dục học (mục số 4, trang 80–81), người giáo viên <strong>cần làm gì</strong> để đảm bảo đúng nguyên tắc <strong>“Tôn trọng nhân cách học sinh kết hợp với yêu cầu hợp lí đối với học sinh”</strong>?",
+      "Khi vận dụng nguyên tắc <strong>“Tôn trọng nhân cách học sinh kết hợp với yêu cầu hợp lí đối với học sinh”</strong>, cách thức định chuẩn yêu cầu nào sau đây của người giáo viên là <strong>CHÍNH XÁC NHẤT</strong>?",
       [
-        "Tin tưởng vào khả năng hướng thiện và lòng tự trọng của học sinh; đồng thời đề ra hệ thống yêu cầu rõ ràng, nâng dần theo năng lực thực tế của các em — tuyệt đối không đề ra yêu cầu vượt quá khả năng hoặc nhảy vọt khiến học sinh không thực hiện được.",
-        "Luôn chiều theo mọi ý thích tự phát của học sinh, không đặt ra bất kỳ kỉ luật hay yêu cầu phấn đấu nào để các em không bị áp lực.",
-        "Đặt ra ngay từ đầu những chỉ tiêu thật khắt khe vượt xa sức học hiện tại và dùng lời lẽ nặng nề trước tập thể để kích thích học sinh tự ái vươn lên.",
-        "Luôn nhắc lại lỗi lầm trong quá khứ của học sinh trước toàn lớp mỗi tuần để răn đe các thành viên khác."
+        "Đề ra hệ thống yêu cầu rõ ràng, nâng dần từng bước theo sự phát triển năng lực thực tế của học sinh, không vượt quá khả năng hoặc nhảy vọt đột ngột.",
+        "Đề ra hệ thống yêu cầu luôn cao hơn nhiều so với năng lực hiện có của học sinh nhằm tạo áp lực tối đa kích thích ý chí vượt khó trong thời gian ngắn.",
+        "Điều chỉnh giảm dần các yêu cầu kỉ luật xuống mức tối thiểu theo mong muốn cá nhân của học sinh để bảo toàn lòng tự trọng và không khí thân thiện.",
+        "Áp dụng đồng nhất một khung yêu cầu cố định không thay đổi trong suốt năm học để bảo đảm sự công bằng tuyệt đối giữa học sinh giỏi và học sinh yếu."
       ],
       0,
       [
-        "Chính xác (★ Chi tiết trang 81 cô Kiều dặn đích danh [00:26:10]): Tôn trọng nhân cách đi đôi với đề ra yêu cầu ngày càng cao nhưng phải NÂNG DẦN THEO NĂNG LỰC, VỪA SỨC, KHÔNG VƯỢT QUÁ HOẶC NHẢY VỌT khiến HS bất lực bỏ cuộc!",
-        "Sai: Tôn trọng mà không có yêu cầu hợp lí sẽ biến thành dễ dãi, nuông chiều, buông lỏng làm hư học sinh.",
-        "Sai: Yêu cầu nhảy vọt quá sức kèm sỉ nhục trước lớp vi phạm nghiêm trọng cả hai vế của nguyên tắc (vừa thiếu tôn trọng nhân cách, vừa yêu cầu phi lí).",
-        "Sai: Đay nghiến, định kiến với quá khứ sai lầm làm tổn thương lòng tự trọng và triệt tiêu động lực hướng thiện của học sinh."
+        "Chính xác: Yêu cầu hợp lí đòi hỏi vừa bảo đảm tính nghiêm túc hướng tới chuẩn mực, vừa phải vừa sức và nâng dần từng bậc theo năng lực thực tế — tuyệt đối không vượt quá khả năng hoặc tăng nhảy vọt đột ngột khiến học sinh bất lực bỏ cuộc.",
+        "Bẫy rất hay gặp! Đề cao yêu cầu đến mức vượt quá khả năng hoặc nhảy vọt đột ngột sẽ gây quá tải, thất bại liên tiếp và triệt tiêu động lực tự tin của học sinh.",
+        "Sai: Giảm yêu cầu xuống mức dễ dãi, buông lỏng là biến tôn trọng nhân cách thành nuông chiều phi sư phạm.",
+        "Sai: Cố định một khung yêu cầu cứng nhắc cho mọi đối tượng vừa bỏ qua sự phát triển tăng tiến, vừa vi phạm nguyên tắc phù hợp đặc điểm cá nhân."
       ],
-      "<strong>Lưu ý đặc biệt cô Kiều dặn ở trang 81 giáo trình:</strong> Đề rất hay hỏi <em>“Giáo viên cần làm gì để đảm bảo nguyên tắc tôn trọng nhân cách kết hợp yêu cầu hợp lí?”</em>. Bên cạnh thái độ tôn trọng phẩm giá, lạc quan tin tưởng học sinh, giáo viên phải biết <strong>đề ra yêu cầu vừa sức, nâng dần từng bước theo năng lực, không vượt quá khả năng hoặc tăng nhảy vọt đột ngột</strong> khiến học sinh không làm được.",
-      "★ Nhớ nguyên văn ý trang 81 cô nhấn mạnh: Tôn trọng nhân cách + Nâng dần yêu cầu theo năng lực, KHÔNG VƯỢT QUÁ HOẶC NHẢY VỌT!",
-      "★ Trọng tâm Cô Dặn • 6 Nguyên tắc HĐGD (tr. 80–81)"
+      "Tinh thần của A.X. Macarencô và nguyên tắc <strong>Tôn trọng nhân cách kết hợp yêu cầu hợp lí</strong> đòi hỏi tránh hai thái cực (độc đoán hà khắc và dễ dãi nuông chiều), đặc biệt khi đề ra yêu cầu phải <strong>nâng dần vừa sức theo năng lực, không vượt quá hoặc nhảy vọt</strong> khiến học sinh không thực hiện được.",
+      "Yêu cầu hợp lí = Rõ ràng + Vừa sức + Nâng dần theo năng lực (KHÔNG vượt quá, KHÔNG nhảy vọt, KHÔNG dễ dãi nuông chiều).",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-053", 3, "3.3", "medium", 2,
-      "Mong muốn lớp mình nhanh chóng dẫn đầu khối, thầy K ngay tuần đầu năm học đã đặt ra bộ chỉ tiêu học tập và rèn luyện cực kì khắt khe vượt xa mặt bằng năng lực thực tế của nhóm học sinh trung bình – yếu; khi các em không theo kịp, thầy nặng lời phê bình trước toàn lớp khiến các em chán nản, thu mình. Thầy K đã vi phạm trực tiếp <strong>nguyên tắc hoạt động giáo dục</strong> nào (tr. 80–81)?",
+      "tk-053", 3, "3.3", "hard", 2,
+      "Em M (lớp 8) từng hai lần vi phạm nội quy ở học kì I. Sang học kì II, biết M có năng khiếu hội họa và muốn tham gia vẽ báo tường, cô chủ nhiệm đã tin tưởng giao M phụ trách mảng minh họa kèm mốc tiến độ rõ ràng, bất chấp lời xầm xì nghi ngại từ vài bạn trong lớp. Cô chủ nhiệm đã vận dụng nổi bật nhất nguyên tắc hoạt động giáo dục nào?",
       [
-        "Đảm bảo tôn trọng nhân cách học sinh kết hợp với yêu cầu hợp lí đối với học sinh.",
-        "Đảm bảo sử dụng phương tiện kĩ thuật nghe nhìn hiện đại trong dạy học.",
-        "Đảm bảo phổ cập giáo dục mầm non cho trẻ em 5 tuổi.",
-        "Đảm bảo phân luồng học sinh sau trung học cơ sở vào các trường nghề."
+        "Tôn trọng nhân cách học sinh kết hợp với yêu cầu hợp lí.",
+        "Đảm bảo tính hệ thống và tính liên tục trong hoạt động giáo dục.",
+        "Đảm bảo hoạt động giáo dục gắn với thực tiễn đời sống xã hội.",
+        "Đảm bảo tính mục đích trong tổ chức hoạt động giáo dục."
       ],
       0,
       [
-        "Chính xác: Đặt chỉ tiêu nhảy vọt vượt quá khả năng thực tế là vi phạm 'yêu cầu hợp lí'; còn nặng lời làm tổn thương lòng tự trọng trước tập thể là vi phạm 'tôn trọng nhân cách học sinh' (tr. 80–81).",
-        "Sai: Không tồn tại nguyên tắc HĐGD này trong 6 nguyên tắc ở Chương 3.",
-        "Sai: Phổ cập GDMN 5 tuổi là chủ trương chính sách hệ thống GDQD, không phải nguyên tắc HĐGD bị vi phạm ở đây.",
-        "Sai: Tình huống không liên quan đến phân luồng nghề nghiệp sau THCS."
+        "Chính xác: Không mang định kiến với quá khứ sai phạm, tin tưởng vào mặt tốt/năng khiếu của HS (tôn trọng nhân cách) đi kèm giao nhiệm vụ cụ thể có mốc tiến độ vừa sức (yêu cầu hợp lí) là biểu hiện mẫu mực của nguyên tắc này.",
+        "Tính hệ thống, liên tục nhấn mạnh sự kế thừa vòng xoáy ốc và sự nhất quán không gian – thời gian của tác động giáo dục.",
+        "Nguyên tắc gắn với đời sống xã hội nhấn mạnh kết nối nội dung GD với thực tiễn cộng đồng và phối hợp 3 lực lượng NT–GĐ–XH.",
+        "Tính mục đích là nguyên tắc định hướng chung cho mọi HĐGD, chưa phản ánh đúng sắc thái cốt lõi của cách ứng xử với HS từng vi phạm trong tình huống."
       ],
-      "Theo trang 80–81 giáo trình, <strong>yêu cầu hợp lí</strong> là yêu cầu có tính vừa sức, nâng dần từng bậc theo đà tiến bộ của học sinh (không nhảy vọt quá sức, cũng không hạ thấp dễ dãi) và luôn phải đặt trên nền tảng <strong>tôn trọng phẩm giá, nhân cách học sinh</strong>.",
-      "Áp chỉ tiêu nhảy vọt quá sức + Quát mắng trước lớp → Vi phạm nguyên tắc Tôn trọng nhân cách kết hợp yêu cầu hợp lí.",
-      "★ Trọng tâm Cô Dặn • Tình huống 6 Nguyên tắc HĐGD (tr. 80–81)"
+      "Một biểu hiện sâu sắc của nguyên tắc <strong>Tôn trọng nhân cách kết hợp yêu cầu hợp lí</strong> là <strong>không định kiến với lỗi lầm cũ</strong> của học sinh, biết phát hiện điểm mạnh để gửi gắm niềm tin kèm nhiệm vụ có yêu cầu, tiến độ rõ ràng, vừa sức giúp các em khẳng định giá trị bản thân.",
+      "Không định kiến lỗi cũ + Tin tưởng giao việc theo sở trường + Mốc tiến độ rõ ràng vừa sức = Tôn trọng nhân cách kết hợp yêu cầu hợp lí.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-054", 3, "3.3", "medium", 1,
-      "Để đảm bảo nguyên tắc <strong>“Giáo dục trong tập thể và bằng tập thể”</strong> ở trường phổ thông (tr. 79–80), người giáo viên cần thực hiện cách thức nào dưới đây?",
+      "tk-054", 3, "3.3", "hard", 1,
+      "Theo lí luận của A.X. Macarencô về nguyên tắc <strong>“Giáo dục trong tập thể và bằng tập thể”</strong>, yêu cầu sư phạm nào dưới đây thể hiện đúng <strong>cơ chế tác động song song</strong> và giúp tránh sai lầm cực đoan khi vận dụng nguyên tắc này?",
       [
-        "Đưa học sinh vào các hoạt động chung gắn kết, xây dựng dư luận tập thể lành mạnh để tập thể tự điều chỉnh cá nhân; đồng thời tôn trọng sở trường riêng, không lấy danh nghĩa tập thể chèn ép cá tính chính đáng của học sinh.",
-        "Áp dụng hình thức phạt chung toàn bộ tập thể lớp mỗi khi trong lớp có một cá nhân mắc khuyết điểm.",
-        "Tách từng học sinh ra rèn luyện biệt lập, hạn chế tối đa các hoạt động giao lưu nhóm để tránh phát sinh mâu thuẫn.",
-        "Bắt buộc mọi học sinh trong lớp phải có sở thích, năng khiếu và cách suy nghĩ rập khuôn giống hệt nhau."
+        "Qua hoạt động chung và dư luận tập thể lành mạnh để tác động cá nhân, đồng thời tôn trọng sở trường, cá tính chính đáng của mỗi em.",
+        "Tác động trực tiếp và biệt lập vào từng cá nhân học sinh trước, sau khi tất cả cá nhân đã hoàn thiện đạo đức thì mới cho phép thành lập tập thể lớp tự quản.",
+        "Đặt lợi ích và kỉ luật đồng loạt của tập thể lên trên tuyệt đối, yêu cầu mọi học sinh điều chỉnh sở thích và năng khiếu cá nhân sao cho thống nhất giống nhau.",
+        "Sử dụng biện pháp chịu trách nhiệm liên đới của cả tập thể mỗi khi có cá nhân vi phạm để buộc các thành viên tạo sức ép kiểm soát lẫn nhau."
       ],
       0,
       [
-        "Chính xác: Kế thừa nguyên tắc tác động song song của A.X. Macarencô, tác động tới tập thể cũng chính là tác động tới cá nhân thông qua dư luận tập thể lành mạnh, nhưng tuyệt đối không cực đoan hóa tập thể để bóp nghẹt cá tính sáng tạo của từng em.",
-        "Sai: Lí luận giáo dục (Macarencô) nghiêm cấm trách phạt cả một tập thể học sinh vì dễ gây tâm lí ức chế, bao che hoặc chia rẽ.",
-        "Sai: Rèn luyện biệt lập làm mất môi trường xã hội hóa và sự hỗ trợ đồng đẳng của tập thể.",
-        "Sai: Thống nhất kỉ luật, mục tiêu chung không có nghĩa là đồng phục hóa sở thích, năng khiếu cá nhân."
+        "Chính xác: Nguyên tắc tác động song song của Macarencô nhấn mạnh tác động vào tập thể đồng thời là tác động vào cá nhân qua hoạt động chung và dư luận lành mạnh, nhưng phải tránh thái cực cực đoan lấy tập thể chèn ép cá tính, năng khiếu tích cực của từng em.",
+        "Sai: Ngược với tinh thần giáo dục TRONG tập thể — cá nhân được giáo dục và trưởng thành ngay trong quá trình sống và hoạt động chung của tập thể.",
+        "Sai: Rơi vào thái cực cực đoan hóa tập thể, triệt tiêu sự đa dạng cá tính và sở trường chính đáng của từng học sinh.",
+        "Sai: Lí luận Macarencô kiên quyết chống lại việc trách phạt liên đới cả tập thể vì dễ làm phát sinh tâm lí bao che hoặc xung đột tiêu cực."
       ],
-      "Nguyên tắc <strong>Giáo dục trong tập thể và bằng tập thể</strong> (tr. 79–80) coi tập thể học sinh vừa là môi trường, vừa là phương tiện giáo dục hùng mạnh thông qua hoạt động chung và dư luận tập thể lành mạnh, hài hòa giữa lợi ích tập thể với sự phát triển cá tính tích cực của mỗi cá nhân.",
-      "Giáo dục trong & bằng tập thể = Hoạt động chung + Dư luận tập thể lành mạnh (không phạt cả tập thể, không chèn ép cá tính).",
-      "★ Trọng tâm Cô Dặn • 6 Nguyên tắc HĐGD (tr. 79–80)"
+      "Khi vận dụng nguyên tắc <strong>Giáo dục trong tập thể và bằng tập thể</strong>, nhà giáo cần tránh đồng thời hai thái cực: (1) buông lỏng tách rời cá nhân khỏi tập thể; (2) cực đoan hóa tập thể đến mức bóp nghẹt sở trường riêng hoặc dùng hình phạt liên đới cả tập thể.",
+      "Tác động song song (Macarencô) = Dư luận tập thể lành mạnh + Tôn trọng cá tính, sở trường tích cực + KHÔNG phạt tập thể.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-055", 3, "3.3", "medium", 2,
-      "Nhận thấy nhà trường nghiêm cấm học sinh nói tục và xả rác nhưng về nhà phụ huynh lại thờ ơ, thậm chí làm gương chưa tốt khiến thói quen tốt của học sinh nhanh chóng bị phá vỡ ('trống đánh xuôi, kèn thổi ngược'), giáo viên chủ nhiệm đã chủ động họp bàn thống nhất quy tắc đồng hành cùng cha mẹ học sinh xuyên suốt cả học kì. Việc làm này nhằm đảm bảo đồng thời <strong>hai nguyên tắc hoạt động giáo dục</strong> nào (tr. 77–83)?",
+      "tk-055", 3, "3.3", "hard", 2,
+      "Xét hai yêu cầu sư phạm khi triển khai hoạt động giáo dục ở trường phổ thông:<br/>• <strong>Yêu cầu (I):</strong> Khi học sinh mắc sai phạm, việc quan trọng trước hết là bình tĩnh tìm hiểu rõ nguyên nhân tâm lí – hoàn cảnh đằng sau hành vi thay vì phán xét vội vàng.<br/>• <strong>Yêu cầu (II):</strong> Thiết kế tác động giáo dục kế thừa, nâng dần mức độ phức tạp theo cấu trúc đồng tâm – vòng xoáy ốc, bảo đảm không đứt quãng về thời gian và thống nhất về không gian.<br/>Hai yêu cầu (I) và (II) lần lượt thuộc những <strong>nguyên tắc hoạt động giáo dục</strong> nào?",
       [
-        "Nguyên tắc phối hợp giáo dục nhà trường – gia đình – xã hội và Nguyên tắc đảm bảo tính hệ thống, tính liên tục (thống nhất tác động).",
-        "Nguyên tắc thương mại hóa giáo dục và Nguyên tắc tự phát ngẫu nhiên.",
-        "Nguyên tắc phân ban chuyên sâu và Nguyên tắc cá biệt hóa tuyệt đối không cần gia đình.",
-        "Chỉ đảm bảo duy nhất quy định kiểm định cơ sở vật chất trường chuẩn quốc gia."
+        "(I) Phù hợp đặc điểm tâm – sinh lí lứa tuổi và cá nhân — (II) Đảm bảo tính hệ thống và tính liên tục.",
+        "(I) Đảm bảo tính mục đích trong hoạt động giáo dục — (II) Giáo dục trong tập thể và bằng tập thể.",
+        "(I) Tôn trọng nhân cách học sinh kết hợp yêu cầu hợp lí — (II) Phối hợp nhà trường, gia đình và xã hội.",
+        "(I) Đảm bảo tính hệ thống và tính liên tục — (II) Đảm bảo phù hợp với đặc điểm lứa tuổi và cá nhân."
       ],
       0,
       [
-        "Chính xác: Kết nối đồng bộ nhà trường – gia đình vừa thực hiện nguyên tắc Phối hợp 3 lực lượng giáo dục, vừa bảo đảm tính thống nhất, hệ thống và liên tục của các tác động giáo dục về không gian và thời gian (tr. 78 & tr. 82–83).",
-        "Sai: Không tồn tại các nguyên tắc sai lệch này trong Giáo dục học.",
-        "Sai: Tình huống đề cao sự thống nhất giữa nhà trường và gia đình.",
-        "Sai: Không liên quan đến kiểm định cơ sở vật chất."
+        "Chính xác: Tìm hiểu rõ nguyên nhân cá biệt và đặc điểm tâm lí lứa tuổi trước khi xử lí sai phạm là yêu cầu vàng của Nguyên tắc 5 (Phù hợp đặc điểm tâm – sinh lí lứa tuổi & cá nhân); cấu trúc đồng tâm – vòng xoáy ốc và nhất quán không gian – thời gian là bản chất của Nguyên tắc 6 (Tính hệ thống & tính liên tục).",
+        "Sai ở cả hai vế: không khớp nội hàm của Nguyên tắc 1 và Nguyên tắc 3.",
+        "Bẫy rất sát ở cả hai vế! Nhiều người nhầm (I) sang NT Tôn trọng nhân cách và (II) sang NT Phối hợp, nhưng cụm 'tìm hiểu nguyên nhân tâm lí – hoàn cảnh' nằm chuẩn ở NT Phù hợp đặc điểm lứa tuổi & cá nhân, còn 'đồng tâm – vòng xoáy ốc, liên tục thời gian – nhất quán không gian' là định nghĩa trực tiếp của NT Hệ thống & liên tục!",
+        "Sai vì đảo ngược hoàn toàn (I) và (II)."
       ],
-      "Sáu nguyên tắc HĐGD (tr. 77–83) luôn hỗ trợ chặt chẽ cho nhau: muốn đảm bảo <strong>tính hệ thống, tính liên tục</strong> (không đứt quãng thời gian, không mâu thuẫn giữa các môi trường) thì bắt buộc phải thực hiện tốt nguyên tắc <strong>phối hợp thống nhất giữa nhà trường, gia đình và xã hội</strong>.",
-      "6 nguyên tắc HĐGD: Mục đích • Gắn thực tiễn đời sống & Phối hợp NT–GĐ–XH • Trong & bằng tập thể • Tôn trọng nhân cách + yêu cầu hợp lí • Phù hợp lứa tuổi & cá nhân • Hệ thống & liên tục.",
-      "★ Trọng tâm Cô Dặn • 6 Nguyên tắc HĐGD (tr. 78–83)"
+      "Ghi nhớ hai dấu hiệu nhận diện rất sâu của Nguyên tắc 5 và Nguyên tắc 6: <strong>Nguyên tắc phù hợp đặc điểm lứa tuổi &amp; cá nhân</strong> (quy tắc đầu tiên khi HS sai phạm là <em>bình tĩnh tìm hiểu nguyên nhân</em>); <strong>Nguyên tắc đảm bảo tính hệ thống và tính liên tục</strong> (thiết kế theo <em>vòng xoáy ốc đồng tâm</em>, liên tục thời gian – nhất quán không gian).",
+      "Tìm hiểu nguyên nhân đằng sau sai phạm = NT Phù hợp lứa tuổi & cá nhân • Đồng tâm, vòng xoáy ốc, nhất quán = NT Hệ thống & liên tục.",
+      "Phòng thi thử • Chương 3"
     ],
     [
       "tk-056", 3, "3.4", "hard", 1,
-      "Khi đối chiếu nội dung Kế hoạch giáo dục và thời lượng phân bổ cho <strong>Hoạt động trải nghiệm / Hoạt động trải nghiệm, hướng nghiệp</strong> giữa các cấp học phổ thông trong Chương trình GDPT 2018 (tr. 87–89 & 149), phát biểu nào sau đây là <strong>ĐÚNG</strong>?",
+      "Đối chiếu Kế hoạch giáo dục của ba cấp Tiểu học, THCS và THPT trong Chương trình GDPT năm 2018 (đã cập nhật Thông tư 13/2022/TT-BGDĐT), nhận định nào dưới đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Mặc dù định mức đều là 105 tiết/năm học ở mọi khối lớp, nhưng tỷ lệ thời lượng so với tổng số tiết chương trình từng cấp cũng như tỷ lệ phân bổ giữa 4 mạch nội dung ở các cấp Tiểu học, THCS và THPT là KHÔNG giống nhau.",
-        "Tỷ lệ % phân bổ thời lượng giữa 4 mạch nội dung của Hoạt động trải nghiệm ở Tiểu học, THCS và THPT là hoàn toàn giống hệt nhau (25% cho mỗi mạch).",
-        "Cấp Tiểu học dành tỷ lệ thời lượng lớn nhất cho mạch Hoạt động hướng nghiệp (60%), còn cấp THPT chỉ dành 10% cho mạch này.",
-        "Ở cấp THCS và THPT không tổ chức Hoạt động trải nghiệm, hướng nghiệp mà chỉ tổ chức ở cấp Tiểu học."
+        "Mọi khối lớp đều có 105 tiết/năm cho hoạt động trải nghiệm, nhưng tỷ lệ thời lượng so với tổng tiết cả năm và tỷ trọng 4 mạch ở các cấp học là không giống nhau.",
+        "Tổng số tiết thực học trong 35 tuần của cấp THPT (997 tiết/năm) cao hơn cấp THCS (1015–1032 tiết/năm) và tỷ lệ thời lượng các mạch Hoạt động trải nghiệm ở ba cấp học được phân chia đồng đều như nhau.",
+        "Ở cấp Tiểu học, Hoạt động trải nghiệm, hướng nghiệp chiếm 105 tiết/năm và Nội dung giáo dục của địa phương được tách riêng thành một hoạt động độc lập 35 tiết/năm như ở THCS và THPT.",
+        "Ở cấp THPT hiện hành, học sinh học 05 môn học bắt buộc, chọn 05 môn lựa chọn trong 09 môn học và môn Lịch sử nằm trong nhóm các môn học lựa chọn."
       ],
       0,
       [
-        "Chính xác (★ Câu bẫy Đúng/Không đúng cô Kiều cảnh báo [00:27:49]): Tỷ lệ thời lượng HĐTN ở các cấp học là KHÔNG GIỐNG NHAU! Cụ thể: tỷ trọng 4 mạch thay đổi mạnh theo lứa tuổi (TH: 60–20–10–10%; THCS: 40–25–15–20%; THPT: 30–25–15–30%), và tỷ lệ 105 tiết trên tổng tiết cả năm của lớp 1 (875t), lớp 6 (1015t), lớp 10 (997t) cũng khác nhau!",
-        "Sai hoàn toàn: 4 mạch không bao giờ chia đều 25% và không giống nhau giữa 3 cấp học.",
-        "Sai vì đảo ngược Tiểu học và THPT: Tiểu học dành 60% cho Hướng vào bản thân và chỉ 10% cho Hướng nghiệp (THPT mới nâng Hướng nghiệp lên 30%).",
-        "Sai: HĐTN (Tiểu học) và HĐTN, hướng nghiệp (THCS, THPT) là hoạt động giáo dục bắt buộc xuyên suốt từ lớp 1 đến lớp 12."
+        "Chính xác: Mọi khối lớp đều học 105 tiết/năm, nhưng tổng tiết cả năm khác nhau (Tiểu học 875/980/1050t; THCS 1015/1032t; THPT 997t) nên tỷ lệ % trên tổng chương trình khác nhau, và tỷ trọng 4 mạch cũng hoàn toàn khác nhau giữa 3 cấp (60/20/10/10 ≠ 40/25/15/20 ≠ 30/25/15/30)!",
+        "Sai cả 2 vế: 997 tiết (THPT) thấp hơn 1015–1032 tiết (THCS), và tỷ lệ thời lượng các mạch HĐTN ở 3 cấp không hề đồng đều.",
+        "Bẫy rất sâu ở cấp Tiểu học! Ở Tiểu học tên chính xác chỉ là 'Hoạt động trải nghiệm' (không có ', hướng nghiệp') và Nội dung GD địa phương được TÍCH HỢP trong HĐTN chứ không tách riêng 35 tiết như THCS/THPT!",
+        "Sai theo Thông tư 13/2022/TT-BGDĐT: THPT hiện nay có 06 môn bắt buộc (Lịch sử 52 tiết là môn BẮT BUỘC!) và chọn 04 trong 09 môn lựa chọn."
       ],
-      "<strong>Lưu ý chống bẫy cô Kiều dặn kỹ:</strong> Đề rất dễ ra câu hỏi chọn Đúng / Không đúng về bảng thời lượng HĐTN giữa các cấp học. Hãy nhớ chắc: <strong>tỷ lệ phân bổ thời lượng HĐTN ở các cấp học là KHÔNG giống nhau</strong> (Tiểu học <code>60/20/10/10</code> ≠ THCS <code>40/25/15/20</code> ≠ THPT <code>30/25/15/30</code>).",
-      "★ Mẹo cô dặn: Gặp câu nói 'Tỷ lệ thời lượng HĐTN giữa các cấp học là giống nhau' → Kết luận ngay là SAI (KHÔNG GIỐNG NHAU)!",
-      "★ Trọng tâm Cô Dặn • Bẫy bảng tỷ lệ HĐTN các cấp (tr. 87–89 & 149)"
+      "Tổng hợp các bẫy số liệu và tên gọi hay ra nhất của Kế hoạch GDPT 2018:<br/>• Tỷ lệ thời lượng HĐTN giữa 3 cấp học là <strong>KHÔNG giống nhau</strong>.<br/>• Tiểu học gọi là <em>Hoạt động trải nghiệm</em> (tích hợp GD địa phương); THCS &amp; THPT gọi là <em>Hoạt động trải nghiệm, hướng nghiệp</em> (105t) + <em>GD địa phương</em> (35t riêng).<br/>• THPT (TT 13/2022): <strong>997 tiết/năm</strong> = <strong>6 môn bắt buộc (có Lịch sử 52t)</strong> + chọn <strong>4/9 môn lựa chọn</strong> + 3 cụm chuyên đề (105t) + HĐTN-HN + GDĐP.",
+      "Tỷ lệ HĐTN các cấp = KHÔNG giống nhau • Tiểu học không có ', hướng nghiệp' & tích hợp GDĐP • THPT = 6 BB (có Sử) + 4/9 lựa chọn = 997t.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-057", 3, "3.4", "medium", 2,
-      "Nhận định nào dưới đây là <strong>KHÔNG ĐÚNG</strong> khi nói về nội dung hoạt động giáo dục và Hoạt động trải nghiệm trong Chương trình GDPT 2018 (tr. 86–90 & 148–149)?",
+      "tk-057", 3, "3.4", "hard", 2,
+      "Xét hệ thống mục tiêu <strong>5 Phẩm chất chủ yếu – 3 Năng lực chung – 7 Năng lực đặc thù</strong> và nội dung Kế hoạch giáo dục phổ thông năm 2018, phát biểu nào sau đây là <strong>KHÔNG ĐÚNG</strong>?",
       [
-        "Tỷ lệ phần trăm thời lượng các mạch nội dung của Hoạt động trải nghiệm được giữ cố định, giống hệt nhau ở cả ba cấp Tiểu học, THCS và THPT.",
-        "Ở cấp Tiểu học hoạt động bắt buộc này mang tên là Hoạt động trải nghiệm; ở cấp THCS và THPT mang tên là Hoạt động trải nghiệm, hướng nghiệp.",
-        "Chương trình GDPT 2018 hướng tới hình thành và phát triển ở học sinh 5 phẩm chất chủ yếu và 10 năng lực cốt lõi (3 năng lực chung, 7 năng lực đặc thù).",
-        "Tỷ trọng mạch Hoạt động hướng vào bản thân giảm dần từ Tiểu học (60%) xuống THCS (40%) và THPT (30%), trong khi mạch Hướng nghiệp tăng dần từ 10% lên 20% và 30%."
+        "Ba năng lực chung gồm: Tự chủ và tự học; Làm việc nhóm và ứng xử; Giải quyết vấn đề và sáng tạo.",
+        "Năm phẩm chất chủ yếu cần hình thành ở học sinh phổ thông gồm: Yêu nước, Nhân ái, Chăm chỉ, Trung thực và Trách nhiệm.",
+        "Bảy năng lực đặc thù gồm: Ngôn ngữ, Tính toán, Khoa học, Công nghệ, Tin học, Thẩm mĩ và Thể chất.",
+        "Tỷ trọng phân bổ thời lượng giữa bốn mạch nội dung của Hoạt động trải nghiệm không giữ nguyên mà biến đổi khác nhau qua ba cấp Tiểu học, THCS và THPT."
       ],
       0,
       [
-        "Chính xác (đây là nhận định KHÔNG ĐÚNG cần tìm): Như giảng viên lưu ý, tỷ lệ thời lượng các mạch HĐTN ở 3 cấp học là KHÔNG giống nhau, biến thiên phù hợp đặc điểm tâm – sinh lí và yêu cầu phân luồng từng cấp.",
-        "Nhận định này ĐÚNG theo CT GDPT 2018.",
-        "Nhận định này ĐÚNG theo Thông tư 32/2018/TT-BGDĐT (công thức 5 – 3 – 7).",
-        "Nhận định này ĐÚNG tuyệt đối theo Bảng 5.1 trang 149 giáo trình."
+        "Chính xác (đây là phát biểu KHÔNG ĐÚNG cần chọn): Bẫy tráo chữ siêu tinh vi! Tên chuẩn của năng lực chung thứ hai theo TT 32/2018 là 'Giao tiếp và hợp tác', tuyệt đối KHÔNG phải 'Làm việc nhóm và ứng xử'!",
+        "Phát biểu này ĐÚNG nguyên văn 5 phẩm chất chủ yếu (Yêu – Nhân – Chăm – Trung – Trách).",
+        "Phát biểu này ĐÚNG nguyên văn đủ 7 năng lực đặc thù của CT GDPT 2018.",
+        "Phát biểu này ĐÚNG: tỷ trọng 4 mạch thay đổi mạnh giữa Tiểu học (60/20/10/10), THCS (40/25/15/20) và THPT (30/25/15/30)."
       ],
-      "Khi gặp câu hỏi phủ định <em>“Nhận định nào KHÔNG ĐÚNG?”</em> về bảng thời lượng HĐTN, cần loại ngay phương án cho rằng tỷ lệ thời lượng ở các cấp học là cố định hay giống hệt nhau.",
-      "Đọc kỹ chữ KHÔNG ĐÚNG! Tỷ lệ HĐTN ở Tiểu học, THCS, THPT biến thiên khác nhau chứ không cố định.",
-      "★ Trọng tâm Cô Dặn • Bẫy Đúng/Không đúng (tr. 87–89 & 149)"
+      "Công thức <strong>5 – 3 – 7</strong> đòi hỏi thuộc chính xác từng từ khóa nguyên văn: 03 năng lực chung là <em>Tự chủ và tự học</em>; <strong>Giao tiếp và hợp tác</strong> (rất hay bị đổi thành <em>làm việc nhóm</em> hay <em>ứng xử</em>); <em>Giải quyết vấn đề và sáng tạo</em>.",
+      "Bắt lỗi 1 chữ trong công thức 5–3–7: Năng lực chung số 2 là GIAO TIẾP VÀ HỢP TÁC (≠ làm việc nhóm!).",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-058", 3, "3.4", "easy", 1,
-      "Theo cách phân loại các phương pháp giáo dục ở trường phổ thông trong giáo trình (Mục 3.3.3, tr. 92–103), <strong>Nhóm phương pháp sử dụng ngôn ngữ</strong> bao gồm những phương pháp cụ thể nào?",
+      "tk-058", 3, "3.4", "hard", 1,
+      "Trong phân loại ba nhóm phương pháp giáo dục ở trường phổ thông, những phương pháp nào sau đây cùng thuộc <strong>Nhóm phương pháp sử dụng ngôn ngữ</strong>?",
       [
         "Phương pháp thuyết trình – giảng giải và Phương pháp đàm thoại.",
-        "Phương pháp giải quyết vấn đề, Phương pháp thực hành và Phương pháp tổ chức dự án.",
-        "Phương pháp thi đua, Phương pháp khen thưởng và Phương pháp trách phạt.",
-        "Phương pháp lao động công ích và Phương pháp cắm trại thực địa."
+        "Phương pháp thuyết trình – giảng giải, Phương pháp đàm thoại và Phương pháp hợp tác trong nhóm.",
+        "Phương pháp đàm thoại, Phương pháp giải quyết vấn đề và Phương pháp đóng vai.",
+        "Phương pháp thuyết trình – giảng giải, Phương pháp nêu gương và Phương pháp khen thưởng."
       ],
       0,
       [
-        "Chính xác (Ví dụ mẫu cô Kiều nêu trực tiếp [00:28:58]): Nhóm 1 — Nhóm phương pháp sử dụng ngôn ngữ (tác động chủ yếu vào ý thức, nhận thức đạo đức qua lời nói/đối thoại) gồm Thuyết trình – giảng giải và Đàm thoại!",
-        "Đây là các phương pháp thuộc Nhóm 2: Nhóm phương pháp khám phá, thực hành, trải nghiệm (tr. 94–100).",
-        "Đây là các phương pháp thuộc Nhóm 3: Nhóm phương pháp kích thích và điều chỉnh hành vi hoạt động (tr. 101–103).",
-        "Đây là các hình thức cụ thể thuộc Hoạt động trải nghiệm ở Chương 5 (Cống hiến & Khám phá)."
+        "Chính xác: Trong hệ thống 3 nhóm phương pháp giáo dục ở Chương 3, Nhóm 1 (Các phương pháp sử dụng ngôn ngữ) chỉ gồm đúng 02 phương pháp: Thuyết trình – giảng giải và Đàm thoại (trong đó Đàm thoại đặc biệt mạnh về rèn tư duy phản biện).",
+        "Bẫy gài thêm 1 phương pháp sai nhóm: 'Hợp tác trong nhóm' thuộc Nhóm 2 (Khám phá, thực hành, trải nghiệm), không thuộc Nhóm sử dụng ngôn ngữ!",
+        "Sai: 'Giải quyết vấn đề' thuộc Nhóm 2 (Khám phá, thực hành, trải nghiệm).",
+        "Sai: 'Khen thưởng' thuộc Nhóm 3 (Kích thích và điều chỉnh hành vi)."
       ],
-      "<strong>Sơ đồ 3 Nhóm phương pháp giáo dục ở Chương 3 cô Kiều dặn bắt buộc thuộc (tr. 92–103):</strong><br/>1. <strong>Nhóm PP sử dụng ngôn ngữ:</strong> <em>Thuyết trình – giảng giải; Đàm thoại</em>.<br/>2. <strong>Nhóm PP khám phá, thực hành, trải nghiệm:</strong> <em>Giải quyết vấn đề; Thực hành (luyện tập/rèn luyện); Hợp tác trong nhóm; Tổ chức dự án</em>.<br/>3. <strong>Nhóm PP kích thích và điều chỉnh hành vi:</strong> <em>Thi đua; Khen thưởng; Trách phạt</em>.",
-      "★ Sơ đồ 3 nhóm PPGD cô dặn: Ngôn ngữ = [Thuyết trình – giảng giải + Đàm thoại].",
-      "★ Trọng tâm Cô Dặn • Phân loại 3 Nhóm PPGD (tr. 92–94)"
+      "Phân ranh chính xác <strong>03 nhóm phương pháp giáo dục</strong>:<br/>1. <strong>Nhóm PP sử dụng ngôn ngữ:</strong> <em>Thuyết trình – giảng giải; Đàm thoại</em>.<br/>2. <strong>Nhóm PP khám phá, thực hành, trải nghiệm:</strong> <em>Giải quyết vấn đề; Thực hành (rèn luyện); Hợp tác trong nhóm; Tổ chức dự án</em>.<br/>3. <strong>Nhóm PP kích thích và điều chỉnh hành vi:</strong> <em>Thi đua; Khen thưởng; Trách phạt</em>.",
+      "Nhóm 1 (Ngôn ngữ) chỉ có 2 PP: Thuyết trình – giảng giải & Đàm thoại. Thấy Hợp tác nhóm / GQVĐ / Khen thưởng là loại ngay!",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-059", 3, "3.4", "medium", 2,
-      "Trong hệ thống các phương pháp giáo dục ở Chương 3 giáo trình (tr. 94–100), phương pháp <strong>Hợp tác trong nhóm</strong> và phương pháp <strong>Giải quyết vấn đề</strong> được xếp vào nhóm phương pháp giáo dục nào?",
+      "tk-059", 3, "3.4", "hard", 2,
+      "Xét các phương pháp thuộc <strong>Nhóm phương pháp khám phá, thực hành, trải nghiệm</strong> ở trường phổ thông, tổ hợp khẳng định nào sau đây là <strong>HOÀN TOÀN CHÍNH XÁC</strong>?",
       [
-        "Nhóm phương pháp khám phá, thực hành, trải nghiệm (hình thành kinh nghiệm hành vi và năng lực hoạt động).",
-        "Nhóm phương pháp sử dụng ngôn ngữ.",
-        "Nhóm phương pháp kích thích và điều chỉnh hành vi.",
-        "Nhóm phương pháp kiểm tra trắc nghiệm khách quan."
+        "Gồm Giải quyết vấn đề (4 bước), Thực hành – rèn luyện, Hợp tác trong nhóm (3 bước) và Tổ chức dự án (3 định hướng: thực tiễn, học sinh, sản phẩm).",
+        "Nhóm này gồm Đàm thoại (3 bước), Giải quyết vấn đề (4 bước), Thực hành – rèn luyện và Thi đua (với 3 định hướng: thực tiễn, học sinh, sản phẩm).",
+        "Nhóm này gồm Giải quyết vấn đề (3 bước), Hợp tác trong nhóm (4 bước), Tổ chức dự án (3 định hướng: lí thuyết, giáo viên, điểm số) và Khen thưởng.",
+        "Nhóm này gồm Thuyết trình – giảng giải, Hợp tác trong nhóm (3 bước), Thực hành – rèn luyện và Trách phạt nhằm củng cố thói quen hành vi."
       ],
       0,
       [
-        "Chính xác: Giải quyết vấn đề, Thực hành, Hợp tác trong nhóm và Tổ chức dự án đều đặt học sinh vào tình huống hành động thực tiễn để hình thành hành vi, thói quen, kĩ năng → thuộc Nhóm phương pháp khám phá, thực hành, trải nghiệm.",
-        "Sai: Nhóm sử dụng ngôn ngữ chỉ gồm Thuyết trình – giảng giải và Đàm thoại.",
-        "Sai: Nhóm kích thích và điều chỉnh hành vi gồm Thi đua, Khen thưởng và Trách phạt.",
-        "Sai: Kiểm tra trắc nghiệm là phương pháp đánh giá, không phải nhóm phương pháp giáo dục hành vi."
+        "Chính xác: Hội tụ trọn vẹn 4 phương pháp cùng thông số quy trình chuẩn của Nhóm 2: Giải quyết vấn đề (4 bước: Nhận biết vấn đề → Lập kế hoạch → Tổ chức thực hiện → Kiểm tra đánh giá), Thực hành – rèn luyện, Hợp tác trong nhóm (3 bước), và Tổ chức dự án (3 định hướng: Thực tiễn – Học sinh – Sản phẩm).",
+        "Sai vì gài 'Đàm thoại' (Nhóm 1) và 'Thi đua' (Nhóm 3) vào Nhóm 2.",
+        "Sai cả số bước của GQVĐ/Hợp tác nhóm, sai 3 định hướng của Dự án và gài nhầm 'Khen thưởng' (Nhóm 3).",
+        "Sai vì gài 'Thuyết trình – giảng giải' (Nhóm 1) và 'Trách phạt' (Nhóm 3) vào Nhóm 2."
       ],
-      "Đề thi dạng 5 cô Kiều dặn sẽ <strong>cho tên 1–2 phương pháp bất kỳ rồi hỏi thuộc nhóm nào</strong>. Hãy nhớ trọn bộ 4 phương pháp của <strong>Nhóm khám phá, thực hành, trải nghiệm</strong> (tr. 94–100): <em>Giải quyết vấn đề • Thực hành (rèn luyện) • Hợp tác trong nhóm • Tổ chức dự án</em>.",
-      "Giải quyết vấn đề + Thực hành + Hợp tác nhóm + Dự án → Nhóm KHÁM PHÁ, THỰC HÀNH, TRẢI NGHIỆM.",
-      "★ Trọng tâm Cô Dặn • Phân loại 3 Nhóm PPGD (tr. 94–100)"
+      "Ghi nhớ chính xác thông số chi tiết của <strong>Nhóm 2 (Khám phá, thực hành, trải nghiệm)</strong>: <em>Giải quyết vấn đề</em> (<strong>4 bước</strong>) • <em>Thực hành – rèn luyện</em> (5 yêu cầu tập thói quen) • <em>Hợp tác trong nhóm</em> (<strong>3 bước</strong>) • <em>Tổ chức dự án</em> (<strong>3 định hướng: Thực tiễn – Học sinh – Sản phẩm</strong>).",
+      "Nhóm 2: GQVĐ (4B) + Thực hành + Hợp tác nhóm (3B) + Tổ chức dự án (3 định hướng: Thực tiễn – Học sinh – Sản phẩm).",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-060", 3, "3.4", "medium", 2,
-      "Phương pháp <strong>Thi đua, Khen thưởng và Trách phạt</strong> thuộc nhóm phương pháp giáo dục nào ở Chương 3 (tr. 101–103), và yêu cầu sư phạm bắt buộc khi vận dụng phương pháp <strong>Trách phạt</strong> là gì?",
+      "tk-060", 3, "3.4", "hard", 2,
+      "Cho các nhận định về <strong>Nhóm phương pháp kích thích và điều chỉnh hành vi</strong> (Thi đua, Khen thưởng, Trách phạt):<br/>(1) Thi đua tạo động lực vươn lên và tương trợ nhau cùng tiến bộ nếu được tổ chức công khai, công bằng, tránh bệnh thành tích.<br/>(2) Khen thưởng cần ưu tiên khuyến khích ngay cả sự nỗ lực tiến bộ từng bước của học sinh yếu hoặc học sinh cá biệt.<br/>(3) Khi không xác định được đích danh học sinh vi phạm trong lớp, giáo viên có thể trách phạt chung cả tập thể để đề cao tính liên đới.<br/>(4) Mọi hình thức trách phạt đều phải tôn trọng nhân phẩm, thân thể học sinh và có sự đồng tình của dư luận tập thể lành mạnh.<br/>Tổ hợp những nhận định <strong>CHÍNH XÁC</strong> là:",
       [
-        "Thuộc Nhóm phương pháp kích thích và điều chỉnh hành vi; khi trách phạt phải khách quan, công bằng, được dư luận tập thể đồng tình, tuyệt đối không xúc phạm nhân phẩm/thân thể học sinh và không trách phạt cả tập thể.",
-        "Thuộc Nhóm phương pháp sử dụng ngôn ngữ; khi trách phạt cần phê bình gay gắt công khai trên loa phát thanh toàn trường để làm gương.",
-        "Thuộc Nhóm phương pháp khám phá, thực hành; giáo viên nên lạm dụng trách phạt thường xuyên mỗi ngày để giữ trật tự lớp học.",
-        "Thuộc Nhóm phương pháp nghiên cứu khoa học; khi một cá nhân vi phạm thì phạt điểm thi đua và phạt lao động toàn bộ lớp."
+        "(1), (2) và (4).",
+        "(1), (2), (3) và (4).",
+        "(1) và (4).",
+        "(2), (3) và (4)."
       ],
       0,
       [
-        "Chính xác: Thi đua – Khen thưởng – Trách phạt hợp thành Nhóm phương pháp kích thích và điều chỉnh hành vi (tr. 101–103); trách phạt chỉ là biện pháp hạn chế sai lệch, phải đảm bảo tôn trọng nhân cách, không đòn roi/sỉ nhục và không phạt lây cả tập thể.",
-        "Sai cả nhóm phương pháp lẫn cách làm (bêu riếu làm tổn thương nghiêm trọng danh dự, tâm lí học sinh).",
-        "Sai nhóm phương pháp; lạm dụng trách phạt gây tâm lí chai lì, chống đối tiêu cực.",
-        "Sai hoàn toàn nhóm phương pháp và vi phạm nguyên tắc không trách phạt tập thể."
+        "Chính xác: (1), (2) và (4) phản ánh đúng các yêu cầu sư phạm của Thi đua, Khen thưởng và Trách phạt; riêng (3) SAI nghiêm trọng nguyên tắc không trách phạt tập thể học sinh!",
+        "Sai vì chọn cả (3): lí luận A.X. Macarencô và nguyên tắc sư phạm nghiêm cấm trách phạt cả tập thể học sinh ngay cả khi chưa tìm ra cá nhân vi phạm.",
+        "Sai vì bỏ sót nhận định rất đúng (2): khen thưởng không chỉ dành cho HS giỏi đứng đầu mà đặc biệt cần ghi nhận sự nỗ lực tiến bộ của HS yếu/cá biệt.",
+        "Sai vì chọn nhầm (3) và bỏ sót (1)."
       ],
-      "<strong>Nhóm phương pháp kích thích và điều chỉnh hành vi</strong> (tr. 101–103) gồm <em>Thi đua, Khen thưởng</em> (kích thích mặt tích cực) và <em>Trách phạt</em> (ức chế, ngăn chặn hành vi sai trái để học sinh tự nhận lỗi và sửa chữa, tuân thủ nghiêm nguyên tắc nhân văn và không phạt tập thể).",
-      "Thi đua + Khen thưởng + Trách phạt = Nhóm KÍCH THÍCH & ĐIỀU CHỈNH HÀNH VI (Trách phạt: tôn trọng nhân phẩm, không phạt tập thể).",
-      "★ Trọng tâm Cô Dặn • Phân loại 3 Nhóm PPGD (tr. 101–103)"
+      "Nhóm 3 (<strong>Thi đua – Khen thưởng – Trách phạt</strong>) có hai lưu ý hay kiểm tra nhất: (1) <strong>Khen thưởng</strong> cần công bằng, kịp thời và chú trọng ghi nhận nỗ lực tiến bộ của học sinh chậm tiến; (2) <strong>Trách phạt</strong> tuyệt đối <strong>không xâm phạm thân thể/nhân phẩm</strong> và <strong>không trách phạt cả tập thể học sinh</strong>.",
+      "Nhóm 3 = Thi đua + Khen thưởng (ghi nhận cả tiến bộ của HS chậm tiến) + Trách phạt (KHÔNG phạt tập thể!).",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-061", 3, "3.4", "easy", 1,
-      "Theo giáo trình Giáo dục học (trang 104), việc <strong>đánh giá kết quả hoạt động giáo dục</strong> đối với học sinh ở trường phổ thông phải quán triệt những yêu cầu cơ bản nào?",
+      "tk-061", 3, "3.4", "hard", 1,
+      "Đối chiếu hệ thống văn bản pháp lí hiện hành về <strong>đánh giá học sinh phổ thông</strong> giữa cấp Tiểu học (Thông tư 27/2020/TT-BGDĐT) và cấp THCS, THPT (Thông tư 22/2021/TT-BGDĐT), cặp thông tin nào dưới đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Đảm bảo tính khách quan, toàn diện, công bằng, công khai, đúng các quy định hướng dẫn của Bộ Giáo dục và Đào tạo, lấy việc khích lệ sự tiến bộ của học sinh làm trọng tâm.",
-        "Đánh giá hoàn toàn cảm tính theo ấn tượng cá nhân của riêng giáo viên chủ nhiệm và giữ bí mật không cho học sinh, phụ huynh biết tiêu chí.",
-        "Chỉ căn cứ duy nhất vào điểm bài thi cuối kì của hai môn Toán và Ngữ văn để xếp loại kết quả rèn luyện đạo đức của học sinh.",
-        "Sử dụng kết quả đánh giá để phân loại, kì thị và loại bỏ những học sinh có cá tính hiếu động ra khỏi lớp học."
+        "Tiểu học: PC–NL xếp 3 mức (Tốt, Đạt, Cần cố gắng) và cuối năm xếp 4 mức hoàn thành — THCS/THPT: rèn luyện xếp 4 mức (Tốt, Khá, Đạt, Chưa đạt).",
+        "Tiểu học: đánh giá phẩm chất, năng lực theo 4 mức (Tốt, Khá, Đạt, Chưa đạt) và kết quả GD cuối năm theo 3 mức — THCS/THPT: đánh giá hạnh kiểm theo 4 mức (Tốt, Khá, Trung bình, Yếu).",
+        "Tiểu học: đánh giá định kì chủ yếu bằng điểm số thang 10 ở mọi môn học và hoạt động giáo dục — THCS/THPT: đánh giá kết quả rèn luyện theo 3 mức (Hoàn thành tốt, Hoàn thành, Chưa hoàn thành).",
+        "Cả ba cấp Tiểu học, THCS và THPT đều áp dụng thống nhất một hệ thống 04 mức xếp loại kết quả rèn luyện là Tốt, Khá, Đạt và Chưa đạt theo Thông tư 22/2021/TT-BGDĐT."
       ],
       0,
       [
-        "Chính xác (Cô nhắc trang 104 [00:30:05]): Đánh giá KQ HĐGD phải đảm bảo công bằng, công khai, khách quan, toàn diện và tuân thủ đúng các thông tư quy định hiện hành của Bộ GD&ĐT (TT 27/2020 ở Tiểu học, TT 22/2021 ở THCS & THPT).",
-        "Sai: Đánh giá cảm tính và thiếu minh bạch vi phạm nguyên tắc công bằng, công khai.",
-        "Sai: Không thể lấy điểm số bài thi văn hóa thay thế cho việc đánh giá quá trình rèn luyện phẩm chất, năng lực hoạt động giáo dục.",
-        "Sai: Đánh giá giáo dục mang tính nhân văn vì sự tiến bộ của người học chứ không phải để kì thị, loại trừ."
+        "Chính xác: TT 27/2020 (Tiểu học) đánh giá phẩm chất/năng lực theo 3 mức (Tốt – Đạt – Cần cố gắng) và tổng hợp KQGD cuối năm theo 4 mức (HT xuất sắc – HT tốt – HT – Chưa HT); TT 22/2021 (THCS & THPT) đánh giá kết quả rèn luyện theo 4 mức (Tốt – Khá – Đạt – Chưa đạt).",
+        "Sai ở cả hai cấp: Tiểu học không có mức 'Khá' cho phẩm chất/năng lực, và TT 22/2021 đã bỏ tên gọi 'Hạnh kiểm Trung bình, Yếu'.",
+        "Sai ở cả hai cấp: Tiểu học kết hợp nhận xét thường xuyên (không chấm điểm số mọi môn/HĐGD); 3 mức 'Hoàn thành tốt/Hoàn thành/Chưa hoàn thành' là xếp loại môn đánh giá bằng nhận xét ở Tiểu học, không phải KQ rèn luyện THCS/THPT.",
+        "Sai: TT 22/2021 chỉ áp dụng cho THCS và THPT, còn Tiểu học áp dụng riêng TT 27/2020."
       ],
-      "Theo <strong>trang 104 giáo trình</strong>, đánh giá kết quả hoạt động giáo dục cần kết hợp đánh giá quá trình với đánh giá tổng kết, phối hợp đa chủ thể (giáo viên – tự đánh giá của HS – tập thể lớp – gia đình), đảm bảo <strong>công bằng, công khai, khách quan và đúng quy định của Bộ GD&ĐT</strong>.",
-      "Đánh giá KQ HĐGD (tr. 104) = Công bằng + Công khai + Khách quan + Đúng quy định của Bộ GD&ĐT + Vì sự tiến bộ của HS.",
-      "★ Trọng tâm Cô Dặn • Đánh giá KQ HĐGD (tr. 104)"
+      "Ghi nhớ rạch ròi 2 Thông tư đánh giá học sinh đang có hiệu lực:<br/>• <strong>Tiểu học (TT 27/2020):</strong> Phẩm chất/năng lực (3 mức: <em>Tốt – Đạt – Cần cố gắng</em>); Môn/HĐ đánh giá nhận xét (<em>HT tốt – HT – Chưa HT</em>); KQGD cuối năm (<em>HT xuất sắc – HT tốt – HT – Chưa HT</em>).<br/>• <strong>THCS &amp; THPT (TT 22/2021):</strong> Kết quả học tập &amp; Kết quả rèn luyện (4 mức: <em>Tốt – Khá – Đạt – Chưa đạt</em>); môn/HĐ nhận xét gồm HĐTN-HN (2 mức: <em>Đạt – Chưa đạt</em>).",
+      "TT 27/2020 (TH): PC-NL = Tốt/Đạt/Cần cố gắng • TT 22/2021 (THCS, THPT): Rèn luyện = Tốt/Khá/Đạt/Chưa đạt.",
+      "Phòng thi thử • Chương 3"
     ],
     [
-      "tk-062", 3, "3.5", "medium", 2,
-      "Theo giáo trình Giáo dục học (trang 109–110), <strong>quy trình giải quyết tình huống giáo dục</strong> ở nhà trường phổ thông gồm <strong>05 bước</strong> theo đúng thứ tự nào sau đây?",
+      "tk-062", 3, "3.5", "hard", 2,
+      "Trong quy trình 05 bước giải quyết một tình huống giáo dục ở nhà trường phổ thông, thứ tự tiến hành nào dưới đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "(1) Phân tích dữ kiện đã cho và xác định dữ kiện quan trọng, chủ yếu → (2) Biểu đạt vấn đề cần giải quyết → (3) Nêu giả thuyết về các phương án giải quyết và lựa chọn phương án tối ưu → (4) Chứng minh giả thuyết → (5) Rút ra kết luận sư phạm.",
-        "(1) Đưa ra hình thức kỉ luật ngay lập tức → (2) Báo cáo Ban Giám hiệu → (3) Mời phụ huynh lên trường → (4) Phân tích dữ kiện tình huống → (5) Viết biên bản lưu hồ sơ.",
-        "(1) Rút ra kết luận sư phạm → (2) Phân tích dữ kiện → (3) Chứng minh giả thuyết → (4) Biểu đạt vấn đề → (5) Nêu giả thuyết phương án.",
-        "(1) Biểu đạt vấn đề → (2) Chứng minh giả thuyết → (3) Phân tích dữ kiện quan trọng → (4) Chọn phương án tối ưu → (5) Rút ra bài học."
+        "Phân tích các dữ kiện đã cho → Biểu đạt vấn đề cần giải quyết → Nêu giả thuyết các phương án và chọn phương án tối ưu → Chứng minh giả thuyết → Rút ra kết luận sư phạm.",
+        "Phân tích các dữ kiện đã cho → Nêu giả thuyết các phương án và chọn phương án tối ưu → Biểu đạt vấn đề cần giải quyết → Chứng minh giả thuyết → Rút ra kết luận sư phạm.",
+        "Phân tích các dữ kiện đã cho → Biểu đạt vấn đề cần giải quyết → Chứng minh giả thuyết bằng cơ sở tâm lí học → Nêu giả thuyết phương án tối ưu → Rút ra kết luận sư phạm.",
+        "Biểu đạt vấn đề cần giải quyết → Phân tích các dữ kiện đã cho → Nêu giả thuyết các phương án và chọn phương án tối ưu → Chứng minh giả thuyết → Rút ra kết luận sư phạm."
       ],
       0,
       [
-        "Chính xác (Quy trình 5 bước trang 109 cô Kiều nhấn mạnh [00:30:41]): Phân tích dữ kiện trọng tâm → Biểu đạt vấn đề → Nêu giả thuyết & chọn phương án tối ưu → Chứng minh giả thuyết (bằng cơ sở tâm lí – giáo dục học) → Rút ra kết luận sư phạm.",
-        "Sai: Xử phạt vội vàng trước khi phân tích dữ kiện và nguyên nhân là sai lầm nghiệp vụ nghiêm trọng.",
-        "Sai thứ tự hoàn toàn: Kết luận sư phạm luôn là bước cuối cùng (Bước 5), không thể đứng ở Bước 1.",
-        "Sai thứ tự: Phải phân tích dữ kiện (Bước 1) thì mới biểu đạt đúng vấn đề (Bước 2), và phải nêu/chọn giả thuyết (Bước 3) trước khi chứng minh giả thuyết (Bước 4)."
+        "Chính xác: Trình tự chuẩn 5 bước xử lí tình huống sư phạm: (1) Phân tích dữ kiện (xác định dữ kiện chủ yếu) → (2) Biểu đạt vấn đề → (3) Nêu giả thuyết & chọn phương án tối ưu → (4) Chứng minh giả thuyết (bằng nguyên tắc GD, tâm lí lứa tuổi, điều lệ) → (5) Rút ra kết luận sư phạm.",
+        "Bẫy đảo Bước 2 và Bước 3: phải biểu đạt chính xác vấn đề/mâu thuẫn sư phạm cốt lõi trước (B2) thì mới xây dựng đúng giả thuyết phương án giải quyết (B3)!",
+        "Bẫy đảo Bước 3 và Bước 4: phải nêu giả thuyết và lựa chọn phương án tối ưu (B3) thì mới có đối tượng để chứng minh tính đúng đắn (B4)!",
+        "Bẫy đảo Bước 1 và Bước 2: phải phân tích dữ kiện (B1) trước khi biểu đạt vấn đề (B2)."
       ],
-      "Thuộc lòng <strong>5 bước quy trình xử lí tình huống sư phạm (tr. 109–110)</strong>:<br/><strong>B1:</strong> Phân tích dữ kiện & xác định dữ kiện chủ yếu → <strong>B2:</strong> Biểu đạt vấn đề cần giải quyết → <strong>B3:</strong> Nêu các phương án giả thuyết & chọn phương án tối ưu → <strong>B4:</strong> Chứng minh giả thuyết → <strong>B5:</strong> Rút ra kết luận (bài học) sư phạm.",
-      "★ 5 bước xử lí tình huống (tr. 109): Phân tích dữ kiện → Biểu đạt vấn đề → Nêu giả thuyết & chọn tối ưu → Chứng minh → Kết luận sư phạm.",
-      "★ Trọng tâm Cô Dặn • 5 bước xử lí tình huống (tr. 109–110)"
+      "Cả 4 phương án đều dùng đúng thuật ngữ chuẩn, chỉ tráo đổi các bước liền kề! Hãy nhớ mạch lôgíc bất biến 5 bước: <strong>(1) Phân tích dữ kiện → (2) Biểu đạt vấn đề → (3) Nêu giả thuyết &amp; chọn tối ưu → (4) Chứng minh giả thuyết → (5) Kết luận sư phạm</strong>.",
+      "5 bước tình huống: Dữ kiện (1) → Vấn đề (2) → Giả thuyết & chọn tối ưu (3) → Chứng minh (4) → Kết luận (5).",
+      "Phòng thi thử • Chương 3"
     ],
 
     // =========================================================================
     // CHƯƠNG 4: CÔNG TÁC CHỦ NHIỆM LỚP (18 CÂU: tk-063 .. tk-080)
     // =========================================================================
     [
-      "tk-063", 4, "4.1", "easy", 1,
-      "Trong 04 chức năng cơ bản của giáo viên chủ nhiệm lớp ở trường phổ thông (tr. 114–116), chức năng <strong>cố vấn đối với hoạt động tự quản của tập thể học sinh</strong> đòi hỏi giáo viên chủ nhiệm phải hành động theo phương châm nào?",
+      "tk-063", 4, "4.1", "hard", 1,
+      "Trong bốn chức năng cơ bản của giáo viên chủ nhiệm lớp ở nhà trường phổ thông, cặp định danh nào sau đây xác định đúng <strong>chức năng đầu tiên</strong> và <strong>chức năng đặc trưng nghề nghiệp độc đáo nhất</strong> của người giáo viên chủ nhiệm?",
       [
-        "Định hướng, gợi mở, hướng dẫn và hỗ trợ để học sinh tự tổ chức, điều hành hoạt động của lớp — tuyệt đối không bao biện làm thay nhưng cũng không buông lỏng, khoán trắng.",
-        "Trực tiếp làm thay toàn bộ công việc của lớp trưởng, bí thư chi đoàn để tiết kiệm thời gian và tránh cho học sinh làm sai.",
-        "Giao phó hoàn toàn mọi hoạt động sinh hoạt lớp cho đội ngũ cán bộ lớp tự xoay xở mà không cần theo dõi hay góp ý.",
-        "Chỉ ra lệnh bằng mệnh lệnh hành chính áp đặt và cấm học sinh đề xuất ý tưởng riêng."
+        "Chức năng đầu tiên: Quản lí – giáo dục toàn diện học sinh một lớp — Chức năng đặc trưng nhất: Cố vấn cho hoạt động tự quản của tập thể học sinh.",
+        "Chức năng đầu tiên: Cố vấn cho hoạt động tự quản của tập thể học sinh — Chức năng đặc trưng nhất: Đại diện và làm cầu nối hai chiều trong nhà trường.",
+        "Chức năng đầu tiên: Đại diện và làm cầu nối giữa lớp với Ban Giám hiệu — Chức năng đặc trưng nhất: Phối hợp thống nhất các lực lượng giáo dục ngoài nhà trường.",
+        "Chức năng đầu tiên: Quản lí – giáo dục toàn diện học sinh một lớp — Chức năng đặc trưng nhất: Phối hợp thống nhất với Ban đại diện cha mẹ học sinh."
       ],
       0,
       [
-        "Chính xác (Ý cốt lõi cô Kiều dặn [00:30:54]): Bản chất của CỐ VẤN là 'không làm thay, chỉ hướng dẫn, định hướng cho HS tự quản' (đồng thời không khoán trắng bỏ mặc).",
-        "Sai: Làm thay biến học sinh thành người thừa hành thụ động, triệt tiêu năng lực tự quản của tập thể.",
-        "Sai: Khoán trắng bỏ mặc khi học sinh chưa đủ kinh nghiệm dễ dẫn đến tự phát, lệch hướng.",
-        "Sai: Độc đoán mệnh lệnh đối lập hoàn toàn với vai trò người cố vấn dân chủ, tôn trọng tính chủ thể của học sinh."
+        "Chính xác: Trong 4 chức năng GVCN, chức năng đầu tiên (nền tảng) là Quản lí – giáo dục toàn diện học sinh lớp chủ nhiệm; nét đặc trưng nghề nghiệp độc đáo nhất phân biệt GVCN với người quản lí hành chính đơn thuần là Cố vấn cho hoạt động tự quản của tập thể HS (không làm thay, không khoán trắng).",
+        "Sai vì tráo vị trí chức năng đầu tiên và chức năng đặc trưng nhất.",
+        "Sai: Cầu nối là chức năng thứ 3 và Phối hợp ngoài trường là chức năng thứ 4.",
+        "Sai ở vế sau: Phối hợp với gia đình/CMHS không phải chức năng đặc trưng nhất (mà là Cố vấn cho hoạt động tự quản của tập thể HS)."
       ],
-      "Bốn chức năng của GVCN (tr. 114–116) cần nắm chắc ý cơ bản từng chức năng:<br/>1. <strong>Quản lí – giáo dục toàn diện</strong> học sinh lớp chủ nhiệm;<br/>2. <strong>Cố vấn</strong> cho hoạt động tự quản của tập thể HS (<em>hướng dẫn, không làm thay!</em>);<br/>3. <strong>Cầu nối / đại diện</strong> (<em>quan hệ hai chiều</em>);<br/>4. <strong>Tổ chức phối hợp thống nhất</strong> các lực lượng giáo dục.",
-      "★ Từ khóa cô dặn: Chức năng CỐ VẤN của GVCN = Hướng dẫn, định hướng tự quản — KHÔNG LÀM THAY!",
-      "★ Trọng tâm Cô Dặn • 4 Chức năng GVCN (tr. 114–115)"
+      "Cần tách bạch rõ 4 chức năng của GVCN: (1) <strong>Quản lí – giáo dục toàn diện</strong> (<em>chức năng đầu tiên</em>); (2) <strong>Cố vấn cho hoạt động tự quản của tập thể HS</strong> (<em>chức năng đặc trưng nhất</em> — hướng dẫn phương pháp, không bao biện làm thay và không khoán trắng); (3) <strong>Cầu nối đại diện hai chiều</strong> trong nhà trường; (4) <strong>Phối hợp các lực lượng giáo dục</strong> ngoài nhà trường.",
+      "Chức năng ĐẦU TIÊN = Quản lí – GD toàn diện • Chức năng ĐẶC TRƯNG NHẤT = Cố vấn hoạt động tự quản (không làm thay, không khoán trắng).",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-064", 4, "4.1", "medium", 2,
-      "Vì sao trong công tác chủ nhiệm lớp (tr. 115–116), chức năng <strong>“cầu nối”</strong> (đại diện, liên kết) của giáo viên chủ nhiệm được giảng viên nhấn mạnh là thể hiện <strong>mối quan hệ hai chiều</strong>?",
+      "tk-064", 4, "4.1", "hard", 2,
+      "Theo Khoản 2 Điều 29 Điều lệ trường trung học (Thông tư 32/2020/TT-BGDĐT), trong các quyền hạn sau đây, quyền hạn nào thuộc về <strong>quyền hạn riêng của giáo viên chủ nhiệm</strong> được quy định <strong>CHÍNH XÁC</strong> nhất?",
       [
-        "Vì GVCN vừa truyền đạt chủ trương, kế hoạch, yêu cầu của Hiệu trưởng, các giáo viên bộ môn và gia đình tới tập thể học sinh; vừa đại diện bảo vệ quyền lợi chính đáng và phản ánh tâm tư, nguyện vọng, đề xuất của học sinh ngược trở lại nhà trường và gia đình.",
-        "Vì GVCN chỉ có nhiệm vụ truyền đạt một chiều các quyết định kỉ luật từ Ban Giám hiệu xuống học sinh và buộc học sinh chấp hành.",
-        "Vì GVCN chỉ kết nối giữa hai nhóm học sinh giỏi và học sinh yếu ở bên trong lớp học mà không liên hệ với các lực lượng bên ngoài lớp.",
-        "Vì GVCN chỉ làm trung gian thu các khoản đóng góp tài chính giữa nhà trường với phụ huynh học sinh."
+        "Cho cá nhân học sinh có lí do chính đáng nghỉ học không quá 03 ngày liên tục; được dự họp Hội đồng khen thưởng và Hội đồng kỉ luật liên quan lớp mình.",
+        "Được quyền cho phép cá nhân học sinh có lí do chính đáng nghỉ học không quá 05 ngày liên tục; được tự quyết định hình thức kỉ luật đình chỉ học tập có thời hạn đối với học sinh lớp mình.",
+        "Được quyền trực tiếp thu giữ và chi tiêu quỹ hoạt động của Ban đại diện cha mẹ học sinh lớp mà không cần thông qua cuộc họp thống nhất với phụ huynh.",
+        "Được quyền phê duyệt kế hoạch hoạt động giáo dục năm học của lớp chủ nhiệm và miễn hoàn toàn định mức tiết dạy bộ môn theo quy định hiện hành."
       ],
       0,
       [
-        "Chính xác (Ý cơ bản cô Kiều nhấn mạnh [00:30:54]): 'Cầu nối' không bao giờ là đường một chiều! Chiều xuôi là từ BGH/GVBM/Gia đình tới HS; chiều ngược lại là tiếng nói đại diện quyền lợi, tâm tư chính đáng của HS tới BGH/GVBM/Gia đình.",
-        "Sai vì biến GVCN thành kênh truyền mệnh lệnh hành chính một chiều, bỏ quên vai trò đại diện tiếng nói của học sinh.",
-        "Sai vì thu hẹp phạm vi cầu nối: GVCN là cầu nối giữa tập thể lớp với Hiệu trưởng, các tổ chức trong trường, tập thể GVBM và gia đình/xã hội.",
-        "Sai vì thu hẹp và làm lệch bản chất sư phạm toàn diện của chức năng cầu nối."
+        "Chính xác: Khoản 2 Điều 29 TT 32/2020 quy định 5 quyền riêng của GVCN, trong đó nổi bật là quyền cho phép cá nhân HS có lí do chính đáng nghỉ học không quá 03 ngày liên tục, dự giờ lớp mình, dự họp HĐ khen thưởng/kỉ luật liên quan HS lớp mình, dự bồi dưỡng chủ nhiệm và được giảm định mức giờ dạy (4 tiết/tuần).",
+        "Bẫy số ngày & thẩm quyền! GVCN chỉ được cho nghỉ KHÔNG QUÁ 03 NGÀY liên tục (không phải 5 ngày), và GVCN không có quyền tự quyết định đình chỉ học tập HS.",
+        "Sai pháp lí (TT 55/2011): GVCN không tự ý thu giữ hay chi tiêu quỹ Ban đại diện CMHS.",
+        "Sai cả 2 vế: Kế hoạch lớp chủ nhiệm phải trình HIỆU TRƯỞNG PHÊ DUYỆT, và GVCN chỉ được giảm định mức giờ dạy (4 tiết/tuần) chứ không miễn toàn bộ tiết dạy bộ môn."
       ],
-      "Chức năng <strong>cầu nối (hai chiều)</strong> đặt GVCN vào vị trí trung tâm kết nối thông tin và tình cảm sư phạm: giúp nhà trường, GVBM và cha mẹ hiểu đúng thực tế lớp học; đồng thời giúp học sinh hiểu, đồng thuận với yêu cầu giáo dục và được lắng nghe, bảo vệ quyền lợi hợp pháp.",
-      "★ Từ khóa cô dặn: Chức năng CẦU NỐI của GVCN = Mối quan hệ HAI CHIỀU (Nhà trường/GĐ ↔ Tập thể HS).",
-      "★ Trọng tâm Cô Dặn • 4 Chức năng GVCN (tr. 115–116)"
+      "Ghi nhớ 5 quyền riêng của GVCN trung học (Khoản 2 Điều 29 TT 32/2020) và 2 mốc pháp lí cực hay bẫy: (1) Cho cá nhân HS có lí do chính đáng nghỉ học <strong>không quá 03 ngày liên tục</strong>; (2) Kế hoạch công tác chủ nhiệm do GVCN xây dựng phải trình <strong>Hiệu trưởng phê duyệt</strong>; (3) Được <strong>dự họp Hội đồng khen thưởng và Hội đồng kỉ luật</strong> khi liên quan đến HS lớp mình (thể hiện chức năng cầu nối hai chiều bảo vệ quyền lợi chính đáng của HS).",
+      "Quyền riêng GVCN (TT 32/2020): Cho HS nghỉ ≤ 03 ngày liên tục • Dự họp HĐ khen thưởng/kỉ luật • Giảm 4 tiết/tuần • KH phải trình Hiệu trưởng duyệt!",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-065", 4, "4.2", "medium", 1,
-      "Trong nội dung thứ nhất của công tác chủ nhiệm — <strong>Tìm hiểu, nắm vững học sinh lớp chủ nhiệm</strong> (Mục 4.2.1, tr. 117–119) — giáo viên chủ nhiệm cần sử dụng phối hợp những phương pháp/cách thức cơ bản nào để nắm bắt toàn diện cả đặc điểm cá nhân, hoàn cảnh gia đình lẫn quan hệ tập thể của học sinh?",
+      "tk-065", 4, "4.2", "hard", 1,
+      "Khi thực hiện nội dung <strong>Tìm hiểu và phân loại học sinh lớp chủ nhiệm</strong>, cặp nhận định nào dưới đây là <strong>CHÍNH XÁC</strong> về thời điểm tiến hành và bộ hồ sơ cơ bản cần nghiên cứu?",
       [
-        "Nghiên cứu hồ sơ, học bạ, sổ liên lạc; quan sát thường xuyên trong học tập, sinh hoạt; trò chuyện – đàm thoại trực tiếp; điều tra bằng phiếu hỏi (ankét/trắc nghiệm xã hội học nhóm); phối hợp trao đổi với GV bộ môn, cán bộ lớp và thăm/gặp gỡ gia đình học sinh.",
-        "Chỉ xem điểm tổng kết năm học trước trong học bạ là đủ kết luận toàn bộ phẩm chất và hoàn cảnh sống hiện tại của học sinh.",
-        "Tự suy diễn chủ quan qua ấn tượng ngoại hình buổi đầu tiên hoặc chỉ nghe tin đồn một chiều từ một vài học sinh trong lớp.",
-        "Bí mật xâm phạm tin nhắn điện thoại cá nhân và nhật kí riêng tư của học sinh mà không được phép."
+        "Làm đầu tiên khi nhận lớp và thường xuyên cả năm; bộ hồ sơ cơ bản gồm sơ yếu lí lịch, học bạ và sổ liên lạc (không gồm đơn xin chuyển lớp).",
+        "Là công việc đầu tiên được hoàn thành dứt điểm trong hai tuần đầu năm học để chốt phân loại cố định; bộ hồ sơ cơ bản gồm sơ yếu lí lịch, học bạ, sổ liên lạc và đơn xin chuyển lớp.",
+        "Là công việc thực hiện định kì vào cuối mỗi học kì nhằm phục vụ xếp loại rèn luyện; bộ hồ sơ cơ bản gồm học bạ, sổ đầu bài, bảng tổng hợp điểm và biên bản họp hội đồng kỉ luật.",
+        "Là công việc đầu tiên thực hiện thường xuyên suốt năm học; phương pháp duy nhất bảo đảm tính khách quan tuyệt đối là nghiên cứu hồ sơ học bạ kết hợp phiếu khảo sát đầu năm."
       ],
       0,
       [
-        "Chính xác (Trả lời trọn vẹn câu hỏi cô dặn [00:31:53] 'Tìm hiểu cái gì, như thế nào, bằng cách nào'): Kết hợp đa dạng các phương pháp nghiên cứu tài liệu/hồ sơ, quan sát sư phạm, đàm thoại, phiếu trưng cầu và trao đổi đa chiều với GVBM – bạn bè – gia đình.",
-        "Sai: Hồ sơ, học bạ mới cung cấp thông tin quá khứ tĩnh, không phản ánh hết biến chuyển tâm lí và hoàn cảnh hiện tại.",
-        "Sai: Định kiến ngoại hình hoặc nghe tin đồn một chiều thiếu kiểm chứng dễ dẫn đến đánh giá oan sai.",
-        "Sai: Xâm phạm bí mật đời tư trái phép vi phạm pháp luật và đạo đức nhà giáo."
+        "Chính xác: Tìm hiểu HS là khâu mở đầu khi nhận lớp VÀ phải làm thường xuyên, liên tục cả năm vì tâm sinh lí HS luôn biến đổi; trong 5 cách tìm hiểu HS, bộ hồ sơ cơ bản để tìm hiểu toàn lớp gồm sơ yếu lí lịch, học bạ, sổ liên lạc/theo dõi (đơn xin chuyển lớp là văn bản cá biệt, bẫy kinh điển!).",
+        "Sai cả hai vế: không được chỉ làm một lần đầu năm rồi chốt cố định, và 'đơn xin chuyển lớp' không thuộc bộ hồ sơ cơ bản.",
+        "Sai thời điểm: tìm hiểu HS phải bắt đầu ngay từ khi mới nhận lớp (công việc đầu tiên) chứ không chờ đến cuối học kì.",
+        "Sai ở chữ 'phương pháp duy nhất': phải kết hợp đồng bộ cả 5 phương pháp (nghiên cứu hồ sơ, quan sát sư phạm, đàm thoại trò chuyện, nghiên cứu sản phẩm hoạt động và phiếu khảo sát/ankét)."
       ],
-      "Theo Mục 4.2.1 (tr. 117–119), <strong>tìm hiểu học sinh là khâu mở đầu và xuyên suốt</strong> cả năm học:<br/>• <em>Tìm hiểu cái gì:</em> Thể chất, tâm – sinh lí, năng lực & thái độ học tập, đạo đức, sở trường/ước mơ, hoàn cảnh gia đình và vị thế quan hệ bạn bè.<br/>• <em>Bằng cách nào:</em> Nghiên cứu hồ sơ + Quan sát hoạt động + Đàm thoại chân tình + Phiếu hỏi khảo sát + Trao đổi với GVBM, cán bộ lớp, phụ huynh.",
-      "Tìm hiểu HS (Mục 4.2.1): Hồ sơ + Quan sát + Đàm thoại + Phiếu khảo sát + Trao đổi GVBM & Gia đình.",
-      "★ Trọng tâm Cô Dặn • Công tác chủ nhiệm (tr. 117–119)"
+      "Ghi nhớ trọn bộ 3 chốt chặn chống bẫy của nội dung <strong>Tìm hiểu học sinh</strong>: (1) Thời điểm: <strong>đầu tiên khi nhận lớp + thường xuyên, liên tục cả năm</strong>; (2) <strong>5 phương pháp</strong>: Hồ sơ, Quan sát, Đàm thoại, Sản phẩm hoạt động, Phiếu hỏi; (3) Loại ngay <strong>“Đơn xin chuyển lớp”</strong> khỏi bộ hồ sơ cơ bản tìm hiểu toàn lớp!",
+      "Tìm hiểu HS = Đầu tiên + Thường xuyên cả năm • 5 phương pháp • Hồ sơ cơ bản KHÔNG gồm 'Đơn xin chuyển lớp'!",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-066", 4, "4.2", "easy", 1,
-      "Theo giáo trình Giáo dục học (Mục 4.2.2, tr. 119), <strong>ý nghĩa quan trọng nhất</strong> của việc xây dựng <strong>Kế hoạch giáo dục của giáo viên chủ nhiệm lớp</strong> là gì?",
+      "tk-066", 4, "4.2", "medium", 1,
+      "Trong công tác chủ nhiệm lớp, <strong>ý nghĩa quan trọng nhất</strong> của việc xây dựng bản <strong>Kế hoạch giáo dục của giáo viên chủ nhiệm</strong> là gì?",
       [
-        "Mang tính định hướng (vạch ra phương hướng, mục tiêu và lộ trình hành động thống nhất) cho toàn bộ hoạt động của giáo viên chủ nhiệm và tập thể học sinh, giúp chủ động triển khai công việc hiệu quả, tránh tự phát, chồng chéo.",
-        "Chỉ nhằm hoàn tất thủ tục hành chính đối phó để nộp cho Ban Giám hiệu kí duyệt vào đầu năm học.",
-        "Giúp giáo viên chủ nhiệm cố định cứng nhắc mọi hoạt động để suốt năm học không phải điều chỉnh bất kỳ nội dung nào.",
-        "Thay thế hoàn toàn cho kế hoạch năm học của nhà trường và kế hoạch giảng dạy của các giáo viên bộ môn."
+        "Mang tính định hướng cho toàn bộ hoạt động của cô và trò theo lộ trình thống nhất, giúp chủ động triển khai và có cơ sở điều chỉnh.",
+        "Tạo căn cứ pháp lí bắt buộc để giáo viên chủ nhiệm xử lí kỉ luật hành chính những học sinh không hoàn thành chỉ tiêu thi đua đề ra từ đầu năm học.",
+        "Cố định hóa toàn bộ lịch trình sinh hoạt của lớp trong 35 tuần học để giáo viên và cán bộ lớp không phải điều chỉnh hay thay đổi nội dung giữa chừng.",
+        "Giảm tải tối đa khối lượng phối hợp giữa giáo viên chủ nhiệm với giáo viên bộ môn và cha mẹ học sinh nhờ mọi công việc đã được phân bổ sẵn trên văn bản."
       ],
       0,
       [
-        "Chính xác (★ Từ khóa cô Kiều nhấn mạnh [00:32:07]): Ý nghĩa quan trọng hàng đầu của kế hoạch GVCN là MANG TÍNH ĐỊNH HƯỚNG cho hoạt động của cả cô và trò đi tới mục tiêu giáo dục đã định!",
-        "Sai: Làm kế hoạch hình thức đối phó sẽ không có giá trị chỉ đạo thực tiễn.",
-        "Sai: Kế hoạch có tính định hướng nhưng luôn có khâu kiểm tra, điều chỉnh linh hoạt sát tình hình thực tế lớp học.",
-        "Sai: Kế hoạch lớp chủ nhiệm là sự cụ thể hóa kế hoạch nhà trường vào điều kiện riêng của lớp chứ không thay thế kế hoạch nhà trường."
+        "Chính xác: Giá trị cốt lõi hàng đầu của kế hoạch giáo dục lớp chủ nhiệm là MANG TÍNH ĐỊNH HƯỚNG cho hoạt động đi lên của cô và trò, bảo đảm tính chủ động, đồng bộ và có căn cứ kiểm tra – điều chỉnh kịp thời.",
+        "Sai: Kế hoạch chủ nhiệm nhằm định hướng giáo dục, phát triển tập thể chứ không phải công cụ pháp lí để xử phạt hành chính.",
+        "Sai: Kế hoạch luôn mở khả năng điều chỉnh linh hoạt (Bước 6) trước những biến động thực tế của lớp học.",
+        "Sai: Ngược lại, bản kế hoạch giúp tăng cường sự phối hợp nhịp nhàng, rõ trách nhiệm hơn với GVBM và CMHS chứ không làm giảm sự phối hợp."
       ],
-      "Theo trang 119 giáo trình, bản kế hoạch giáo dục của lớp chủ nhiệm có <strong>ý nghĩa quan trọng nhất là mang tính định hướng</strong> cho mọi hoạt động giáo dục của cô và trò trong năm học/học kì/tháng/tuần, bảo đảm tính chủ động, thống nhất phối hợp và làm căn cứ để kiểm tra, đánh giá kết quả.",
-      "★ Đáp án cứng cô dặn (tr. 119): Ý nghĩa quan trọng nhất của Kế hoạch GVCN = MANG TÍNH ĐỊNH HƯỚNG cho hoạt động của cô và trò!",
-      "★ Trọng tâm Cô Dặn • Kế hoạch GD lớp chủ nhiệm (tr. 119)"
+      "Ý nghĩa hàng đầu của bản <strong>Kế hoạch giáo dục lớp chủ nhiệm</strong> là <strong>mang tính định hướng</strong> cho toàn bộ hoạt động giáo dục của giáo viên chủ nhiệm và tập thể học sinh, khắc phục tình trạng làm việc tự phát, bị động, chồng chéo.",
+      "Ý nghĩa quan trọng nhất của Kế hoạch GVCN = MANG TÍNH ĐỊNH HƯỚNG cho hoạt động của cô và trò.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-067", 4, "4.2", "medium", 2,
-      "Theo trang 119–120 giáo trình, khi xây dựng <strong>kế hoạch giáo dục của lớp chủ nhiệm</strong>, giáo viên chủ nhiệm cần dựa trên hệ thống những <strong>căn cứ cơ bản</strong> nào?",
+      "tk-067", 4, "4.2", "hard", 2,
+      "Khi xây dựng kế hoạch công tác chủ nhiệm lớp, giáo viên chủ nhiệm cần dựa trên hệ thống <strong>05 căn cứ cơ bản</strong>. Yếu tố nào dưới đây <strong>KHÔNG</strong> thuộc hệ thống 05 căn cứ xây dựng kế hoạch chủ nhiệm chuẩn?",
       [
-        "Mục tiêu cấp học, nhiệm vụ năm học và kế hoạch giáo dục của nhà trường (cùng kế hoạch Đoàn – Đội); đặc điểm tình hình thực tế của học sinh và tập thể lớp chủ nhiệm; điều kiện cơ sở vật chất của trường/lớp và đặc điểm gia đình, địa phương.",
-        "Chỉ dựa hoàn toàn vào bản kế hoạch cũ của lớp năm ngoái sao chép sang mà không cần khảo sát lớp mới nhận.",
-        "Chỉ dựa vào ý thích chủ quan của cá nhân giáo viên chủ nhiệm mà tách rời kế hoạch chung của nhà trường.",
-        "Chỉ căn cứ vào điều kiện kinh tế của Ban đại diện cha mẹ học sinh để tổ chức các chuyến tham quan giải trí."
+        "Kết quả bình xét danh hiệu thi đua và mức đóng góp quỹ khuyến học của Ban đại diện cha mẹ học sinh năm học trước.",
+        "Mục tiêu cấp học, nhiệm vụ năm học của ngành cùng kế hoạch giáo dục chung của nhà trường và tổ chức Đoàn – Đội.",
+        "Kết quả khảo sát, phân tích đặc điểm thực tế của tập thể lớp và từng cá nhân học sinh lớp chủ nhiệm.",
+        "Điều kiện cơ sở vật chất, nguồn lực của trường – lớp, đặc điểm địa phương cùng năng lực, kinh nghiệm của bản thân giáo viên chủ nhiệm."
       ],
       0,
       [
-        "Chính xác: Đối chiếu trang 119–120 giáo trình, kế hoạch lớp CN phải kết hợp hài hòa căn cứ pháp lí/chỉ đạo từ trên (mục tiêu cấp học, kế hoạch trường, chủ điểm Đoàn – Đội) với căn cứ thực tiễn từ dưới (đặc điểm HS lớp CN, CSVC, hoàn cảnh gia đình & địa phương).",
-        "Sai: Mỗi tập thể lớp có đặc điểm riêng nên sao chép kế hoạch cũ mà không phân tích tình hình lớp là phi sư phạm.",
-        "Sai: Tách rời kế hoạch chung của nhà trường sẽ gây lệch pha, xung đột tiến độ hoạt động toàn trường.",
-        "Sai: Phiến diện và lệch khỏi mục tiêu giáo dục toàn diện của nhà trường."
+        "Chính xác (đây là yếu tố KHÔNG thuộc 5 căn cứ chuẩn): Mức đóng góp quỹ của hội CMHS năm trước tuyệt đối không phải căn cứ thiết kế mục tiêu, nội dung kế hoạch giáo dục lớp chủ nhiệm!",
+        "Thuộc căn cứ (1) và (2): mục tiêu cấp học, nhiệm vụ năm học và kế hoạch chung của nhà trường, Đoàn – Đội.",
+        "Thuộc căn cứ (3): đặc điểm tình hình thực tế của tập thể và cá nhân học sinh lớp mình phụ trách.",
+        "Thuộc căn cứ (4) và (5): điều kiện CSVC/nguồn lực trường lớp, bối cảnh gia đình – địa phương và năng lực, kinh nghiệm của chính GVCN."
       ],
-      "Ghi nhớ <strong>3 nhóm căn cứ xây dựng kế hoạch chủ nhiệm (tr. 119–120)</strong>: (1) Định hướng mục tiêu cấp học & kế hoạch năm học của nhà trường, Đoàn – Đội; (2) Đặc điểm thực trạng toàn diện của lớp chủ nhiệm (thu được từ khâu tìm hiểu HS); (3) Nguồn lực, điều kiện CSVC trường lớp và bối cảnh gia đình, cộng đồng địa phương.",
-      "Căn cứ lập KH chủ nhiệm (tr. 119): Kế hoạch nhà trường/Đoàn Đội + Đặc điểm thực tế lớp CN + Điều kiện CSVC & địa phương.",
-      "★ Trọng tâm Cô Dặn • Căn cứ kế hoạch chủ nhiệm (tr. 119–120)"
+      "Năm căn cứ xây dựng kế hoạch chủ nhiệm lớp gồm: (1) Mục tiêu cấp học &amp; nhiệm vụ năm học; (2) Kế hoạch năm học của nhà trường &amp; Đoàn/Đội; (3) Kết quả khảo sát đặc điểm thực tế của HS và lớp chủ nhiệm; (4) Điều kiện CSVC, nguồn lực trường lớp &amp; bối cảnh địa phương; (5) Năng lực, kinh nghiệm của bản thân GVCN.",
+      "5 căn cứ lập KH chủ nhiệm: Mục tiêu/Nhiệm vụ năm học • Kế hoạch trường/Đoàn-Đội • Đặc điểm lớp CN • Điều kiện CSVC/địa phương • Năng lực bản thân GVCN.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-068", 4, "4.2", "easy", 1,
-      "Theo giáo trình Giáo dục học (trang 120 — mục giảng viên nhấn mạnh <em>“rất có khả năng ra thi”</em>), bản <strong>kế hoạch giáo dục của lớp chủ nhiệm</strong> cần đảm bảo <strong>03 yêu cầu cơ bản</strong> nào?",
+      "tk-068", 4, "4.2", "medium", 1,
+      "Một bản kế hoạch giáo dục của giáo viên chủ nhiệm lớp đạt chuẩn khoa học và khả thi cần bảo đảm <strong>03 yêu cầu (tính chất) cơ bản</strong> nào dưới đây?",
       [
-        "(1) Tính toàn diện; (2) Tính cụ thể (khả thi); (3) Tính trọng tâm.",
-        "(1) Tính hàn lâm; (2) Tính bất biến; (3) Tính khép kín.",
-        "(1) Tính đại khái; (2) Tính đồng loạt giữa mọi lớp; (3) Tính bảo mật nội bộ.",
-        "(1) Tính thương mại; (2) Tính hình thức hành chính; (3) Tính ngẫu hứng."
+        "Tính toàn diện, tính cụ thể và tính trọng tâm.",
+        "Tính toàn diện, tính khái quát và tính ổn định bất biến.",
+        "Tính cụ thể, tính đồng loạt giữa các lớp và tính độc lập.",
+        "Tính trọng tâm, tính ngắn hạn và tính bảo mật nội bộ."
       ],
       0,
       [
-        "Chính xác (★ Mục 3 yêu cầu cô Kiều đánh dấu ★ rất có khả năng ra [00:32:07]): Bản kế hoạch giáo dục của GVCN phải đảm bảo đúng 3 yêu cầu: (1) Tính toàn diện; (2) Tính cụ thể; (3) Tính trọng tâm!",
-        "Sai cả 3 tính chất: kế hoạch chủ nhiệm phải thiết thực, linh hoạt điều chỉnh và phối hợp mở.",
-        "Sai: Kế hoạch không được viết đại khái chung chung và không được rập khuôn đồng loạt giữa các lớp khác nhau.",
-        "Sai hoàn toàn với yêu cầu sư phạm."
+        "Chính xác: Ba yêu cầu cốt lõi của bản kế hoạch giáo dục lớp chủ nhiệm là: (1) Tính toàn diện (đủ mọi mặt nội dung & đối tượng HS); (2) Tính cụ thể (rõ mục tiêu, việc làm, thời gian, biện pháp, lực lượng phối hợp, kết quả); (3) Tính trọng tâm (xác định khâu đột phá ưu tiên theo từng giai đoạn và đặc điểm riêng của lớp).",
+        "Sai ở 'tính khái quát' (kế hoạch cần cụ thể chứ không chung chung) và 'ổn định bất biến' (kế hoạch cần linh hoạt điều chỉnh).",
+        "Sai ở 'đồng loạt giữa các lớp' (mỗi lớp có đặc điểm riêng) và 'tính độc lập' (phải bám sát kế hoạch trường và phối hợp nhiều lực lượng).",
+        "Sai: kế hoạch có cả tầm nhìn cả năm học và phải thảo luận công khai dân chủ trong lớp chứ không bảo mật nội bộ."
       ],
-      "<strong>★ Học thuộc lòng 3 yêu cầu của Kế hoạch giáo dục lớp chủ nhiệm (tr. 120):</strong><br/>1. <strong>Tính toàn diện:</strong> Đề cập đầy đủ mọi mặt giáo dục (đạo đức, học tập, lao động, thể chất, thẩm mĩ, HĐTN...) và hướng tới mọi đối tượng HS trong lớp.<br/>2. <strong>Tính cụ thể:</strong> Xác định rõ mục tiêu/yêu cầu, thời gian, nội dung công việc, biện pháp, lực lượng phối hợp và kết quả dự kiến.<br/>3. <strong>Tính trọng tâm:</strong> Tùy từng thời điểm (đầu năm, giữa kì, ôn thi...) và đặc điểm riêng của lớp để xác định mũi nhọn ưu tiên giải quyết dứt điểm.",
-      "★ 3 yêu cầu Kế hoạch GD lớp CN (rất dễ ra thi!): TOÀN DIỆN – CỤ THỂ – TRỌNG TÂM.",
-      "★ Trọng tâm Cô Dặn • 3 Yêu cầu kế hoạch GD (tr. 120)"
+      "Thuộc lòng bộ 3 yêu cầu bắt buộc của bản <strong>Kế hoạch giáo dục lớp chủ nhiệm</strong>: <strong>(1) Tính toàn diện</strong> • <strong>(2) Tính cụ thể (khả thi)</strong> • <strong>(3) Tính trọng tâm</strong>.",
+      "3 yêu cầu Kế hoạch GD lớp CN: TOÀN DIỆN – CỤ THỂ – TRỌNG TÂM.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-069", 4, "4.2", "medium", 2,
-      "Khi lập kế hoạch chủ nhiệm lớp 10A2 cho tháng 9 đầu năm học, bên cạnh việc bao quát đầy đủ các mặt hoạt động của lớp và ghi rõ mốc thời gian – người phụ trách – biện pháp từng tuần, thầy Quân xác định nhiệm vụ ưu tiên số một của tháng 9 là <em>“Ổn định tổ chức đội ngũ cán bộ lớp và rèn nền nếp chuyên cần, tự học đầu cấp”</em>. Việc xác định điểm nhấn ưu tiên phù hợp từng giai đoạn và đặc thù lớp như vậy thể hiện trực tiếp <strong>yêu cầu nào</strong> trong 3 yêu cầu của kế hoạch giáo dục (tr. 120)?",
+      "tk-069", 4, "4.2", "hard", 2,
+      "Khi rà soát bản kế hoạch chủ nhiệm tháng 10 của lớp 11A3, Tổ trưởng chuyên môn nhận xét: <em>“Bản kế hoạch đã bao quát đầy đủ các mặt đạo đức, học tập, thể chất, thẩm mĩ, hướng nghiệp; đồng thời phân rõ mốc tuần, người phụ trách và sản phẩm đầu ra cho từng hoạt động. Tuy nhiên, tất cả 12 đầu việc đều được đặt ngang hàng nhau, chưa làm rõ đâu là mũi nhọn ưu tiên cần giải quyết dứt điểm cho tình trạng đi học muộn và mất tập trung hiện nay của lớp”</em>. Bản kế hoạch trên đã bảo đảm và còn thiếu những yêu cầu nào?",
       [
-        "Tính trọng tâm.",
-        "Tính bất biến cứng nhắc.",
-        "Tính phiến diện một chiều.",
-        "Tính tự phát tình thế."
+        "Đã bảo đảm Tính toàn diện và Tính cụ thể; còn thiếu Tính trọng tâm.",
+        "Đã bảo đảm Tính toàn diện và Tính trọng tâm; còn thiếu Tính cụ thể.",
+        "Đã bảo đảm Tính cụ thể và Tính trọng tâm; còn thiếu Tính toàn diện.",
+        "Đã bảo đảm đủ cả ba yêu cầu nhưng thiếu khâu phê duyệt của Ban đại diện cha mẹ học sinh."
       ],
       0,
       [
-        "Chính xác: Bao quát đủ các mặt là 'Tính toàn diện'; rõ việc, rõ người, rõ thời gian, rõ biện pháp là 'Tính cụ thể'; còn biết chọn đúng điểm nhấn ưu tiên tùy từng thời điểm và từng lớp là 'Tính trọng tâm'!",
-        "Sai: Kế hoạch giáo dục không mang tính bất biến cứng nhắc.",
-        "Sai: Có trọng tâm trên nền toàn diện hoàn toàn khác với sự phiến diện bỏ bê các mặt khác.",
-        "Sai: Xác định trọng tâm chủ động ngay trong kế hoạch là làm việc khoa học chứ không phải tự phát tình thế."
+        "Chính xác: Đủ 5 mặt giáo dục → đạt Tính toàn diện; rõ mốc tuần, người phụ trách, sản phẩm đầu ra → đạt Tính cụ thể; dàn đều 12 việc ngang hàng không chỉ rõ mũi nhọn ưu tiên theo thực trạng lớp → thiếu Tính trọng tâm!",
+        "Sai: Bản kế hoạch đã rất cụ thể về thời gian, nhân sự, sản phẩm nhưng lại dàn trải thiếu mũi nhọn ưu tiên (thiếu Tính trọng tâm).",
+        "Sai: Đã bao quát đủ cả đạo đức, học tập, thể chất, thẩm mĩ, hướng nghiệp nên đã đạt Tính toàn diện.",
+        "Sai: Bản kế hoạch thiếu Tính trọng tâm và người phê duyệt kế hoạch lớp chủ nhiệm là Hiệu trưởng chứ không phải Ban đại diện CMHS."
       ],
-      "Phân biệt nhanh 3 yêu cầu của kế hoạch chủ nhiệm qua từ khóa tình huống:<br/>• Đủ mọi mặt nội dung giáo dục = <strong>Tính toàn diện</strong>;<br/>• Rõ việc – rõ thời gian – rõ biện pháp – rõ người phối hợp – rõ sản phẩm = <strong>Tính cụ thể</strong>;<br/>• Nhấn mạnh nhiệm vụ ưu tiên theo từng giai đoạn/đặc điểm lớp = <strong>Tính trọng tâm</strong>.",
-      "Đủ mọi mặt = Toàn diện • Rõ việc, rõ giờ, rõ người = Cụ thể • Chọn mũi nhọn ưu tiên theo thời điểm/lớp = Trọng tâm.",
-      "★ Trọng tâm Cô Dặn • Tình huống 3 yêu cầu kế hoạch GD (tr. 120)"
+      "Nhận diện sắc nét 3 yêu cầu kế hoạch chủ nhiệm qua tình huống thực tế: <strong>Tính toàn diện</strong> (đủ mọi mặt nội dung &amp; mọi đối tượng HS) • <strong>Tính cụ thể</strong> (rõ việc, rõ giờ, rõ người, rõ biện pháp, rõ kết quả) • <strong>Tính trọng tâm</strong> (có mũi nhọn ưu tiên sát thời điểm và đặc thù yếu/mạnh của lớp, không dàn trải ngang bằng).",
+      "Đủ các mặt = Toàn diện • Rõ tuần, rõ người, rõ sản phẩm = Cụ thể • Có mũi nhọn ưu tiên, không dàn trải = Trọng tâm.",
+      "Phòng thi thử • Chương 4"
     ],
     [
       "tk-070", 4, "4.2", "hard", 1,
-      "Theo giáo trình Giáo dục học (trang 120–122), hãy sắp xếp <strong>06 bước xây dựng kế hoạch giáo dục của lớp chủ nhiệm</strong> theo đúng trình tự khoa học!",
+      "Trong quy trình 06 bước xây dựng kế hoạch giáo dục của giáo viên chủ nhiệm lớp, trình tự sắp xếp nào sau đây là <strong>HOÀN TOÀN CHÍNH XÁC</strong>?",
       [
-        "(1) Phân tích, đánh giá tình hình, đặc điểm lớp học → (2) Xác định mục tiêu, chỉ tiêu cần đạt → (3) Xây dựng nội dung hoạt động giáo dục cụ thể → (4) Xây dựng các biện pháp, điều kiện thực hiện phù hợp → (5) Phân công lực lượng tham gia và thể hiện tiến độ thời gian thực hiện → (6) Định hướng kiểm tra, đánh giá và điều chỉnh việc thực hiện kế hoạch.",
-        "(1) Xác định mục tiêu, chỉ tiêu thi đua → (2) Phân tích, đánh giá tình hình lớp học → (3) Phân công lực lượng tham gia → (4) Xây dựng nội dung hoạt động → (5) Xây dựng biện pháp thực hiện → (6) Kiểm tra, đánh giá kế hoạch.",
-        "(1) Phân công cán bộ lớp phụ trách → (2) Xây dựng nội dung hoạt động → (3) Xác định mục tiêu cần đạt → (4) Phân tích tình hình lớp học → (5) Kiểm tra đánh giá → (6) Xây dựng biện pháp thực hiện.",
-        "(1) Định hướng kiểm tra, đánh giá → (2) Phân tích, đánh giá tình hình lớp học → (3) Xác định mục tiêu → (4) Xây dựng biện pháp → (5) Xây dựng nội dung → (6) Phân công lực lượng và tiến độ."
+        "Phân tích đặc điểm tình hình lớp → Xác định mục tiêu cần đạt → Xây dựng nội dung HĐGD cụ thể → Xác định biện pháp và điều kiện thực hiện → Phân công lực lượng và tiến độ thời gian → Định hướng kiểm tra, đánh giá và điều chỉnh kế hoạch.",
+        "Phân tích đặc điểm tình hình lớp → Xác định mục tiêu cần đạt → Xác định biện pháp và điều kiện thực hiện → Xây dựng nội dung HĐGD cụ thể → Phân công lực lượng và tiến độ thời gian → Định hướng kiểm tra, đánh giá và điều chỉnh kế hoạch.",
+        "Phân tích đặc điểm tình hình lớp → Xác định mục tiêu cần đạt → Xây dựng nội dung HĐGD cụ thể → Phân công lực lượng và tiến độ thời gian → Xác định biện pháp và điều kiện thực hiện → Định hướng kiểm tra, đánh giá và điều chỉnh kế hoạch.",
+        "Xác định mục tiêu chung của lớp → Phân tích đặc điểm tình hình lớp → Xây dựng nội dung HĐGD cụ thể → Xác định biện pháp và điều kiện thực hiện → Phân công lực lượng và tiến độ thời gian → Định hướng kiểm tra, đánh giá và điều chỉnh kế hoạch."
       ],
       0,
       [
-        "Chính xác (★ Áp dụng ngay mẹo loại trừ siêu tốc cô Kiều chỉ [00:33:46]): Ở 6 bước xây dựng kế hoạch GD, BƯỚC 1 LUÔN LÀ 'Phân tích, đánh giá tình hình, đặc điểm lớp học'! Sau đó: Mục tiêu/chỉ tiêu (B2) → Nội dung (B3) → Biện pháp/điều kiện (B4) → Phân công & tiến độ (B5) → Kiểm tra, đánh giá & điều chỉnh (B6).",
-        "Sai ngay từ Bước 1: Không thể đặt mục tiêu, chỉ tiêu sát thực tế nếu chưa phân tích, đánh giá tình hình lớp học trước.",
-        "Sai: Đặt Phân công lực lượng lên Bước 1 và đẩy Phân tích tình hình xuống Bước 4 là phi logic.",
-        "Sai: Kiểm tra, đánh giá và điều chỉnh kế hoạch phải nằm ở Bước 6 cuối quy trình chứ không phải Bước 1."
+        "Chính xác: Khớp trọn vẹn chuỗi 6 bước P – M – N – B – P – Đ: (1) Phân tích đặc điểm tình hình → (2) Xác định mục tiêu → (3) Xây dựng nội dung HĐGD cụ thể → (4) Xác định biện pháp & điều kiện → (5) Phân công lực lượng & tiến độ → (6) Định hướng kiểm tra, đánh giá & điều chỉnh.",
+        "Bẫy siêu tinh vi (đảo Bước 3 và Bước 4)! Phải xác định làm NỘI DUNG gì (B3) trước rồi mới chọn BIỆN PHÁP và điều kiện để thực hiện nội dung đó (B4).",
+        "Bẫy siêu tinh vi (đảo Bước 4 và Bước 5)! Phải xác định BIỆN PHÁP & điều kiện thực hiện (B4) rồi mới PHÂN CÔNG lực lượng và lịch tiến độ triển khai cụ thể (B5).",
+        "Sai ngay Bước 1: luôn phải Phân tích, đánh giá đặc điểm tình hình lớp trước khi đặt Mục tiêu."
       ],
-      "<strong>★ Mẹo vàng loại trừ nhanh của cô Kiều cho câu sắp xếp 6 bước xây dựng kế hoạch GD (tr. 120–122):</strong><br/>Loại ngay mọi đáp án không bắt đầu bằng <strong>Bước 1: Phân tích, đánh giá tình hình, đặc điểm lớp học</strong>! Trình tự chuẩn 6 bước: <em>(1) Phân tích tình hình → (2) Mục tiêu, chỉ tiêu → (3) Nội dung → (4) Biện pháp, điều kiện → (5) Phân công & tiến độ → (6) Định hướng kiểm tra, đánh giá & điều chỉnh</em>.",
-      "★ Mẹo cô dặn: 6 bước lập Kế hoạch GD → Bước 1 LUÔN LÀ 'Phân tích, đánh giá tình hình'! (Tình hình → Mục tiêu → Nội dung → Biện pháp → Phân công/tiến độ → KTĐG).",
-      "★ Trọng tâm Cô Dặn • Sắp xếp 6 bước lập kế hoạch GD (tr. 120–122)"
+      "Chú ý có tới 3 phương án đều bắt đầu đúng bằng <em>Phân tích đặc điểm tình hình lớp</em>! Để không sập bẫy đảo bước ở giữa, hãy thuộc lòng thần chú <strong>P – M – N – B – P – Đ</strong>: <strong>(1) Phân tích → (2) Mục tiêu → (3) Nội dung → (4) Biện pháp &amp; điều kiện → (5) Phân công &amp; tiến độ → (6) Định hướng kiểm tra, đánh giá &amp; điều chỉnh</strong>.",
+      "Thần chú 6 bước P–M–N–B–P–Đ: Nội dung (B3) luôn đi trước Biện pháp (B4) và Biện pháp (B4) đi trước Phân công (B5)!",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-071", 4, "4.2", "medium", 2,
-      "Cho sơ đồ quy trình 6 bước xây dựng kế hoạch giáo dục của giáo viên chủ nhiệm lớp bị khuyết hai vị trí <strong>[ X ]</strong> và <strong>[ Y ]</strong>:<br/><strong>[ X ]</strong> → Bước 2: Xác định mục tiêu, chỉ tiêu cần đạt → Bước 3: Xây dựng nội dung hoạt động giáo dục cụ thể → <strong>[ Y ]</strong> → Bước 5: Phân công lực lượng tham gia, thể hiện tiến độ thực hiện → Bước 6: Định hướng kiểm tra, đánh giá và điều chỉnh kế hoạch.<br/>Hai bước <strong>[ X ]</strong> và <strong>[ Y ]</strong> lần lượt là:",
+      "tk-071", 4, "4.2", "hard", 2,
+      "Cho sơ đồ quy trình 6 bước xây dựng kế hoạch giáo dục lớp chủ nhiệm bị khuyết hai vị trí <strong>[ X ]</strong> và <strong>[ Y ]</strong>:<br/>Bước 1: Phân tích, đánh giá tình hình, đặc điểm lớp học → Bước 2: Xác định mục tiêu, chỉ tiêu cần đạt → <strong>[ X ]</strong> → Bước 4: Xác định các biện pháp và điều kiện thực hiện → <strong>[ Y ]</strong> → Bước 6: Định hướng kiểm tra, đánh giá và điều chỉnh.<br/>Cặp bước tương ứng với <strong>[ X ]</strong> và <strong>[ Y ]</strong> là:",
       [
-        "[ X ]: Phân tích, đánh giá tình hình, đặc điểm lớp học (và các căn cứ) — [ Y ]: Xây dựng các biện pháp và điều kiện thực hiện phù hợp.",
-        "[ X ]: Tổng kết bình xét thi đua cuối năm — [ Y ]: Bầu ban đại diện cha mẹ học sinh.",
-        "[ X ]: Xây dựng các biện pháp thực hiện — [ Y ]: Phân tích, đánh giá tình hình, đặc điểm lớp học.",
-        "[ X ]: Viết sáng kiến kinh nghiệm — [ Y ]: Xử lí kỉ luật học sinh vi phạm."
+        "[ X ]: Xây dựng nội dung các hoạt động giáo dục cụ thể — [ Y ]: Phân công lực lượng thực hiện và lập tiến độ thời gian.",
+        "[ X ]: Phân công lực lượng thực hiện và lập tiến độ thời gian — [ Y ]: Xây dựng nội dung các hoạt động giáo dục cụ thể.",
+        "[ X ]: Thảo luận phê duyệt kế hoạch với Ban đại diện CMHS — [ Y ]: Tổng hợp đánh giá xếp loại rèn luyện cuối kì.",
+        "[ X ]: Tìm hiểu hoàn cảnh gia đình học sinh cá biệt — [ Y ]: Kí duyệt kế hoạch năm học với Tổ trưởng chuyên môn."
       ],
       0,
       [
-        "Chính xác: Bước 1 [X] luôn là Phân tích, đánh giá tình hình thực tế lớp học; và ngay sau Bước 3 (Xây dựng nội dung) là Bước 4 [Y] Xây dựng các biện pháp, điều kiện thực hiện phù hợp cho các nội dung đó.",
-        "Sai: Không thuộc tên 6 bước xây dựng kế hoạch giáo dục trong giáo trình.",
-        "Sai vì tráo ngược vị trí của Bước 1 và Bước 4.",
-        "Sai hoàn toàn nội dung quy trình lập kế hoạch chủ nhiệm."
+        "Chính xác: Theo đúng mạch P – M – N – B – P – Đ, vị trí Bước 3 [X] là Xây dựng nội dung các hoạt động giáo dục cụ thể; vị trí Bước 5 [Y] là Phân công lực lượng thực hiện và lập tiến độ thời gian.",
+        "Sai vì tráo ngược Bước 3 (Nội dung) và Bước 5 (Phân công & tiến độ).",
+        "Sai: Không phải tên các bước chuẩn của quy trình 6 bước lập kế hoạch chủ nhiệm.",
+        "Sai: Tìm hiểu học sinh là tiền đề dẫn vào Bước 1, và người phê duyệt kế hoạch chủ nhiệm là Hiệu trưởng chứ không phải Tổ trưởng chuyên môn."
       ],
-      "Nắm chắc mạch logic nhân quả của <strong>6 bước xây dựng kế hoạch chủ nhiệm (tr. 120–122)</strong>: Biết <em>thực trạng ở đâu</em> (B1) → mới đặt <em>đích đến</em> (B2) → chọn <em>việc phải làm</em> (B3: Nội dung) → chọn <em>cách làm & nguồn lực</em> (B4: Biện pháp, điều kiện) → rõ <em>ai làm, khi nào xong</em> (B5: Phân công & tiến độ) → <em>đo lường, điều chỉnh</em> (B6).",
-      "B1 = Phân tích tình hình • B2 = Mục tiêu • B3 = Nội dung • B4 = Biện pháp & điều kiện • B5 = Phân công & tiến độ • B6 = KTĐG & điều chỉnh.",
-      "★ Trọng tâm Cô Dặn • 6 bước xây dựng kế hoạch GD (tr. 120–122)"
+      "Lôgíc nhân quả chặt chẽ của 6 bước lập kế hoạch chủ nhiệm (<strong>P – M – N – B – P – Đ</strong>): sau khi xác định <em>Mục tiêu</em> (B2) phải cụ thể hóa thành <strong>Nội dung HĐGD</strong> (B3), chọn <em>Biện pháp &amp; điều kiện</em> (B4), rồi mới <strong>Phân công lực lượng &amp; tiến độ thời gian</strong> (B5) trước khi <em>Định hướng kiểm tra, điều chỉnh</em> (B6).",
+      "Vị trí B3 = Nội dung HĐGD cụ thể • Vị trí B5 = Phân công lực lượng & tiến độ thời gian.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-072", 4, "4.3", "easy", 1,
-      "Theo giáo trình Giáo dục học (Mục 4.2.3, trang 124), quá trình phát triển của tập thể học sinh trải qua 3 giai đoạn (hình thành → phát triển → phát triển vững mạnh). <strong>Dấu hiệu đặc trưng cơ bản nhất</strong> cho thấy một tập thể lớp đã đạt đến <strong>giai đoạn phát triển vững mạnh (giai đoạn 3)</strong> là gì?",
+      "tk-072", 4, "4.3", "hard", 1,
+      "Xét <strong>04 đặc trưng bản chất của tập thể học sinh</strong> và dấu mốc của <strong>03 giai đoạn phát triển tập thể</strong>, cặp khẳng định nào sau đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Dư luận tập thể lành mạnh được hình thành và củng cố ngày một vững chắc; tập thể có khả năng tự quản cao, mỗi thành viên tự giác nêu yêu cầu đạo đức với chính mình và với bạn bè.",
-        "Tập thể lớp còn rời rạc, chưa hiểu nhau, mọi kỉ luật đều phải do giáo viên chủ nhiệm trực tiếp ra mệnh lệnh và giám sát từng việc nhỏ.",
-        "Trong lớp mới chỉ xuất hiện một nhóm nhỏ vài cán bộ cốt cán bước đầu đồng tình ủng hộ yêu cầu của giáo viên chủ nhiệm, còn đa số thành viên vẫn thờ ơ.",
-        "Trong lớp hình thành nhiều phe nhóm bè phái bao che khuyết điểm cho nhau để đối phó với giáo viên bộ môn."
+        "'Có tiêu chí chung' không phải là một trong 4 đặc trưng của tập thể học sinh; đặc trưng cơ bản nhất của tập thể ở giai đoạn phát triển vững mạnh (GĐ 3) là dư luận tập thể lành mạnh được hình thành và củng cố vững chắc.",
+        "'Có cơ quan tự quản bầu chọn dân chủ' không phải là một trong 4 đặc trưng của tập thể học sinh; đặc trưng cơ bản nhất của giai đoạn phát triển vững mạnh là giáo viên chủ nhiệm trực tiếp nêu yêu cầu kỉ luật hằng ngày.",
+        "4 đặc trưng của tập thể gồm mục đích chung, hoạt động chung, tiêu chí chung và cán bộ tự quản; ở giai đoạn 3 lớp bắt đầu phân hóa mạnh thành ba nhóm tích cực, trung gian và cá biệt.",
+        "4 đặc trưng của tập thể gồm mục đích chung, hoạt động chung, quan hệ phức hợp và cơ quan tự quản; ở giai đoạn 2 dư luận tập thể lành mạnh đã hoàn toàn chi phối tự giác mọi thành viên."
       ],
       0,
       [
-        "Chính xác (★ Mẹo trang 124 cô Kiều chỉ đích danh [00:34:16]): Giai đoạn tập thể VỮNG MẠNH gắn liền với từ khóa vàng: 'Dư luận tập thể lành mạnh được hình thành và củng cố vững chắc'!",
-        "Đây là đặc trưng của Giai đoạn 1 (tập thể mới hình thành, còn bỡ ngỡ, rời rạc — GVCN phải đề ra yêu cầu trực tiếp).",
-        "Đây là đặc trưng của Giai đoạn 2 (tập thể đang phát triển, đã có lực lượng cốt cán tích cực hỗ trợ GVCN).",
-        "Đây là biểu hiện của nhóm tự phát tiêu cực / dư luận lệch lạc chứ không phải tập thể học sinh chân chính vững mạnh."
+        "Chính xác: 4 đặc trưng chuẩn gồm (1) Mục đích chung thống nhất, (2) Hoạt động chung đa dạng, (3) Hệ thống quan hệ phức hợp có trách nhiệm, (4) Cơ quan tự quản do HS bầu chọn dân chủ ('Có tiêu chí chung' là bẫy kinh điển!); và GĐ 3 vững mạnh gắn liền với 'Dư luận tập thể lành mạnh được hình thành và củng cố vững chắc'.",
+        "Sai cả hai vế: cơ quan tự quản là đặc trưng số 4 bắt buộc, và GVCN trực tiếp nêu yêu cầu hằng ngày là đặc trưng của Giai đoạn 1 (mới hình thành).",
+        "Sai cả hai vế: nhầm 'tiêu chí chung' vào 4 đặc trưng và nhầm hiện tượng phân hóa 3 nhóm (của Giai đoạn 2) sang Giai đoạn 3.",
+        "Bẫy ở vế thứ hai! 4 đặc trưng viết đúng hoàn toàn nhưng dư luận tập thể lành mạnh chi phối tự giác mọi thành viên là đặc trưng của GIAI ĐOẠN 3 (không phải Giai đoạn 2!)."
       ],
-      "<strong>★ Đối chiếu 3 giai đoạn phát triển tập thể học sinh (trang 124) cô Kiều dặn thuộc kỹ:</strong><br/>• <strong>Giai đoạn 1 (Hình thành):</strong> Lớp mới tập hợp, chưa có cốt cán mạnh → GVCN trực tiếp nêu yêu cầu rõ ràng, dứt khoát.<br/>• <strong>Giai đoạn 2 (Phát triển):</strong> Đội ngũ cán bộ lớp/cốt cán đã hình thành, ủng hộ GVCN mở rộng ảnh hưởng ra toàn lớp.<br/>• <strong>Giai đoạn 3 (Phát triển vững mạnh):</strong> <strong>Dư luận tập thể lành mạnh được hình thành và củng cố vững chắc</strong>; tập thể tự quản, tự điều chỉnh từng cá nhân.",
-      "★ Mẹo trang 124 cô dặn: Thấy 'Giai đoạn tập thể VỮNG MẠNH' → chọn ngay 'DƯ LUẬN TẬP THỂ LÀNH MẠNH được hình thành & củng cố vững chắc'!",
-      "★ Trọng tâm Cô Dặn • 3 giai đoạn tập thể HS (tr. 124)"
+      "Ghi nhớ đồng thời hai trọng tâm của mục <strong>Xây dựng tập thể học sinh</strong>:<br/>• <strong>4 đặc trưng:</strong> Mục đích chung – Hoạt động chung – Hệ thống quan hệ phức hợp – Cơ quan tự quản dân chủ (loại <em>“Có tiêu chí chung”</em>).<br/>• <strong>3 giai đoạn:</strong> GĐ1 rời rạc (GV trực tiếp) → GĐ2 phân hóa 3 nhóm tích cực/trung gian/cá biệt (dựa vào cốt cán) → GĐ3 vững mạnh (<strong>dư luận tập thể lành mạnh</strong> được hình thành &amp; củng cố vững chắc).",
+      "4 đặc trưng KHÔNG có 'tiêu chí chung' • GĐ2 = phân hóa 3 nhóm • GĐ3 (vững mạnh) = DƯ LUẬN TẬP THỂ LÀNH MẠNH.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-073", 4, "4.3", "medium", 2,
-      "Lớp 10B1 mới trúng tuyển vào trường được 2 tuần, các thành viên đến từ nhiều trường THCS khác nhau nên còn bỡ ngỡ, rời rạc, đội ngũ cán bộ lớp lâm thời chưa biết cách điều hành. Theo lí luận về <strong>3 giai đoạn phát triển tập thể học sinh</strong> (tr. 124), lớp 10B1 đang ở giai đoạn nào và chiến lược tác động phù hợp nhất của GVCN lúc này là gì?",
+      "tk-073", 4, "4.3", "hard", 2,
+      "Lớp 7C sau hai tháng đầu năm học bắt đầu xuất hiện sự phân hóa rõ rệt: khoảng 10 học sinh hăng hái hưởng ứng mọi yêu cầu của cô chủ nhiệm và sẵn sàng nhắc nhở bạn; khoảng 25 em ở mức trung gian còn thụ động chờ nhắc; và 5 em cá biệt hay vi phạm nề nếp, thậm chí lôi kéo nhau nói chuyện riêng. Lớp 7C đang ở giai đoạn phát triển nào và chiến lược tác động cốt lõi của GVCN lúc này là gì?",
       [
-        "Giai đoạn 1 (tập thể mới hình thành) — GVCN cần trực tiếp đề ra hệ thống nội quy, yêu cầu sư phạm rõ ràng, thống nhất, đồng thời tích cực quan sát phát hiện các nhân tố tích cực để bồi dưỡng đội ngũ cốt cán tự quản.",
-        "Giai đoạn 3 (tập thể phát triển vững mạnh) — GVCN lùi hoàn toàn về sau để dư luận tập thể tự giải quyết mọi việc mà không cần hướng dẫn.",
-        "Giai đoạn 2 (tập thể đang phát triển) — đội ngũ cốt cán đã hoàn toàn thành thạo nên không cần sự chỉ dẫn của GVCN.",
-        "Giai đoạn suy thoái tập thể — GVCN cần áp dụng các biện pháp kỉ luật nặng ngay từ tuần đầu tiên."
+        "Giai đoạn 2 (phân hóa 3 nhóm) — GVCN tác động song song qua đội ngũ cốt cán để lôi cuốn nhóm trung gian và cảm hóa nhóm cá biệt.",
+        "Giai đoạn 1 (mới hình thành, rời rạc) — GVCN chưa sử dụng đội ngũ cán bộ lớp mà một mình trực tiếp áp đặt toàn bộ yêu cầu hành chính đối với từng cá nhân trong lớp.",
+        "Giai đoạn 3 (phát triển vững mạnh) — GVCN lùi hẳn về phía sau để dư luận tập thể tự phát điều chỉnh 5 học sinh cá biệt mà không cần can thiệp định hướng.",
+        "Giai đoạn 2 (phân hóa 3 nhóm) — GVCN tổ chức tách riêng 5 học sinh cá biệt sang một tổ độc lập ở cuối lớp để ngăn ngừa ảnh hưởng tới 10 học sinh cốt cán."
       ],
       0,
       [
-        "Chính xác: Đầu lớp 10 mới tập hợp là Giai đoạn 1 (hình thành); lúc này tập thể chưa thể tự quản ngay nên GVCN phải trực tiếp nêu yêu cầu làm điểm tựa tổ chức và song song phát hiện, bồi dưỡng hạt nhân cốt cán để đưa lớp tiến lên Giai đoạn 2.",
-        "Sai: Lớp mới tập hợp 2 tuần chưa có dư luận tập thể vững chắc của Giai đoạn 3; buông tay lúc này lớp sẽ rối loạn.",
-        "Sai: Đề bài nêu rõ cán bộ lớp lâm thời chưa biết điều hành nên chưa sang Giai đoạn 2.",
-        "Sai: Bỡ ngỡ đầu cấp là quy luật tâm lí bình thường, không phải suy thoái tập thể."
+        "Chính xác: Xuất hiện 3 nhóm (tích cực/hạt nhân cốt cán – trung gian/thụ động – cá biệt) là dấu hiệu chuẩn mực của Giai đoạn 2; chiến lược đúng của GVCN là bồi dưỡng quyền uy đội ngũ cốt cán để mở rộng ảnh hưởng lôi cuốn nhóm trung gian và cảm hóa nhóm cá biệt.",
+        "Sai giai đoạn: lớp đã hình thành hạt nhân tích cực (10 HS) nên đã vượt qua Giai đoạn 1 rời rạc.",
+        "Sai giai đoạn: lớp vẫn còn đa số ở mức trung gian thụ động và nhóm cá biệt chống đối nên chưa đạt Giai đoạn 3 vững mạnh.",
+        "Bẫy rất hay ở vế giải pháp! Xác định đúng GĐ2 nhưng việc gom riêng 5 HS cá biệt thành một tổ cuối lớp sẽ làm củng cố nhóm tự phát tiêu cực, trái nguyên tắc giáo dục trong tập thể."
       ],
-      "Chiến lược sư phạm của GVCN phải <strong>thay đổi linh hoạt theo từng giai đoạn của tập thể (tr. 124)</strong>: ở <em>Giai đoạn 1</em> GVCN trực tiếp tổ chức, đặt yêu cầu và ươm mầm cốt cán; sang <em>Giai đoạn 2</em> dựa vào đội ngũ cốt cán; tới <em>Giai đoạn 3</em> phát huy tối đa sức mạnh tự quản và dư luận tập thể lành mạnh.",
-      "GĐ 1 (mới lập): GVCN nêu yêu cầu trực tiếp & tìm cốt cán → GĐ 2: Dựa vào cốt cán → GĐ 3: Dư luận tập thể lành mạnh tự quản.",
-      "★ Trọng tâm Cô Dặn • Biện pháp theo giai đoạn tập thể (tr. 124)"
+      "Ở <strong>Giai đoạn 2</strong> (lớp phân hóa 3 nhóm: <em>tích cực – trung gian – cá biệt</em>), sai lầm phổ biến nhất là cô lập nhóm cá biệt vào một góc hoặc làm thay cán bộ lớp. Chiến lược sư phạm chuẩn là <strong>dựa vào lực lượng cốt cán tích cực</strong> để chuyển hóa nhóm trung gian về phía tập thể và cảm hóa nhóm cá biệt.",
+      "Phân hóa 3 nhóm (tích cực – trung gian – cá biệt) = GĐ 2 → GVCN dựa vào đội ngũ cốt cán để lôi cuốn nhóm trung gian & cảm hóa nhóm cá biệt.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-074", 4, "4.3", "medium", 1,
-      "Theo Mục 4.2.3 giáo trình (tr. 124–128), để <strong>xây dựng và phát triển tập thể học sinh lớp chủ nhiệm vững mạnh</strong>, giáo viên chủ nhiệm cần vận dụng đồng bộ những biện pháp cơ bản nào?",
+      "tk-074", 4, "4.3", "hard", 1,
+      "Trong biện pháp <strong>“Xây dựng hệ thống mục tiêu phấn đấu (hệ thống viễn cảnh)”</strong> của tập thể học sinh, để các yêu cầu đề ra không bị học sinh thực hiện một cách <strong>“chiếu lệ”</strong>, yêu cầu sư phạm nào sau đây <strong>KHÔNG</strong> nằm trong bộ 04 điều kiện bảo đảm?",
       [
-        "Tổ chức, kiện toàn bộ máy tự quản (mạng lưới cán bộ lớp) vững mạnh; xây dựng hệ thống viễn cảnh (gần, trung bình, xa); xây dựng truyền thống và dư luận tập thể lành mạnh; tổ chức các hoạt động chung phong phú gắn với rèn kỉ luật tự giác.",
-        "Chỉ định một lớp trưởng duy nhất nắm toàn quyền suốt 3 năm học và hạn chế tổ chức hoạt động chung để tập trung giải đề trên giấy.",
-        "Chia lớp thành các nhóm cạnh tranh gay gắt, khuyến khích các tổ bới móc lỗi của nhau để trừ điểm thi đua.",
-        "Mọi công việc lớn nhỏ trong lớp đều do một mình giáo viên chủ nhiệm quyết định và trực tiếp thực hiện từ đầu đến cuối."
+        "Thay đổi liên tục nội quy và mục tiêu phấn đấu hằng tuần để tạo sự mới mẻ cho học sinh.",
+        "Yêu cầu đề ra phải rõ ràng, cụ thể và phù hợp khả năng thực hiện của tập thể học sinh.",
+        "Phải có lí do thuyết phục giúp học sinh hiểu rõ ý nghĩa và tự giác đồng thuận với yêu cầu.",
+        "Phải tổ chức kiểm tra, đánh giá công tâm đến nơi đến chốn kèm khen chê kịp thời, thỏa đáng."
       ],
       0,
       [
-        "Chính xác (Cô dặn nhớ tên các biện pháp xây dựng tập thể [00:34:16]): Kiện toàn mạng lưới tự quản vững mạnh + Hệ thống viễn cảnh phấn đấu + Xây dựng truyền thống & dư luận tập thể lành mạnh + Tổ chức hoạt động chung hấp dẫn & kỉ luật tự giác.",
-        "Sai: Độc quyền cán bộ lớp và cắt bỏ hoạt động chung làm tập thể tê liệt, thiếu cơ hội rèn luyện lãnh đạo luân phiên.",
-        "Sai: Cạnh tranh bới móc tiêu cực phá vỡ tình đoàn kết và làm méo mó dư luận tập thể.",
-        "Sai: Bao biện làm thay khiến tập thể mãi dậm chân ở giai đoạn 1, không thể trưởng thành."
+        "Chính xác (đây là phương án KHÔNG đúng cần chọn): Nội quy và mục tiêu viễn cảnh cần tính ổn định, kế thừa rõ ràng theo chặng (gần – trung – xa); việc thay đổi liên tục hằng tuần gây rối loạn nền nếp và khiến học sinh làm đối phó, chiếu lệ!",
+        "Là điều kiện 1 trong 4 điều kiện chống 'chiếu lệ': yêu cầu phải rõ ràng, cụ thể, khả thi.",
+        "Là điều kiện 2 trong 4 điều kiện chống 'chiếu lệ': phải có lí do thuyết phục để HS hiểu và tự nguyện thực hiện.",
+        "Là điều kiện 3 và 4 trong 4 điều kiện chống 'chiếu lệ': kiểm tra đánh giá đến nơi đến chốn và khen chê công tâm, kịp thời."
       ],
-      "Hệ thống các biện pháp xây dựng tập thể học sinh trong giáo trình (tr. 124–128) gồm: (1) Xây dựng, bồi dưỡng <strong>mạng lưới tự quản/cốt cán lớp vững mạnh</strong>; (2) Thiết lập <strong>hệ thống mục tiêu – viễn cảnh</strong> (gần, trung bình, xa); (3) Bồi đắp <strong>truyền thống lớp và dư luận tập thể lành mạnh</strong>; (4) Tổ chức <strong>hoạt động tập thể đa dạng</strong> và rèn nền nếp kỉ luật tự giác.",
-      "Biện pháp xây dựng tập thể (tr. 124–128): Mạng lưới tự quản vững mạnh + Hệ thống viễn cảnh + Truyền thống & dư luận lành mạnh + Hoạt động chung.",
-      "★ Trọng tâm Cô Dặn • Xây dựng tập thể HS (tr. 124–128)"
+      "Khi vận dụng <strong>hệ thống viễn cảnh</strong> (gần – trung bình – xa) của A.X. Macarencô, để tránh tình trạng học sinh thực hiện <strong>“chiếu lệ”</strong>, GVCN phải bảo đảm 04 điều kiện: (1) rõ ràng, khả thi; (2) có lí do thuyết phục; (3) kiểm tra đánh giá đến nơi đến chốn; (4) khen chê kịp thời, công tâm — đồng thời duy trì <strong>nền nếp, nội quy ổn định</strong>.",
+      "Chống làm 'chiếu lệ': Rõ ràng khả thi + Lí do thuyết phục + Kiểm tra đến nơi đến chốn + Khen chê kịp thời (KHÔNG đổi nội quy liên tục!).",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-075", 4, "4.4", "medium", 1,
-      "Theo Mục 4.2 giáo trình Giáo dục học (tr. 117–141), công tác chủ nhiệm lớp ở nhà trường phổ thông bao gồm đầy đủ <strong>07 nội dung cốt lõi</strong> nào?",
+      "tk-075", 4, "4.4", "hard", 1,
+      "Xét hệ thống <strong>07 nội dung công tác chủ nhiệm lớp</strong> ở trường phổ thông, thứ tự tiến trình logic từ khâu đầu tiên đến khâu cuối cùng trong cặp các nội dung trọng yếu nào dưới đây là <strong>ĐÚNG</strong>?",
       [
-        "(1) Tìm hiểu học sinh lớp chủ nhiệm; (2) Xây dựng kế hoạch giáo dục của lớp; (3) Xây dựng và phát triển tập thể học sinh; (4) Tổ chức hoạt động học tập nâng cao chất lượng học tập; (5) Xây dựng môi trường giáo dục lành mạnh, thân thiện, dân chủ, an toàn; (6) Phối hợp các lực lượng giáo dục trong và ngoài nhà trường; (7) Đánh giá kết quả rèn luyện (giáo dục) của học sinh.",
-        "(1) Soạn đề thi tốt nghiệp quốc gia; (2) Kiểm toán ngân sách trường; (3) Tuyển dụng nhân sự; (4) Sửa chữa điện nước; (5) Cấp bằng tốt nghiệp; (6) Thanh tra phòng giáo dục; (7) Kinh doanh căn-tin.",
-        "Chỉ gồm 03 nội dung duy nhất là: Điểm danh chuyên cần đầu giờ, thu các khoản phí và ghi nhận xét học bạ cuối năm.",
-        "Chỉ gồm 02 nội dung là: Giảng dạy môn chuyên môn của mình và xử phạt những học sinh vi phạm nội quy."
+        "Tìm hiểu HS → Lập kế hoạch GD → Xây dựng tập thể HS → Tổ chức học tập/HĐGD → Xây dựng môi trường GD → Phối hợp lực lượng trong & ngoài trường → Đánh giá KQ rèn luyện.",
+        "Xây dựng kế hoạch giáo dục → Tìm hiểu học sinh → Xây dựng tập thể HS → Phối hợp các lực lượng GD → Tổ chức hoạt động học tập → Xây dựng môi trường GD an toàn → Đánh giá kết quả rèn luyện của học sinh.",
+        "Tìm hiểu học sinh → Xây dựng tập thể HS → Xây dựng kế hoạch giáo dục → Xây dựng môi trường GD an toàn → Đánh giá kết quả rèn luyện → Tổ chức hoạt động học tập → Phối hợp các lực lượng GD.",
+        "Tìm hiểu học sinh → Xây dựng kế hoạch giáo dục → Tổ chức hoạt động học tập → Đánh giá kết quả rèn luyện → Xây dựng tập thể HS → Xây dựng môi trường GD an toàn → Phối hợp các lực lượng GD."
       ],
       0,
       [
-        "Chính xác (Cô Kiều dặn vẽ sơ đồ tư duy nhớ đủ tên 7 nội dung công tác chủ nhiệm [00:35:57]): 4.2.1 Tìm hiểu HS → 4.2.2 Lập kế hoạch GD → 4.2.3 Xây dựng tập thể → 4.2.4 Tổ chức hoạt động học tập (và HĐGD toàn diện) → 4.2.5 Xây dựng môi trường GD → 4.2.6 Phối hợp lực lượng GD trong & ngoài trường → 4.2.7 Đánh giá KQ rèn luyện HS.",
-        "Sai: Đây không phải nhiệm vụ hay nội dung công tác của giáo viên chủ nhiệm lớp.",
-        "Sai: Thu hẹp công tác chủ nhiệm thành vài việc hành chính vụn vặt là sai hoàn toàn bản chất giáo dục toàn diện của GVCN.",
-        "Sai: Bỏ sót toàn bộ các nội dung tìm hiểu HS, lập kế hoạch, xây dựng tập thể, môi trường, phối hợp và đánh giá."
+        "Chính xác: Khớp trọn vẹn đủ tên và đúng thứ tự 7 nội dung công tác chủ nhiệm (4.2.1 → 4.2.7): (1) Tìm hiểu HS → (2) Xây dựng KH giáo dục → (3) Xây dựng tập thể HS → (4) Tổ chức hoạt động học tập/HĐGD toàn diện → (5) Xây dựng môi trường GD lành mạnh, dân chủ, an toàn → (6) Phối hợp lực lượng GD trong & ngoài nhà trường → (7) Đánh giá KQ rèn luyện HS.",
+        "Sai vị trí mở đầu: luôn phải Tìm hiểu học sinh trước khi Xây dựng kế hoạch giáo dục.",
+        "Sai vị trí của Xây dựng kế hoạch (ND2), Xây dựng tập thể (ND3) và đẩy Đánh giá (ND7) lên giữa.",
+        "Sai: Đánh giá kết quả rèn luyện là nội dung số 7 ở cuối chuỗi, không thể đứng giữa nội dung học tập và xây dựng tập thể."
       ],
-      "<strong>Sơ đồ 7 nội dung công tác chủ nhiệm lớp (Mục 4.2, tr. 117–141) cô Kiều dặn vẽ mindmap học thuộc:</strong><br/>1. Tìm hiểu HS → 2. Xây dựng kế hoạch GD → 3. Xây dựng tập thể HS → 4. Tổ chức hoạt động học tập & HĐGD toàn diện → 5. Xây dựng môi trường GD an toàn, lành mạnh, dân chủ → 6. Phối hợp các lực lượng GD trong & ngoài nhà trường → 7. Đánh giá kết quả học tập, rèn luyện của HS.",
-      "★ Mindmap 7 nội dung GVCN: Tìm hiểu HS → Kế hoạch → Tập thể → Học tập/HĐGD → Môi trường → Phối hợp trong & ngoài trường → Đánh giá.",
-      "★ Trọng tâm Cô Dặn • 7 Nội dung công tác chủ nhiệm (tr. 117–141)"
+      "Thuộc trọn sơ đồ <strong>7 nội dung công tác chủ nhiệm</strong>: <em>(1) Tìm hiểu HS → (2) Xây dựng kế hoạch GD → (3) Xây dựng tập thể HS → (4) Tổ chức hoạt động học tập &amp; HĐGD toàn diện → (5) Xây dựng môi trường GD an toàn, lành mạnh, dân chủ → (6) Phối hợp các lực lượng GD trong &amp; ngoài nhà trường → (7) Đánh giá kết quả giáo dục/rèn luyện HS</em>.",
+      "7 nội dung GVCN: 1.Tìm hiểu → 2.Kế hoạch → 3.Tập thể → 4.Học tập/HĐGD → 5.Môi trường → 6.Phối hợp trong & ngoài trường → 7.Đánh giá.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-076", 4, "4.4", "medium", 2,
-      "Trong nội dung công tác chủ nhiệm về <strong>Tổ chức các hoạt động học tập nhằm phát triển nhận thức, trí tuệ và nâng cao chất lượng học tập cho học sinh</strong> (tr. 129–132), biện pháp nào dưới đây phù hợp và hiệu quả nhất đối với giáo viên chủ nhiệm?",
+      "tk-076", 4, "4.4", "hard", 2,
+      "Trong 05 biện pháp nâng cao chất lượng học tập của lớp chủ nhiệm, biện pháp nào dưới đây là <strong>KHÔNG PHÙ HỢP</strong> về mặt lí luận và thực tiễn sư phạm?",
       [
-        "Hình thành động cơ, thái độ học tập đúng đắn; hướng dẫn phương pháp tự học khoa học; tổ chức phong trào 'đôi bạn cùng tiến'/nhóm học tập hợp tác; và thường xuyên trao đổi với giáo viên bộ môn để kịp thời hỗ trợ học sinh yếu, bồi dưỡng học sinh năng khiếu.",
-        "Yêu cầu học sinh chỉ tập trung học môn do chính giáo viên chủ nhiệm giảng dạy, còn các môn khác chỉ cần học đối phó qua điểm trung bình.",
-        "Công khai xếp bảng thứ hạng từ cao xuống thấp dán ở cửa lớp mỗi tuần để gây sức ép tâm lí cho nhóm học sinh cuối lớp.",
-        "Tự mình dạy kèm thay phần kiến thức chuyên môn của tất cả các môn học khác trong chương trình."
+        "Thường xuyên thay đổi, đổi mới toàn bộ hệ thống nội quy học tập của lớp theo từng tháng để liên tục thử thách khả năng thích ứng của học sinh.",
+        "Giáo dục động cơ, thái độ học tập đúng đắn kết hợp hướng dẫn học sinh phương pháp tự học, ghi chép và quản lí thời gian khoa học.",
+        "Tổ chức phong trào đôi bạn cùng tiến, nhóm học tập hợp tác tự quản và xây dựng góc học tập chia sẻ học liệu của lớp.",
+        "Phối hợp thường xuyên với đội ngũ giáo viên bộ môn để kịp thời có kế hoạch phụ đạo học sinh hổng kiến thức và bồi dưỡng học sinh năng khiếu."
       ],
       0,
       [
-        "Chính xác: Ghép đúng nội dung Tổ chức hoạt động học tập với hệ thống phương pháp/biện pháp chuẩn trong giáo trình (tr. 129–132): xây dựng động cơ + rèn phương pháp tự học + nhóm bạn hỗ trợ đồng đẳng + phối hợp chặt với GV bộ môn.",
-        "Sai: Thiên vị môn mình dạy vi phạm chức năng quản lí – giáo dục toàn diện của GVCN.",
-        "Sai: Bêu tên xếp hạng cực đoan gây mặc cảm, tổn thương tâm lí thay vì hỗ trợ phương pháp học.",
-        "Sai: Một GVCN không thể dạy thay chuyên môn của mọi môn học khác mà phải phối hợp với đội ngũ GV bộ môn."
+        "Chính xác (đây là biện pháp KHÔNG PHÙ HỢP cần chọn): Một trong 5 biện pháp chuẩn là xây dựng và duy trì nền nếp, nội quy học tập ỔN ĐỊNH, nghiêm túc — việc 'đổi mới nội quy học tập liên tục' là bẫy phủ định làm xáo trộn thói quen của lớp!",
+        "Là 2 trong 5 biện pháp cốt lõi (giáo dục động cơ đúng đắn & rèn phương pháp tự học).",
+        "Là biện pháp số 5 trong 5 biện pháp tổ chức hoạt động học tập lớp chủ nhiệm.",
+        "Là biện pháp số 4 trong 5 biện pháp tổ chức hoạt động học tập lớp chủ nhiệm."
       ],
-      "Ở mỗi nội dung trong 7 nội dung công tác chủ nhiệm, cô Kiều dặn nắm <strong>tên nội dung gắn với phương pháp thực hiện</strong>: với mảng <em>Tổ chức hoạt động học tập</em>, chìa khóa của GVCN là bồi dưỡng <strong>động cơ – nền nếp – phương pháp tự học</strong>, phát huy <strong>nhóm bạn cùng tiến</strong> và <strong>kết nối sát sao với từng giáo viên bộ môn</strong>.",
-      "Tổ chức học tập lớp CN = Động cơ đúng + Phương pháp tự học + Đôi bạn cùng tiến + Phối hợp GV bộ môn.",
-      "★ Trọng tâm Cô Dặn • 7 Nội dung & Phương pháp GVCN (tr. 129–132)"
+      "Năm biện pháp nâng cao chất lượng học tập của lớp chủ nhiệm gồm: (1) Giáo dục động cơ, thái độ học tập; (2) Duy trì <strong>nền nếp, nội quy học tập ổn định</strong> (tuyệt đối không đổi mới nội quy liên tục!); (3) Rèn phương pháp tự học; (4) Phối hợp GVBM phụ đạo – bồi dưỡng; (5) Đôi bạn cùng tiến, nhóm học tập hợp tác.",
+      "Bẫy cực dễ nhầm nếu đọc nhanh: Nội quy lớp học phải ỔN ĐỊNH, NHẤT QUÁN — thấy 'đổi mới nội quy liên tục' là phương án SAI!",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-077", 4, "4.4", "easy", 2,
-      "Khi thực hiện nội dung thứ 5 của công tác chủ nhiệm — <strong>Xây dựng môi trường giáo dục lành mạnh, thân thiện, dân chủ, an toàn trong lớp học</strong> (tr. 133–135) — giáo viên chủ nhiệm cần chú trọng xây dựng đồng bộ hai phương diện nào?",
+      "tk-077", 4, "4.4", "medium", 2,
+      "Khi triển khai nội dung xây dựng <strong>môi trường giáo dục lớp học an toàn, lành mạnh, thân thiện và dân chủ</strong>, hai thành tố cơ bản bắt buộc phải được kiến tạo đồng bộ là:",
       [
-        "Môi trường vật chất – sư phạm (lớp học xanh, sạch, đẹp, ngăn nắp, an toàn) và môi trường tâm lí – xã hội (bầu không khí tôn trọng, sẻ chia, dân chủ, đoàn kết, phòng chống bạo lực học đường cả trực tiếp lẫn trên không gian mạng).",
-        "Chỉ cần trang trí phòng học thật đắt tiền mà không cần quan tâm đến các mối quan hệ ứng xử hay xung đột ngầm giữa học sinh.",
-        "Xây dựng môi trường kiểm soát khắt khe bằng camera và hệ thống phạt tiền đối với mọi vi phạm nhỏ của học sinh.",
-        "Chỉ chú ý bảo vệ an toàn trong giờ sinh hoạt lớp cuối tuần, còn các buổi học khác không thuộc phạm vi quan tâm của GVCN."
+        "Môi trường vật chất an toàn và môi trường tâm lí – xã hội an toàn.",
+        "Môi trường tự nhiên sinh thái và môi trường kinh tế – gia đình.",
+        "Môi trường học thuật cạnh tranh và môi trường hành chính kỉ luật.",
+        "Môi trường truyền thông trực tuyến và môi trường lao động hướng nghiệp."
       ],
       0,
       [
-        "Chính xác: Môi trường giáo dục lớp học (tr. 133–135) luôn bao gồm sự thống nhất giữa không gian vật chất an toàn – thẩm mĩ và môi trường văn hóa – tâm lí nhân ái, dân chủ, không bạo lực học đường.",
-        "Sai: Bỏ qua môi trường tâm lí – xã hội dễ làm phát sinh bắt nạt, cô lập bạn bè, bạo lực học đường.",
-        "Sai: Phạt tiền học sinh là sai quy định pháp luật và tạo bầu không khí căng thẳng, đối phó.",
-        "Sai: Xây dựng môi trường lớp học an toàn, thân thiện là quá trình thường xuyên, liên tục hằng ngày."
+        "Chính xác: Lớp học an toàn, lành mạnh, thân thiện được cấu thành từ 2 thành tố không thể tách rời: (1) Môi trường vật chất (phòng học thoáng sáng, bàn ghế đúng tầm vóc, thiết bị điện/vệ sinh an toàn, góc xanh) và (2) Môi trường tâm lí – xã hội (tôn trọng, dân chủ, sẻ chia, không bạo lực học đường hay bắt nạt qua mạng).",
+        "Sai: Không phải cặp phân định hai thành tố cấu thành môi trường lớp học trong công tác chủ nhiệm.",
+        "Sai: Cạnh tranh khốc liệt và kỉ luật hành chính cứng nhắc không tạo ra môi trường thân thiện, dân chủ.",
+        "Sai: Không gian mạng chỉ là một khía cạnh phòng ngừa cyberbullying nằm trong môi trường tâm lí – xã hội."
       ],
-      "Theo giáo trình (tr. 133–135), một môi trường lớp học hạnh phúc, an toàn đòi hỏi GVCN cùng học sinh kiến tạo cả <strong>môi trường vật chất xanh – sạch – đẹp – an toàn</strong> lẫn <strong>môi trường tâm lí – xã hội dân chủ, tôn trọng sự khác biệt, chủ động phòng ngừa bạo lực học đường</strong>.",
-      "Môi trường lớp học = Môi trường vật chất (xanh, sạch, an toàn) + Môi trường tâm lí – xã hội (dân chủ, nhân ái, không bạo lực).",
-      "★ Trọng tâm Cô Dặn • 7 Nội dung công tác chủ nhiệm (tr. 133–135)"
+      "Môi trường giáo dục lớp học an toàn, lành mạnh, thân thiện gồm đồng bộ <strong>02 thành tố</strong>: <strong>Môi trường vật chất an toàn</strong> và <strong>Môi trường tâm lí – xã hội an toàn</strong> (tôn trọng sự khác biệt, phòng ngừa bạo lực học đường trực tiếp và trực tuyến).",
+      "2 thành tố Môi trường lớp học an toàn = Môi trường VẬT CHẤT + Môi trường TÂM LÍ – XÃ HỘI.",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-078", 4, "4.4", "medium", 1,
-      "Trong nội dung thứ 6 của công tác chủ nhiệm mà giảng viên nêu ví dụ trực tiếp — <strong>Phối hợp các lực lượng giáo dục trong và ngoài nhà trường</strong> (tr. 135–138) — nhóm nào dưới đây phân định <strong>ĐÚNG</strong> hai nhóm lực lượng mà GVCN cần chủ động liên kết?",
+      "tk-078", 4, "4.4", "hard", 1,
+      "Trong nội dung <strong>Phối hợp các lực lượng giáo dục trong và ngoài nhà trường</strong>, nguyên tắc ứng xử nào sau đây thể hiện đúng nhất vai trò của giáo viên chủ nhiệm khi phối hợp với <strong>giáo viên bộ môn</strong>, <strong>tổ chức Đoàn/Đội</strong> và <strong>Ban đại diện cha mẹ học sinh</strong>?",
       [
-        "Lực lượng trong nhà trường gồm Ban Giám hiệu, giáo viên bộ môn, tổ chức Đoàn – Đội, bộ phận tư vấn tâm lí/y tế/giám thị; Lực lượng ngoài nhà trường gồm gia đình học sinh (Ban đại diện CMHS), chính quyền và các đoàn thể, tổ chức xã hội tại địa phương.",
-        "Lực lượng trong nhà trường chỉ gồm một mình Hiệu trưởng; Lực lượng ngoài nhà trường chỉ gồm các trung tâm luyện thi tư nhân.",
-        "Giáo viên bộ môn và Bí thư Đoàn trường được xếp vào nhóm lực lượng giáo dục bên ngoài nhà trường.",
-        "Cha mẹ học sinh thuộc nhóm lực lượng hành chính biên chế bên trong tổ chuyên môn của nhà trường."
+        "Với GVBM giữ tập thể sư phạm thống nhất; với Đoàn/Đội tôn trọng tính độc lập tự quản; với Ban đại diện CMHS phối hợp kế hoạch nhưng không giữ quỹ hội.",
+        "Với GV bộ môn chỉ trao đổi khi có học sinh vi phạm kỉ luật nặng; với Đoàn/Đội trực tiếp điều hành thay mọi hoạt động phong trào; với Ban đại diện CMHS trực tiếp quản lí và quyết định chi tiêu kinh phí lớp.",
+        "Với GV bộ môn công khai phê bình trước học sinh nếu đồng nghiệp dạy khó hiểu; với Đoàn/Đội để tổ chức tự hoạt động tách biệt hoàn toàn; với Ban đại diện CMHS ủy quyền chấm điểm rèn luyện học sinh.",
+        "Coi giáo viên bộ môn và Ban đại diện CMHS là lực lượng bên ngoài nhà trường cần giám sát, còn tổ chức Đoàn/Đội là bộ phận hành chính trực thuộc quyền điều hành của giáo viên chủ nhiệm."
       ],
       0,
       [
-        "Chính xác (Ví dụ nội dung số 6 cô Kiều nhắc trực tiếp [00:35:57]): GVCN phải biết huy động đồng bộ mạng lưới TRONG trường (BGH, GVBM, Đoàn – Đội, tư vấn tâm lí...) và NGOÀI trường (Gia đình/Ban đại diện CMHS, chính quyền, đoàn thể xã hội địa phương).",
-        "Sai vì bỏ sót hầu hết các lực lượng sư phạm nòng cốt trong trường và gia đình, đoàn thể địa phương ngoài trường.",
-        "Sai: Giáo viên bộ môn và Đoàn TNCS Hồ Chí Minh của trường là lực lượng giáo dục bên trong nhà trường.",
-        "Sai: Gia đình / Cha mẹ học sinh là lực lượng giáo dục ngoài nhà trường phối hợp chặt chẽ với nhà trường."
+        "Chính xác: Khớp đồng thời 3 nguyên tắc vàng phối hợp lực lượng: (1) Trong trường — GVBM: tập thể sư phạm thống nhất, không hạ uy tín nhau trước HS; (2) Trong trường — Đoàn/Đội: phối hợp nâng đỡ nhưng tôn trọng tính độc lập, tự quản; (3) Ngoài trường — Ban đại diện CMHS: phối hợp kế hoạch GD, GVCN không tự ý thu giữ quỹ hội CMHS.",
+        "Sai cả 3 vế: phải phối hợp thường xuyên với GVBM, không làm thay Đoàn/Đội và không tự quản lí chi tiêu quỹ CMHS.",
+        "Sai cả 3 vế: phê bình đồng nghiệp trước HS phá vỡ tập thể sư phạm thống nhất; không tách biệt Đoàn/Đội; CMHS chỉ tham gia phản hồi chứ không thay GVCN chấm điểm rèn luyện.",
+        "Sai phân loại: GV bộ môn là lực lượng TRONG nhà trường; Đoàn/Đội là tổ chức chính trị – xã hội của HS có tính độc lập tự quản, không phải bộ phận hành chính dưới quyền GVCN."
       ],
-      "Ở nội dung thứ 6 (<strong>Phối hợp các lực lượng giáo dục trong và ngoài nhà trường</strong>, tr. 135–138), GVCN giữ vai trò đầu mối kết nối trực tiếp ở quy mô lớp học thông qua trao đổi thường xuyên với GV bộ môn, phối hợp Đoàn – Đội, họp CMHS đổi mới theo chuyên đề, sổ liên lạc điện tử và gắn kết với cộng đồng địa phương.",
-      "Nội dung 6 GVCN = Phối hợp TRONG trường (BGH, GVBM, Đoàn – Đội, Tư vấn) + NGOÀI trường (Gia đình/CMHS, Chính quyền, Đoàn thể XH).",
-      "★ Trọng tâm Cô Dặn • Nội dung 6 Công tác chủ nhiệm (tr. 135–138)"
+      "Ghi nhớ 3 nguyên tắc phối hợp lực lượng của GVCN:<br/>• <strong>Trong trường (BGH, GVBM, Đoàn/Đội, Tư vấn tâm lí, Y tế...):</strong> giữ vững <em>tập thể sư phạm thống nhất</em> với GVBM và <em>tôn trọng tính độc lập tự quản</em> của Đoàn/Đội.<br/>• <strong>Ngoài trường (Gia đình, Ban đại diện CMHS, Chính quyền, Đoàn thể địa phương):</strong> đồng hành kế hoạch giáo dục, <em>GVCN không tự ý thu giữ quỹ hội CMHS</em>.",
+      "GVBM = Tập thể sư phạm thống nhất • Đoàn/Đội = Tôn trọng tính độc lập tự quản • CMHS = Phối hợp GD, GVCN không giữ quỹ hội!",
+      "Phòng thi thử • Chương 4"
     ],
     [
-      "tk-079", 4, "4.4", "easy", 2,
-      "Khi thực hiện nội dung thứ 7 của công tác chủ nhiệm — <strong>Đánh giá kết quả rèn luyện của học sinh</strong> ở cấp THCS và THPT theo quy định hiện hành của Bộ GD&ĐT (Thông tư 22/2021/TT-BGDĐT, đối chiếu tr. 139–141) — kết quả rèn luyện của học sinh trong từng học kì và cả năm học được xếp theo 04 mức nào?",
+      "tk-079", 4, "4.4", "hard", 2,
+      "Đối chiếu trách nhiệm đánh giá học sinh của giáo viên chủ nhiệm tại <strong>Điều 16 Thông tư 27/2020/TT-BGDĐT (Tiểu học)</strong> và <strong>Điều 20 Thông tư 22/2021/TT-BGDĐT (THCS, THPT)</strong>, cặp nhiệm vụ đặc thù nào dưới đây được gán <strong>ĐÚNG</strong> cho từng cấp học?",
       [
-        "Tốt, Khá, Đạt, Chưa đạt.",
-        "Giỏi, Tiên tiến, Trung bình, Yếu.",
-        "Xuất sắc, Tốt, Trung bình, Kém.",
-        "Hoàn thành xuất sắc, Hoàn thành tốt, Hoàn thành, Chưa hoàn thành."
+        "Tiểu học: thông báo riêng kết quả đánh giá từng học sinh cho cha mẹ — THCS/THPT: xác nhận sửa điểm/mức đánh giá của GVBM và xếp rèn luyện 4 mức.",
+        "Tiểu học: xác nhận việc sửa chữa điểm số của giáo viên bộ môn và xếp loại hạnh kiểm 4 mức — THCS/THPT: chỉ đánh giá bằng nhận xét miệng, không ghi nhận xét vào học bạ cuối năm.",
+        "Tiểu học: công khai bảng xếp hạng điểm số tất cả học sinh trong cuộc họp phụ huynh chung để tạo động lực thi đua — THCS/THPT: đánh giá kết quả rèn luyện theo 3 mức (Hoàn thành tốt, Hoàn thành, Chưa hoàn thành).",
+        "Tiểu học: bàn giao học bạ điện tử nhưng không phải theo dõi học sinh rèn luyện lại trong hè — THCS/THPT: một mình giáo viên chủ nhiệm tự quyết định mức rèn luyện không cần ý kiến giáo viên bộ môn."
       ],
       0,
       [
-        "Chính xác: Theo Thông tư 22/2021/TT-BGDĐT áp dụng cho THCS và THPT, cả kết quả học tập lẫn kết quả rèn luyện đều đánh giá theo 4 mức thống nhất: Tốt – Khá – Đạt – Chưa đạt (thay cho tên gọi Hạnh kiểm Tốt – Khá – Trung bình – Yếu trước đây).",
-        "Sai: Đây là các danh hiệu/mức cũ không còn dùng trong Thông tư 22/2021.",
-        "Sai: Thông tư 22/2021 không dùng mức Trung bình, Kém cho xếp loại kết quả rèn luyện.",
-        "Sai: Hệ mức Hoàn thành tốt / Hoàn thành / Chưa hoàn thành áp dụng ở cấp Tiểu học theo Thông tư 27/2020/TT-BGDĐT."
+        "Chính xác: Điều 16 TT 27/2020 quy định rõ nhiệm vụ nhân văn của GVCN Tiểu học là 'thông báo riêng cho cha mẹ học sinh kết quả đánh giá của mỗi học sinh'; Điều 20 TT 22/2021 quy định GVCN THCS/THPT kiểm tra, xác nhận việc sửa chữa điểm/mức đánh giá của GVBM trong sổ theo dõi & học bạ và tổ chức đánh giá kết quả rèn luyện 4 mức Tốt – Khá – Đạt – Chưa đạt.",
+        "Sai ở cả hai cấp: đảo ngược quy định xác nhận sửa điểm của TT 22/2021 sang Tiểu học và nói sai việc ghi nhận xét vào học bạ THCS/THPT.",
+        "Sai ở cả hai cấp: TT 27/2020 nghiêm cấm bêu tên công khai điểm kém trước đám đông phụ huynh; 3 mức Hoàn thành tốt/Hoàn thành/Chưa hoàn thành thuộc Tiểu học.",
+        "Sai cả 2 vế: Tiểu học vẫn lập danh sách HS chưa hoàn thành để rèn luyện trong hè; THCS/THPT phải tham khảo ý kiến GVBM, HS tự đánh giá, tập thể lớp và cha mẹ HS."
       ],
-      "Trong nội dung thứ 7 của công tác chủ nhiệm (<strong>Đánh giá kết quả rèn luyện học sinh</strong>, tr. 139–141), GVCN tổ chức cho học sinh tự đánh giá, tập thể lớp góp ý dân chủ, tham khảo nhận xét của GV bộ môn và phụ huynh để xếp loại công bằng, công khai theo quy định của Bộ GD&ĐT (THCS & THPT theo TT 22/2021: <strong>Tốt, Khá, Đạt, Chưa đạt</strong>).",
-      "Xếp loại kết quả rèn luyện THCS & THPT (TT 22/2021): 4 mức Tốt – Khá – Đạt – Chưa đạt.",
-      "★ Trọng tâm Cô Dặn • Đánh giá KQ rèn luyện HS (tr. 139–141)"
+      "Ghi nhớ điểm phân biệt sắc nét giữa hai Điều luật đánh giá của GVCN: <strong>Điều 16 TT 27/2020 (Tiểu học)</strong> nhấn mạnh <em>thông báo riêng cho cha mẹ học sinh</em> kết quả của từng em; <strong>Điều 20 TT 22/2021 (THCS, THPT)</strong> giao GVCN <em>xác nhận việc sửa điểm/mức đánh giá của GVBM</em> và xếp loại kết quả rèn luyện theo 4 mức <strong>Tốt – Khá – Đạt – Chưa đạt</strong>.",
+      "Điều 16 TT 27 (TH) = Thông báo RIÊNG cho cha mẹ từng HS • Điều 20 TT 22 (THCS/THPT) = Xác nhận sửa điểm GVBM + Xếp loại rèn luyện 4 mức.",
+      "Phòng thi thử • Chương 4"
     ],
     [
       "tk-080", 4, "3.5", "hard", 2,
-      "Giờ sinh hoạt lớp 8A, em Nam bị mất chiếc máy tính bỏ túi và lớn tiếng khẳng định bạn Hùng ngồi cạnh lấy cắp vì thấy Hùng hay mượn máy của mình; Hùng đỏ mặt bật khóc phản ứng gay gắt làm cả lớp xôn xao. Vận dụng <strong>quy trình 5 bước xử lí tình huống sư phạm</strong> (tr. 109), hành động hợp lí nhất của GVCN ở <strong>giai đoạn mở đầu và lựa chọn phương án tối ưu</strong> là gì?",
+      "Khi trả bài kiểm tra giữa kì lớp 10, em K nhận điểm 3 liền đỏ mặt vò nát tờ giấy nhét vào hộc bàn trước sự sững sờ của cả lớp. Vận dụng quy trình xử lí tình huống sư phạm 05 bước gắn với cặp thao tác <strong>“xử lí nóng – xử lí nguội”</strong>, phương án tối ưu nào dưới đây bảo đảm đầy đủ nhất các nguyên tắc giáo dục?",
       [
-        "Bình tĩnh trấn an cả hai em và ổn định lớp để giữ thể diện cho học sinh; thu thập, xác minh khách quan các dữ kiện liên quan (thời điểm mất, vị trí để máy...) trước khi kết luận, tuyệt đối không quy chụp Hùng trước tập thể khi chưa có căn cứ xác thực.",
-        "Yêu cầu Hùng lập tức mở cặp sách cho cả lớp lục soát công khai ngay tại chỗ để nhanh chóng tìm ra chiếc máy tính.",
-        "Phạt cả hai em Nam và Hùng đứng úp mặt vào bảng vì làm mất trật tự giờ sinh hoạt lớp.",
-        "Bỏ qua sự việc để tiếp tục đọc điểm thi đua tuần vì cho rằng chuyện mất đồ dùng cá nhân học sinh phải tự chịu."
+        "Bình tĩnh không đôi co trước tập thể để giữ thể diện cho em và nhịp tiết học (xử lí nóng); cuối giờ gặp riêng tìm nguyên nhân và hướng dẫn sửa sai, gỡ điểm (xử lí nguội).",
+        "Yêu cầu K lập tức mang tờ bài kiểm tra bị vò lên bảng trình bày lí do trước lớp nhằm tạo sức răn đe của dư luận tập thể (xử lí nóng); sau đó gửi thông báo mời phụ huynh ngay trong ngày (xử lí nguội).",
+        "Tạm bỏ qua hoàn toàn hành vi vò bài và không nhắc lại cả trong lẫn sau giờ học để tôn trọng tuyệt đối cảm xúc tự ái nhất thời của học sinh, tránh tạo thêm áp lực tâm lí cho em.",
+        "Cho cả lớp tạm dừng chữa bài trong 15 phút để tổ chức thảo luận phân tích đúng – sai về hành vi thiếu tôn trọng giáo viên của em K ngay tại chỗ nhằm biến sự cố thành bài học đạo đức chung."
       ],
       0,
       [
-        "Chính xác: Tuân thủ đúng Bước 1–3 quy trình xử lí tình huống (tr. 109) kết hợp nguyên tắc tôn trọng nhân cách học sinh: tách nhiệt cảm xúc, phân tích kiểm chứng dữ kiện khách quan, bảo vệ danh dự học sinh khi chưa rõ sự thật.",
-        "Sai: Lục soát cặp công khai trước lớp xâm phạm danh dự, nhân phẩm học sinh và để lại sang chấn tâm lí nặng nề nếu em bị oan.",
-        "Sai: Xử phạt áp đặt khi chưa tìm hiểu nguyên nhân và chưa giải quyết mâu thuẫn gốc rễ.",
-        "Sai: Thờ ơ bỏ mặc khiến nghi kị, xung đột bạn bè âm ỉ phá vỡ đoàn kết tập thể lớp."
+        "Chính xác: Đây là mẫu mực kết hợp 'xử lí nóng' (hạ nhiệt, không làm HS mất thể diện trước lớp, bảo vệ quyền học của tập thể) với 'xử lí nguội' (gặp riêng sau giờ học tìm hiểu nguyên nhân theo NT5 và yêu cầu sửa sai hợp lí theo NT4).",
+        "Sai: Bắt đứng lên bảng giải trình lúc HS đang sốc và trọng sĩ diện sẽ đẩy em vào trạng thái chống đối cực đoan, vi phạm nguyên tắc tôn trọng nhân cách.",
+        "Bẫy rất khéo! Bỏ qua hoàn toàn không nhắc lại sau giờ học là buông lỏng, dễ dãi — vi phạm vế 'yêu cầu hợp lí' (để HS tưởng vò bài là chuyện bình thường).",
+        "Sai: Dùng 15 phút giờ học chung để mổ xẻ lỗi của một cá nhân trước đám đông vừa xâm phạm sĩ diện HS, vừa làm mất thời gian học tập của cả lớp."
       ],
-      "Khi xử lí tình huống xung đột/mất đồ trong lớp chủ nhiệm theo <strong>quy trình 5 bước (tr. 109)</strong>, bước đầu tiên luôn là bình tĩnh kiểm soát cảm xúc, <strong>thu thập và phân tích khách quan dữ kiện</strong>, biểu đạt đúng vấn đề sư phạm (vừa tìm rõ sự việc, vừa giữ gìn tự trọng và tình bạn của học sinh), từ đó chọn phương án khéo léo, nhân văn nhất.",
-      "Tình huống nghi mất đồ trên lớp: Bình tĩnh hạ nhiệt + Bảo vệ danh dự HS (không lục cặp công khai!) + Xác minh dữ kiện khách quan.",
-      "★ Trọng tâm Cô Dặn • Xử lí tình huống GVCN 5 bước (tr. 109)"
+      "Quy tắc vàng khi xử lí tình huống nóng trên lớp: (1) Làm chủ cảm xúc, không đôi co; (2) Bảo vệ an toàn và nhịp học của tập thể; (3) <strong>Không làm HS mất thể diện trước đám đông</strong>; (4) Gặp riêng sau giờ (<strong>xử lí nguội</strong>) để tìm hiểu nguyên nhân và <strong>mở lối thoát danh dự</strong> cho HS tự nhận lỗi, khắc phục.",
+      "Tình huống nóng trên lớp: Hạ nhiệt + Bảo toàn sĩ diện & tiết học (Xử lí nóng) → Gặp riêng tìm nguyên nhân & hướng khắc phục (Xử lí nguội).",
+      "Phòng thi thử • Chương 4"
     ],
 
     // =========================================================================
     // CHƯƠNG 5: HOẠT ĐỘNG TRẢI NGHIỆM, HƯỚNG NGHIỆP (20 CÂU: tk-081 .. tk-100)
     // =========================================================================
     [
-      "tk-081", 5, "5.1", "easy", 1,
-      "Điền chuỗi từ khóa <strong>nguyên văn chính xác</strong> theo giáo trình Giáo dục học (Mục 5.1, trang 144) vào chỗ trống sau:<br/><em>“Trải nghiệm (experience) là <strong>(....................)</strong> về một sự vật hay sự kiện nào đó; qua đó cá nhân thu nhận được kinh nghiệm sống và sự trưởng thành.”</em>",
+      "tk-081", 5, "5.1", "hard", 1,
+      "Chọn chuỗi từ khóa đúng nguyên văn điền vào chỗ trống trong định nghĩa sau:<br/><em>“Trải nghiệm (experience) là <strong>(....................)</strong> về một sự vật hay sự kiện nào đó.”</em>",
       [
         "trải qua, làm qua, cảm nhận, tích lũy, chiêm nghiệm",
-        "nghe giảng, ghi chép, học thuộc lòng, tái hiện nguyên xi",
-        "quan sát từ xa, sao chép mẫu có sẵn, làm theo mệnh lệnh",
-        "đọc sách lí thuyết, giải bài tập trên giấy, thi lấy điểm số"
+        "quan sát, phân tích, thực hành, tổng hợp, đánh giá",
+        "tiếp xúc, ghi nhớ, tái hiện, vận dụng, kiểm chứng",
+        "tham gia, tương tác, thảo luận, hợp tác, báo cáo"
       ],
       0,
       [
-        "Chính xác (★ Định nghĩa Chương 5 cô dặn học thuộc vì rất dễ ra điền khuyết [00:37:06] tr. 144): 'Trải nghiệm là trải qua, làm qua, cảm nhận, tích lũy, chiêm nghiệm... về một sự vật hay sự kiện nào đó'.",
-        "Sai: Nghe giảng, học thuộc lòng thụ động không phải là bản chất của trải nghiệm.",
-        "Sai: Sao chép theo mệnh lệnh thiếu sự cảm nhận và chiêm nghiệm chủ quan của người học.",
-        "Sai: Chỉ đọc lí thuyết và giải bài trên giấy chưa tạo thành chu trình trải nghiệm thực tiễn."
+        "Chính xác: Nguyên văn định nghĩa khái niệm Trải nghiệm là 'trải qua, làm qua, cảm nhận, tích lũy, chiêm nghiệm... về một sự vật hay sự kiện nào đó'.",
+        "Bẫy rất dễ phân vân! 'Quan sát, phân tích, thực hành, tổng hợp, đánh giá' là các thao tác tư duy – học tập nói chung, thiếu yếu tố xúc cảm và chiêm nghiệm nội tâm của khái niệm trải nghiệm.",
+        "Đây là chuỗi bước của quá trình ghi nhớ – lĩnh hội tri thức thông thường, không phải chuỗi từ nguyên văn định nghĩa Trải nghiệm.",
+        "Đây là chuỗi hành vi trong phương pháp thảo luận nhóm, không phải nguyên văn định nghĩa Trải nghiệm."
       ],
-      "<strong>★ Câu định nghĩa mở đầu Chương 5 dễ ra Điền khuyết (tr. 144):</strong><br/><em>“Trải nghiệm (experience) là <strong>trải qua, làm qua, cảm nhận, tích lũy, chiêm nghiệm</strong>... về một sự vật hay sự kiện nào đó”</em> — tức cá nhân phải trực tiếp dấn thân hành động, rung động cảm xúc và suy ngẫm đúc kết thành kinh nghiệm của riêng mình.",
-      "★ Điền khuyết tr. 144: Trải nghiệm = TRẢI QUA, LÀM QUA, CẢM NHẬN, TÍCH LŨY, CHIÊM NGHIỆM.",
-      "★ Trọng tâm Cô Dặn • Điền khuyết Khái niệm HĐTN (tr. 144)"
+      "Ghi nhớ chuẩn chuỗi 5 động từ nguyên văn định nghĩa <strong>Trải nghiệm (experience)</strong>: <strong>“trải qua, làm qua, cảm nhận, tích lũy, chiêm nghiệm”</strong> — thể hiện đủ cả mặt hành động trực tiếp, rung động cảm xúc và phản tư đúc kết.",
+      "Chuỗi 5 từ khóa nguyên văn 'Trải nghiệm': Trải qua – Làm qua – Cảm nhận – Tích lũy – Chiêm nghiệm.",
+      "Phòng thi thử • Chương 5"
     ],
     [
       "tk-082", 5, "5.1", "hard", 1,
-      "Điền cặp cụm từ <strong>nguyên văn chuẩn Chương trình GDPT 2018 & Giáo trình Giáo dục học</strong> (trang 145) vào định nghĩa <strong>Hoạt động trải nghiệm</strong> dưới đây:<br/><em>“Hoạt động trải nghiệm là hoạt động giáo dục do nhà giáo dục <strong>(1)....................</strong>, tạo cơ hội cho học sinh tiếp cận thực tế, thể nghiệm các cảm xúc tích cực, khai thác những kinh nghiệm đã có và huy động tổng hợp kiến thức, kĩ năng của các môn học để thực hiện những nhiệm vụ được giao hoặc giải quyết những vấn đề của thực tiễn đời sống...; thông qua đó, <strong>(2)....................</strong> góp phần phát huy tiềm năng sáng tạo và khả năng thích ứng với cuộc sống, môi trường và nghề nghiệp tương lai.”</em>",
+      "Chọn cặp cụm từ đúng nguyên văn theo Chương trình GDPT 2018 điền vào chỗ trống trong định nghĩa <strong>Hoạt động trải nghiệm</strong> sau:<br/><em>“Hoạt động trải nghiệm là hoạt động giáo dục do nhà giáo dục <strong>(1)....................</strong>, tạo cơ hội cho học sinh tiếp cận thực tế, thể nghiệm các cảm xúc tích cực, khai thác những kinh nghiệm đã có và huy động tổng hợp kiến thức, kĩ năng của các môn học để thực hiện những nhiệm vụ được giao hoặc giải quyết những vấn đề của thực tiễn đời sống...; thông qua đó, <strong>(2)....................</strong> góp phần phát huy tiềm năng sáng tạo và khả năng thích ứng với cuộc sống, môi trường và nghề nghiệp tương lai.”</em>",
       [
         "(1) định hướng, thiết kế và hướng dẫn thực hiện — (2) chuyển hóa những kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới",
-        "(1) làm thay toàn bộ kịch bản từ đầu đến cuối — (2) ghi nhớ thuộc lòng toàn bộ các định lí khoa học trừu tượng",
-        "(1) buông lỏng cho học sinh tự phát tổ chức ngoài giờ — (2) xếp loại thứ hạng học lực văn hóa cuối năm học",
-        "(1) truyền thụ một chiều bằng phương pháp thuyết giảng — (2) sao chép nguyên mẫu thao tác của người lớn"
+        "(1) xây dựng kế hoạch, tổ chức và trực tiếp điều hành — (2) tích lũy các tri thức khoa học cơ bản thành hệ thống lí luận, thái độ mới",
+        "(1) định hướng, tổ chức và kiểm tra đánh giá — (2) chuyển hóa các kiến thức môn học thành phẩm chất đạo đức, năng lực nghề nghiệp",
+        "(1) gợi mở, cố vấn và đồng hành hỗ trợ — (2) tổng hợp những kinh nghiệm xã hội thành thói quen hành vi, giá trị chuẩn mực"
       ],
       0,
       [
-        "Chính xác (★ Trọng tâm Ưu tiên 1 cô Kiều dặn học thuộc để điền khuyết [00:37:06] tr. 145): Vế (1) khẳng định vai trò nhà giáo dục là 'định hướng, thiết kế và hướng dẫn thực hiện'; vế (2) khẳng định cơ chế kết tinh ở học sinh là 'chuyển hóa những kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới'.",
-        "Sai: Nhà giáo dục không làm thay kịch bản và HĐTN không nhằm học thuộc lòng định lí trừu tượng.",
-        "Sai: HĐTN là hoạt động giáo dục bắt buộc có định hướng sư phạm chứ không phải tự phát ngoài giờ.",
-        "Sai: Thuyết giảng một chiều và sao chép máy móc trái ngược hoàn toàn với bản chất HĐTN."
+        "Chính xác: Khớp nguyên văn từng chữ của định nghĩa Hoạt động trải nghiệm trong CT GDPT 2018: nhà giáo dục '(1) định hướng, thiết kế và hướng dẫn thực hiện' và thông qua đó '(2) chuyển hóa những kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới'.",
+        "Bẫy rất mượt về mặt ngữ nghĩa! Nhưng nguyên văn CT 2018 không dùng 'trực tiếp điều hành' ở vế (1) và nhấn mạnh 'chuyển hóa những kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới' ở vế (2).",
+        "Bẫy sát nghĩa: vế (1) thiếu 'thiết kế' và vế (2) đánh tráo nguồn chuyển hóa (nguyên văn là chuyển hóa 'kinh nghiệm đã trải qua' chứ không chỉ 'kiến thức môn học').",
+        "Cả hai vế đều diễn giải lại bằng từ đồng nghĩa nhưng không khớp nguyên văn định nghĩa trong Chương trình GDPT 2018."
       ],
-      "<strong>★ Định nghĩa chuẩn Hoạt động trải nghiệm bắt buộc thuộc từ khóa (tr. 145):</strong><br/>• Vai trò nhà giáo dục: <strong>định hướng, thiết kế và hướng dẫn thực hiện</strong>;<br/>• Hoạt động của HS: <strong>tiếp cận thực tế, thể nghiệm các cảm xúc tích cực, khai thác những kinh nghiệm đã có và huy động tổng hợp kiến thức, kĩ năng của các môn học</strong>;<br/>• Kết quả chuyển hóa: <strong>chuyển hóa những kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới</strong>.",
-      "★ Điền khuyết HĐTN (tr. 145): Nhà GD [định hướng, thiết kế & hướng dẫn thực hiện] → HS [tiếp cận thực tế, thể nghiệm cảm xúc tích cực...] → [chuyển hóa kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới].",
-      "★ Trọng tâm Cô Dặn • Điền khuyết Khái niệm HĐTN (tr. 145)"
+      "Học thuộc chính xác hai cụm từ khóa cốt tử trong định nghĩa <strong>Hoạt động trải nghiệm (CT 2018)</strong>:<br/>• Vế (1) — Vai trò nhà giáo dục: <strong>định hướng, thiết kế và hướng dẫn thực hiện</strong>.<br/>• Vế (2) — Cơ chế chuyển hóa ở học sinh: <strong>chuyển hóa những kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới</strong>.",
+      "Điền khuyết HĐTN: (1) định hướng, thiết kế và hướng dẫn thực hiện • (2) chuyển hóa những kinh nghiệm đã trải qua thành tri thức mới, hiểu biết mới, kĩ năng mới.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-083", 5, "5.1", "medium", 2,
-      "Hoàn thành đoạn trích mô tả cơ chế tâm lí – sư phạm của <strong>phương thức giáo dục qua trải nghiệm</strong> trong giáo trình (trang 145):<br/><em>“...nhằm huy động <strong>(1)....................</strong>, tạo cơ hội cho học sinh tiếp xúc (thông qua các giác quan), thực hiện thao tác (thực hành, thử nghiệm, luyện tập...) với đối tượng/nhiệm vụ học tập; khuyến khích học sinh <strong>(2)....................</strong> cho bản thân những kinh nghiệm mới; qua đó hình thành kiến thức, kĩ năng và thái độ, giá trị mới.”</em>",
+      "tk-083", 5, "5.1", "hard", 2,
+      "Hoàn thành cặp cụm từ còn thiếu trong trình tự <strong>05 pha của cơ chế học qua trải nghiệm</strong> (kế thừa mô hình D. Kolb):<br/><em>“...nhằm huy động <strong>(1)....................</strong>, tạo cơ hội cho học sinh tiếp xúc (thông qua các giác quan), thực hiện thao tác (thực hành, thử nghiệm, luyện tập...) với đối tượng/nhiệm vụ học tập; khuyến khích học sinh <strong>(2)....................</strong> cho bản thân những kinh nghiệm mới; qua đó hình thành kiến thức, kĩ năng và thái độ, giá trị mới.”</em>",
       [
         "(1) kinh nghiệm sẵn có — (2) suy ngẫm, hình thành xúc cảm và đúc kết",
-        "(1) nguồn kinh phí tài trợ — (2) học vẹt theo văn mẫu có sẵn",
-        "(1) áp lực điểm số thi cử — (2) bắt chước thụ động không cần phản tư",
-        "(1) mệnh lệnh kỉ luật — (2) ghi chép nguyên văn lời giảng của thầy cô"
+        "(1) kiến thức nền tảng — (2) ghi chép, phân loại và hệ thống hóa",
+        "(1) kinh nghiệm sẵn có — (2) thảo luận, tranh biện và kiểm chứng",
+        "(1) động cơ hứng thú — (2) suy ngẫm, khái quát và bảo vệ quan điểm"
       ],
       0,
       [
-        "Chính xác: Chu trình 5 pha trải nghiệm ở trang 145 đi từ (1) huy động 'kinh nghiệm sẵn có' → tiếp xúc giác quan → thực hiện thao tác hành động → (2) 'suy ngẫm, hình thành xúc cảm và đúc kết' thành kinh nghiệm, giá trị mới.",
-        "Sai: Không liên quan đến kinh phí hay học vẹt văn mẫu.",
-        "Sai: Thiếu khâu phản tư/suy ngẫm thì hành động chỉ là va chạm cơ học chứ chưa thành trải nghiệm giáo dục.",
-        "Sai: Ghi chép lời giảng một chiều không phải cơ chế học qua trải nghiệm."
+        "Chính xác: Chu trình 5 pha trải nghiệm khởi đầu bằng huy động '(1) kinh nghiệm sẵn có' → tiếp xúc giác quan → thao tác thực hành → '(2) suy ngẫm, hình thành xúc cảm và đúc kết' thành kinh nghiệm mới.",
+        "Sai cả 2 vế: Pha 1 huy động vốn sống ('kinh nghiệm sẵn có'), và Pha 4–5 là phản tư nội tâm ('suy ngẫm, hình thành xúc cảm và đúc kết') chứ không chỉ ghi chép, phân loại.",
+        "Bẫy rất sát vì giữ đúng vế (1) 'kinh nghiệm sẵn có', nhưng vế (2) thay yếu tố cốt lõi 'suy ngẫm, hình thành xúc cảm và đúc kết' bằng thao tác thảo luận bên ngoài!",
+        "Sai ở vế (1) ('kinh nghiệm sẵn có' chứ không phải 'động cơ hứng thú') và sai ở cụm cuối vế (2)."
       ],
-      "Theo trang 145 giáo trình, một hoạt động chỉ thực sự trở thành <strong>trải nghiệm có giá trị giáo dục</strong> khi dẫn dắt học sinh đi trọn chu trình: đánh thức <strong>kinh nghiệm sẵn có</strong> → <strong>tiếp xúc giác quan</strong> → <strong>thao tác thực hành</strong> → <strong>suy ngẫm (phản tư), hình thành xúc cảm và đúc kết</strong> giá trị mới.",
-      "Chu trình trải nghiệm tr. 145: Kinh nghiệm sẵn có → Tiếp xúc giác quan → Thao tác → Suy ngẫm, xúc cảm & đúc kết!",
-      "★ Trọng tâm Cô Dặn • Điền khuyết Cơ chế trải nghiệm (tr. 145)"
+      "Ghi nhớ chính xác chu trình 5 pha của phương thức trải nghiệm: <strong>(1) Huy động kinh nghiệm sẵn có</strong> → <strong>(2) Tiếp xúc qua giác quan</strong> → <strong>(3) Thực hiện thao tác thực hành</strong> → <strong>(4) Suy ngẫm, hình thành xúc cảm (phản tư)</strong> → <strong>(5) Đúc kết kinh nghiệm, giá trị mới</strong>.",
+      "5 pha trải nghiệm: Kinh nghiệm sẵn có → Tiếp xúc giác quan → Thao tác → Suy ngẫm, hình thành xúc cảm & đúc kết.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-084", 5, "5.2", "easy", 1,
-      "Theo Chương trình Hoạt động trải nghiệm và Hoạt động trải nghiệm, hướng nghiệp (giáo trình trang 147–149 — chi tiết <em>“đáp án cứng”</em> giảng viên nhấn mạnh nhiều lần), nội dung chương trình được cấu trúc thành <strong>04 mạch nội dung chính</strong> nào?",
+      "tk-084", 5, "5.2", "hard", 1,
+      "Xét hệ thống mục tiêu và nội dung của chương trình Hoạt động trải nghiệm / Hoạt động trải nghiệm, hướng nghiệp, bộ ba <strong>Năng lực đặc thù</strong> và bộ bốn <strong>Mạch nội dung</strong> tương ứng chính xác là:",
       [
-        "(1) Hoạt động hướng vào bản thân; (2) Hoạt động hướng đến xã hội; (3) Hoạt động hướng đến tự nhiên; (4) Hoạt động hướng nghiệp.",
-        "(1) Hoạt động nhận thức văn hóa; (2) Hoạt động thể dục thể thao; (3) Hoạt động vui chơi giải trí; (4) Hoạt động thi học sinh giỏi.",
-        "(1) Sinh hoạt dưới cờ; (2) Sinh hoạt lớp; (3) Hoạt động giáo dục theo chủ đề; (4) Hoạt động câu lạc bộ.",
-        "(1) Phương thức khám phá; (2) Phương thức thể nghiệm, tương tác; (3) Phương thức cống hiến; (4) Phương thức nghiên cứu."
+        "3 Năng lực đặc thù: Thích ứng với cuộc sống; Thiết kế và tổ chức hoạt động; Định hướng nghề nghiệp — 4 Mạch nội dung: Hướng vào bản thân; Hướng đến xã hội; Hướng đến tự nhiên; Hướng nghiệp.",
+        "3 Năng lực đặc thù: Tự chủ và tự học; Giao tiếp và hợp tác; Giải quyết vấn đề và sáng tạo — 4 Mạch nội dung: Hướng vào bản thân; Hướng đến xã hội; Hướng đến tự nhiên; Hướng nghiệp.",
+        "3 Năng lực đặc thù: Thích ứng với cuộc sống; Thiết kế và tổ chức hoạt động; Định hướng nghề nghiệp — 4 Mạch nội dung: Sinh hoạt dưới cờ; Sinh hoạt lớp; HĐGD theo chủ đề; Câu lạc bộ.",
+        "3 Năng lực đặc thù: Khám phá bản thân; Thiết kế và tổ chức hoạt động; Lựa chọn nghề nghiệp — 4 Mạch nội dung: Khám phá; Thể nghiệm, tương tác; Cống hiến; Nghiên cứu."
       ],
       0,
       [
-        "Chính xác (★ Đáp án cứng cô Kiều nhắc đi nhắc lại [00:37:13]): Nội dung HĐTN gồm đúng 4 MẠCH NỘI DUNG: Hướng vào bản thân • Hướng đến xã hội • Hướng đến tự nhiên • Hướng nghiệp!",
-        "Sai: Đây không phải tên 4 mạch nội dung trong Chương trình HĐTN 2018.",
-        "Bẫy rất dễ nhầm! Sinh hoạt dưới cờ, Sinh hoạt lớp, HĐGD theo chủ đề, CLB là 4 LOẠI HÌNH TỔ CHỨC (Mục 5.3.1), không phải 4 mạch nội dung!",
-        "Bẫy rất dễ nhầm! Khám phá, Thể nghiệm tương tác, Cống hiến, Nghiên cứu là 4 NHÓM PHƯƠNG THỨC TỔ CHỨC (Mục 5.3.2), không phải 4 mạch nội dung!"
+        "Chính xác: Khớp trọn vẹn cả 3 năng lực đặc thù riêng của HĐTN-HN (Thích ứng với cuộc sống; Thiết kế và tổ chức hoạt động; Định hướng nghề nghiệp) lẫn 4 mạch nội dung chính (Bản thân – Xã hội – Tự nhiên – Hướng nghiệp).",
+        "Bẫy rất hay dính! Vế 4 mạch nội dung đúng nhưng 3 năng lực nêu ở vế đầu lại là 3 NĂNG LỰC CHUNG của toàn CT GDPT 2018 chứ không phải 3 năng lực đặc thù của HĐTN-HN!",
+        "Bẫy tráo loại hình sang mạch nội dung! Sinh hoạt dưới cờ, Sinh hoạt lớp, HĐGD theo chủ đề, Câu lạc bộ là 4 LOẠI HÌNH TỔ CHỨC chứ không phải 4 mạch nội dung!",
+        "Sai cả 2 vế: vế đầu nhầm tiểu mạch thành tên năng lực, vế sau tráo 4 NHÓM PHƯƠNG THỨC sang 4 mạch nội dung!"
       ],
-      "<strong>Phân biệt 3 bộ số 4 kinh điển của Chương 5 để không bao giờ chọn nhầm:</strong><br/>• <strong>4 MẠCH NỘI DUNG:</strong> <em>Hướng vào bản thân – Hướng đến xã hội – Hướng đến tự nhiên – Hướng nghiệp</em>.<br/>• <strong>4 LOẠI HÌNH TỔ CHỨC:</strong> <em>Sinh hoạt dưới cờ – Sinh hoạt lớp – HĐGD theo chủ đề – Câu lạc bộ</em>.<br/>• <strong>4 NHÓM PHƯƠNG THỨC:</strong> <em>Thể nghiệm, tương tác – Khám phá – Cống hiến – Nghiên cứu</em>.",
-      "★ Đáp án cứng cô dặn: 4 MẠCH NỘI DUNG HĐTN = Bản thân + Xã hội + Tự nhiên + Hướng nghiệp (đừng nhầm với 4 Loại hình hay 4 Phương thức!).",
-      "★ Trọng tâm Cô Dặn • 4 Mạch nội dung HĐTN (tr. 147–149)"
+      "Không bao giờ trộn lẫn 4 bộ khung của Chương 5:<br/>• <strong>3 Năng lực đặc thù HĐTN:</strong> Thích ứng với cuộc sống • Thiết kế và tổ chức hoạt động • Định hướng nghề nghiệp.<br/>• <strong>4 Mạch nội dung:</strong> Hướng vào bản thân • Hướng đến xã hội • Hướng đến tự nhiên • Hướng nghiệp.<br/>• <strong>4 Loại hình tổ chức:</strong> Sinh hoạt dưới cờ • Sinh hoạt lớp • HĐGD theo chủ đề • Câu lạc bộ.<br/>• <strong>4 Nhóm phương thức:</strong> Thể nghiệm, tương tác • Khám phá • Cống hiến • Nghiên cứu.",
+      "Tách bạch 4 bộ khung HĐTN: 3 NL đặc thù (≠ 3 NL chung!) • 4 Mạch ND ≠ 4 Loại hình ≠ 4 Phương thức.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-085", 5, "5.2", "medium", 2,
-      "Theo Bảng phân bổ tỷ trọng thời lượng 04 mạch nội dung Hoạt động trải nghiệm, hướng nghiệp ở 3 cấp học (trang 149), cặp số liệu và quy luật nào sau đây là <strong>CHÍNH XÁC</strong>?",
+      "tk-085", 5, "5.2", "hard", 2,
+      "Với định mức 105 tiết/năm học ở mọi khối lớp, hãy tính tổng số tiết dành cho mạch <strong>Hoạt động hướng nghiệp</strong> trong toàn cấp THCS (4 năm học) và xác định tiểu mạch chứa nội dung <em>“thể hiện sự quan tâm, chăm sóc người thân và thực hiện trách nhiệm với các thành viên trong gia đình”</em>!",
       [
-        "Ở cấp Tiểu học tỷ trọng 4 mạch (Bản thân – Xã hội – Tự nhiên – Hướng nghiệp) lần lượt là 60% – 20% – 10% – 10%; THCS là 40% – 25% – 15% – 20%; THPT là 30% – 25% – 15% – 30%.",
-        "Ở cả ba cấp Tiểu học, THCS và THPT, mạch Hoạt động hướng vào bản thân đều chiếm 60% và mạch Hướng nghiệp đều chiếm 10%.",
-        "Ở cấp THPT, mạch Hoạt động hướng đến tự nhiên chiếm tỷ trọng cao nhất là 40%, còn mạch Hướng nghiệp chỉ chiếm 15%.",
-        "Tiểu nội dung 'Hoạt động chăm sóc gia đình' được xếp vào mạch Hoạt động hướng vào bản thân ở cả ba cấp học."
+        "84 tiết (20% × 105 × 4 năm) — Tiểu nội dung Chăm sóc gia đình thuộc mạch Hoạt động hướng đến xã hội.",
+        "84 tiết (20% × 105 × 4 năm) — Tiểu nội dung Chăm sóc gia đình thuộc mạch Hoạt động hướng vào bản thân.",
+        "126 tiết (30% × 105 × 4 năm) — Tiểu nội dung Chăm sóc gia đình thuộc mạch Hoạt động hướng đến xã hội.",
+        "63 tiết (15% × 105 × 4 năm) — Tiểu nội dung Chăm sóc gia đình thuộc mạch Hoạt động hướng đến tự nhiên."
       ],
       0,
       [
-        "Chính xác: Khớp 100% Bảng 5.1 trang 149 giáo trình: Tiểu học (60–20–10–10), THCS (40–25–15–20), THPT (30–25–15–30).",
-        "Sai: Tỷ trọng biến đổi mạnh giữa 3 cấp học (Hướng vào bản thân giảm 60% → 40% → 30%; Hướng nghiệp tăng 10% → 20% → 30%).",
-        "Sai: Ở THPT, Hướng đến tự nhiên chỉ chiếm 15%, còn Hướng vào bản thân và Hướng nghiệp cùng chiếm cao nhất là 30%.",
-        "Sai bẫy kinh điển: 'Chăm sóc gia đình' thuộc mạch Hoạt động HƯỚNG ĐẾN XÃ HỘI (cùng Xây dựng nhà trường & Xây dựng cộng đồng), không thuộc mạch Hướng vào bản thân!"
+        "Chính xác: Ở THCS, tỷ trọng 4 mạch là 40% – 25% – 15% – 20%, nên mạch Hướng nghiệp chiếm 20% × 105 = 21 tiết/năm → toàn cấp THCS 4 năm = 21 × 4 = 84 tiết! Và 'Chăm sóc gia đình' thuộc mạch Hoạt động HƯỚNG ĐẾN XÃ HỘI (cùng Xây dựng nhà trường & Xây dựng cộng đồng).",
+        "Bẫy kép siêu hiểm! Tính số tiết 84 tiết hoàn toàn đúng nhưng lại sập bẫy xếp 'Chăm sóc gia đình' vào mạch Hướng vào bản thân (gia đình là tế bào xã hội nên thuộc mạch HƯỚNG ĐẾN XÃ HỘI!).",
+        "Sai tỷ trọng: 30% là tỷ trọng mạch Hướng nghiệp ở cấp THPT (3 năm = 94,5 tiết), không phải ở cấp THCS (20%).",
+        "Sai cả tỷ trọng (15% là mạch Hướng đến tự nhiên) lẫn tiểu mạch."
       ],
-      "Ghi nhớ bảng tỷ trọng <strong>4 mạch nội dung HĐTN</strong> (tr. 149) nối liền Chương trình tổng thể & Chương trình HĐTN:<br/>• <strong>Tiểu học:</strong> <code>60% – 20% – 10% – 10%</code><br/>• <strong>THCS:</strong> <code>40% – 25% – 15% – 20%</code><br/>• <strong>THPT:</strong> <code>30% – 25% – 15% – 30%</code>.",
-      "Công thức nhớ 3 dòng tỷ trọng HĐTN: TH (60-20-10-10) • THCS (40-25-15-20) • THPT (30-25-15-30).",
-      "★ Trọng tâm Cô Dặn • Bảng tỷ trọng 4 mạch HĐTN (tr. 149)"
+      "Kiểm tra nhanh 2 bước:<br/>1. <strong>Tính số tiết:</strong> Bảng tỷ trọng THCS = <code>40% Bản thân – 25% Xã hội – 15% Tự nhiên – 20% Hướng nghiệp</code> → 1 năm Hướng nghiệp = <code>105 × 20% = 21 tiết</code> → 4 năm THCS = <strong>84 tiết</strong>.<br/>2. <strong>Phân loại tiểu mạch:</strong> Gia đình là tế bào đầu tiên của xã hội nên <em>Chăm sóc gia đình</em> thuộc mạch <strong>Hoạt động hướng đến xã hội</strong>.",
+      "THCS (40-25-15-20): Hướng nghiệp = 20% × 105 × 4 = 84 tiết • 'Chăm sóc gia đình' → Mạch HƯỚNG ĐẾN XÃ HỘI!",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-086", 5, "5.3", "easy", 1,
-      "Theo Mục 5.3 giáo trình Giáo dục học (tr. 150–158 — mục giảng viên dặn vẽ sơ đồ tư duy học kỹ), <strong>Hình thức (Phương thức) thể nghiệm, tương tác</strong> bao gồm <strong>04 phương pháp/hình thức tổ chức cụ thể</strong> nào?",
+      "tk-086", 5, "5.3", "hard", 1,
+      "Trong bốn nhóm phương thức (hình thức) tổ chức Hoạt động trải nghiệm, tập hợp các phương pháp/hình thức cụ thể nào sau đây thuộc trọn vẹn về <strong>Phương thức Thể nghiệm, tương tác</strong>?",
       [
-        "(1) Tọa đàm, hội nghị, hội thảo chuyên đề; (2) Diễn đàn, giao lưu; (3) Tổ chức trò chơi; (4) Sân khấu tương tác.",
-        "(1) Tham quan; (2) Cắm trại; (3) Thực địa; (4) Dã ngoại sinh thái.",
-        "(1) Hoạt động tình nguyện; (2) Hoạt động nhân đạo; (3) Lao động công ích; (4) Tuyên truyền cộng đồng.",
-        "(1) Khảo sát, điều tra; (2) Đề tài nghiên cứu khoa học của học sinh; (3) Tổ chức dự án; (4) Sáng tạo công nghệ."
+        "Hội thảo/tọa đàm chuyên đề; Diễn đàn/giao lưu; Tổ chức trò chơi; Sân khấu tương tác.",
+        "Hội thảo/tọa đàm chuyên đề; Diễn đàn/giao lưu; Tổ chức dự án; Sân khấu tương tác.",
+        "Diễn đàn/giao lưu; Tổ chức trò chơi; Cắm trại tập thể; Sân khấu tương tác.",
+        "Hội thảo/tọa đàm chuyên đề; Khảo sát điều tra; Tổ chức trò chơi; Sân khấu tương tác."
       ],
       0,
       [
-        "Chính xác (★ Đúng 4 phương pháp cô Kiều liệt kê ở trang 7 tài liệu ôn tập [00:37:41]): Hình thức thể nghiệm, tương tác gồm 4 phương pháp: Hội thảo/hội nghị/tọa đàm • Diễn đàn/giao lưu • Trò chơi • Sân khấu tương tác!",
-        "Đây là các hoạt động thuộc Hình thức (Phương thức) KHÁM PHÁ (tr. 158–160).",
-        "Đây là các hoạt động thuộc Hình thức (Phương thức) CỐNG HIẾN (tr. 160–163).",
-        "Đây là các hoạt động thuộc Hình thức (Phương thức) NGHIÊN CỨU (tr. 164–168)."
+        "Chính xác: Phương thức Thể nghiệm, tương tác gồm đúng 4 hình thức/phương pháp tiêu biểu: (1) Hội thảo, hội nghị, tọa đàm chuyên đề; (2) Diễn đàn, giao lưu; (3) Tổ chức trò chơi; (4) Sân khấu tương tác.",
+        "Bẫy kinh điển nhất Chương 5! 'Tổ chức dự án' thuộc Phương thức NGHIÊN CỨU, không thuộc Thể nghiệm, tương tác!",
+        "Bẫy rất dễ nhầm! 'Cắm trại' (dù có hoạt động tập thể vui chơi) được xếp vào Phương thức KHÁM PHÁ (cùng tham quan, thực địa, dã ngoại)!",
+        "Sai vì 'Khảo sát điều tra' thuộc Phương thức NGHIÊN CỨU."
       ],
-      "<strong>Mindmap Mục 5.3 cô Kiều dặn bắt buộc thuộc hết:</strong><br/>1. <strong>Thể nghiệm, tương tác (4 PP):</strong> <em>Hội thảo (tọa đàm) • Diễn đàn (giao lưu) • Trò chơi • Sân khấu tương tác</em>.<br/>2. <strong>Khám phá:</strong> <em>Tham quan, thực địa, cắm trại, dã ngoại</em>.<br/>3. <strong>Cống hiến:</strong> <em>Tình nguyện, nhân đạo, lao động công ích, tuyên truyền</em>.<br/>4. <strong>Nghiên cứu:</strong> <em>Khảo sát điều tra, NCKH của học sinh, tổ chức dự án, sáng tạo KHKT</em>.",
-      "★ 4 PP của Hình thức THỂ NGHIỆM, TƯƠNG TÁC cô dặn: Hội thảo + Diễn đàn + Trò chơi + Sân khấu tương tác.",
-      "★ Trọng tâm Cô Dặn • Mindmap Mục 5.3 HĐTN (tr. 150–158)"
+      "Ghi nhớ sạch bẫy ranh giới của <strong>Phương thức Thể nghiệm, tương tác</strong>: chỉ gồm <strong>Hội thảo/tọa đàm • Diễn đàn/giao lưu • Trò chơi • Sân khấu tương tác</strong>. Tuyệt đối loại ngay <em>Tổ chức dự án / Khảo sát</em> (Nghiên cứu) và <em>Cắm trại / Tham quan</em> (Khám phá).",
+      "Thể nghiệm, tương tác (4 PP): Hội thảo + Diễn đàn + Trò chơi + Sân khấu tương tác (Loại Dự án & Cắm trại!).",
+      "Phòng thi thử • Chương 5"
     ],
     [
       "tk-087", 5, "5.3", "hard", 1,
-      "Cùng đưa học sinh khối 10 đến Khu di tích lịch sử Địa đạo Củ Chi trong một buổi ngoại khóa:<br/>• <strong>Đoàn lớp 10A</strong> được hướng dẫn đi <strong>quan sát hệ thống hầm hào, nghe thuyết minh và ghi chép tư liệu</strong> để tìm hiểu truyền thống đấu tranh của cha ông;<br/>• <strong>Đoàn lớp 10B</strong> được phân công dụng cụ trực tiếp <strong>quét dọn lá khô, thu gom rác thải và chăm sóc bồn cây xanh</strong> xung quanh đền tưởng niệm để làm đẹp cảnh quan chung.<br/>Áp dụng mẹo <em>“đọc kỹ động từ và mục đích hoạt động”</em> giảng viên đã dặn, hãy xác định đúng phương pháp và nhóm hình thức tổ chức của lớp 10A và lớp 10B!",
+      "Cùng đưa học sinh khối 10 tới Khu di tích lịch sử Địa đạo Củ Chi trong một chuyến đi ngoại khóa:<br/>• <strong>Lớp 10A</strong> tổ chức cho học sinh đi <em>quan sát hệ thống địa đạo, nghe thuyết minh lịch sử, phỏng vấn nhân chứng và ghi chép tư liệu</em> về cuộc sống chiến đấu của quân dân thời kháng chiến.<br/>• <strong>Lớp 10B</strong> phân công các tổ mang dụng cụ đến <em>quét dọn khuôn viên, thu gom rác thải nhựa và chăm sóc hàng cây xanh</em> quanh đền tưởng niệm liệt sĩ.<br/>Hoạt động của lớp 10A và lớp 10B lần lượt thuộc phương pháp và nhóm phương thức tổ chức nào?",
       [
-        "Lớp 10A: Tham quan (thuộc Hình thức Khám phá) — Lớp 10B: Lao động công ích (thuộc Hình thức Cống hiến).",
-        "Cả lớp 10A và lớp 10B đều là Tham quan (thuộc Hình thức Khám phá) vì cùng đi đến Khu di tích Địa đạo Củ Chi.",
-        "Lớp 10A: Diễn đàn (thuộc Hình thức Thể nghiệm, tương tác) — Lớp 10B: Tổ chức dự án (thuộc Hình thức Nghiên cứu).",
-        "Lớp 10A: Lao động công ích (thuộc Hình thức Cống hiến) — Lớp 10B: Tham quan (thuộc Hình thức Khám phá)."
+        "Lớp 10A: Tham quan (Phương thức Khám phá) — Lớp 10B: Lao động công ích (Phương thức Cống hiến).",
+        "Cả lớp 10A và lớp 10B đều là Thực địa (Phương thức Khám phá) vì cùng tổ chức trải nghiệm ngoài nhà trường tại một khu di tích lịch sử.",
+        "Lớp 10A: Khảo sát điều tra (Phương thức Nghiên cứu) — Lớp 10B: Tham quan (Phương thức Khám phá).",
+        "Lớp 10A: Lao động công ích (Phương thức Cống hiến) — Lớp 10B: Hoạt động tình nguyện (Phương thức Thể nghiệm, tương tác)."
       ],
       0,
       [
-        "Chính xác (★ Tình huống mẫu cô Kiều dặn ở trang 2 & trang 7 tài liệu ôn tập): Không nhìn tên địa điểm mà phải đọc ĐỘNG TỪ / MỤC ĐÍCH! Đưa HS đến để 'nhìn, quan sát, tìm hiểu cái mới' = Tham quan (Khám phá); đưa HS đến để 'làm sạch, dọn vệ sinh, đóng góp sức lực vì cộng đồng' = Lao động công ích (Cống hiến)!",
-        "Sai bẫy địa điểm! Cùng đến một địa điểm nhưng mục đích hoạt động khác nhau thì thuộc hai phương thức hoàn toàn khác nhau.",
-        "Sai: Không có hoạt động tranh biện diễn đàn hay triển khai dự án nghiên cứu trong mô tả trên.",
-        "Sai vì tráo ngược hoàn toàn hoạt động của lớp 10A và lớp 10B."
+        "Chính xác: Phân định dựa trên mục đích và động từ hành động cốt lõi của học sinh chứ không dựa vào tên địa điểm: lớp 10A đến để quan sát, tìm hiểu, ghi chép tri thức lịch sử → Tham quan (Khám phá); lớp 10B đến để trực tiếp quét dọn, thu gom rác, trồng chăm sóc cây vì lợi ích chung → Lao động công ích (Cống hiến).",
+        "Bẫy địa điểm! Không gian ngoài nhà trường chỉ là bối cảnh; cùng một địa điểm nhưng mục đích trải nghiệm khác nhau sẽ thuộc hai phương thức khác nhau.",
+        "Sai cả 2 vế: lớp 10A là tham quan tìm hiểu di tích chứ không phải triển khai quy trình điều tra khoa học; lớp 10B trực tiếp lao động làm sạch môi trường chung nên là Lao động công ích (Cống hiến).",
+        "Sai hoàn toàn cả lớp 10A lẫn nhóm phương thức của Hoạt động tình nguyện (thuộc Cống hiến, không thuộc Thể nghiệm, tương tác)."
       ],
-      "<strong>★ Mẹo giải tình huống Chương 5 của cô Kiều:</strong> Đừng bị đánh lừa bởi danh từ chỉ địa điểm (công viên, bảo tàng, khu di tích, bờ biển...), hãy gạch chân ngay <strong>động từ hành động chính</strong>:<br/>• Đến đó để <em>“nhìn / quan sát / tìm hiểu”</em> → <strong>Tham quan, thực địa (Hình thức Khám phá)</strong>;<br/>• Đến đó để <em>“làm / dọn dẹp / trồng cây / giúp đỡ cộng đồng”</em> → <strong>Lao động công ích, tình nguyện (Hình thức Cống hiến)</strong>.",
-      "★ Mẹo động từ cô dặn: Đến đó để NHÌN/TÌM HIỂU = Tham quan (Khám phá) • Đến đó để LÀM/PHỤC VỤ CỘNG ĐỒNG = Lao động công ích (Cống hiến)!",
-      "★ Trọng tâm Cô Dặn • Bẫy động từ tình huống Mục 5.3 (tr. 158–163)"
+      "Khi phân loại tình huống Hoạt động trải nghiệm, luôn xác định <strong>mục đích &amp; động từ hành động chủ đạo</strong>: đến địa điểm để <em>quan sát, tìm hiểu, mở rộng hiểu biết thực tế</em> → <strong>Tham quan / Thực địa (Khám phá)</strong>; đến địa điểm để <em>đóng góp sức lao động, tạo giá trị phục vụ cộng đồng</em> → <strong>Lao động công ích / Tình nguyện (Cống hiến)</strong>.",
+      "Đừng nhìn địa điểm, hãy nhìn ĐỘNG TỪ & MỤC ĐÍCH: Quan sát/tìm hiểu = Tham quan (Khám phá) • Dọn dẹp/chăm sóc vì cộng đồng = Lao động công ích (Cống hiến).",
+      "Phòng thi thử • Chương 5"
     ],
     [
       "tk-088", 5, "5.3", "hard", 2,
-      "Ba nhóm học sinh trường THPT thực hiện ba hoạt động gắn với chủ đề bảo vệ sông Sài Gòn:<br/>• <strong>Nhóm 1:</strong> Ra quân vớt rác nhựa ven bờ kè và phát tờ rơi vận động người dân không xả rác xuống sông;<br/>• <strong>Nhóm 2:</strong> Tổ chức vở kịch ngắn dừng ở cao trào một hộ dân lén đổ nước thải ra kênh, rồi mời khán giả bên dưới lên sân khấu nhập vai thuyết phục hộ dân đó;<br/>• <strong>Nhóm 3:</strong> Thu mẫu nước ở 3 điểm cống, đo chỉ số pH – độ đục trong phòng thí nghiệm và viết báo cáo đề xuất giải pháp lọc sinh học.<br/>Ba hoạt động của Nhóm 1, Nhóm 2, Nhóm 3 lần lượt thuộc <strong>nhóm hình thức (phương thức) tổ chức HĐTN</strong> nào?",
+      "Ba câu lạc bộ học sinh THPT cùng triển khai hoạt động hưởng ứng chủ đề bảo vệ môi trường ven sông:<br/>(I) Nhóm 1 lấy mẫu nước tại 4 đoạn kênh, đo chỉ số pH – độ đục trong phòng thí nghiệm để viết báo cáo đề xuất mô hình lọc nước sinh học.<br/>(II) Nhóm 2 tổ chức chuyến đi thực địa quan sát hệ thực vật ngập mặn và ghi nhật kí đa dạng sinh học ven sông.<br/>(III) Nhóm 3 ra quân thu gom rác thải nhựa ven bờ kè và tuyên truyền vận động các hộ tiểu thương giảm túi ni-lông.<br/>Thứ tự các nhóm phương thức tổ chức ứng với (I), (II), (III) lần lượt là:",
       [
-        "Nhóm 1: Hình thức Cống hiến — Nhóm 2: Hình thức Thể nghiệm, tương tác — Nhóm 3: Hình thức Nghiên cứu.",
-        "Nhóm 1: Hình thức Khám phá — Nhóm 2: Hình thức Nghiên cứu — Nhóm 3: Hình thức Cống hiến.",
-        "Nhóm 1: Hình thức Thể nghiệm, tương tác — Nhóm 2: Hình thức Khám phá — Nhóm 3: Hình thức Nghiên cứu.",
-        "Cả ba nhóm đều thuộc Hình thức Khám phá vì cùng lấy chủ đề dòng sông tại địa phương."
+        "(I) Nghiên cứu — (II) Khám phá — (III) Cống hiến.",
+        "(I) Khám phá — (II) Thể nghiệm, tương tác — (III) Cống hiến.",
+        "(I) Nghiên cứu — (II) Cống hiến — (III) Thể nghiệm, tương tác.",
+        "(I) Thực nghiệm — (II) Nghiên cứu — (III) Khám phá."
       ],
       0,
       [
-        "Chính xác: Nhóm 1 (lao động công ích + tuyên truyền cộng đồng) = Cống hiến; Nhóm 2 (sân khấu tương tác) = Thể nghiệm, tương tác; Nhóm 3 (khảo sát thực nghiệm + đề tài NCKH/dự án) = Nghiên cứu.",
-        "Sai cả 3 vị trí ghép nối.",
-        "Sai vị trí của Nhóm 1 và Nhóm 2.",
-        "Sai: Cùng một chủ đề nhưng phương thức tác động của 3 nhóm thuộc 3 nhóm hình thức khác nhau trong Mục 5.3."
+        "Chính xác: (I) lấy mẫu đo đạc phân tích khoa học và thiết kế mô hình giải pháp → Phương thức Nghiên cứu; (II) đi thực địa quan sát hệ sinh thái tự nhiên → Phương thức Khám phá; (III) thu gom rác công ích + tuyên truyền phục vụ cộng đồng → Phương thức Cống hiến.",
+        "Sai ở (I) và (II): đo đạc thí nghiệm đề xuất mô hình là Nghiên cứu, còn đi thực địa quan sát tự nhiên là Khám phá chứ không phải Thể nghiệm, tương tác.",
+        "Sai ở (II) và (III): ghi nhật kí thực địa là Khám phá; thu gom rác + tuyên truyền cộng đồng là Cống hiến.",
+        "Sai: 'Thực nghiệm' không phải tên một trong 4 nhóm phương thức tổ chức HĐTN (4 nhóm chuẩn: Khám phá; Thể nghiệm, tương tác; Cống hiến; Nghiên cứu)."
       ],
-      "Ghép nhanh động từ vào <strong>4 hình thức Mục 5.3</strong>: <em>Vớt rác, tuyên truyền vì lợi ích cộng đồng</em> → <strong>Cống hiến</strong>; <em>Diễn kịch mở tương tác khán giả</em> → <strong>Thể nghiệm, tương tác</strong>; <em>Lấy mẫu đo đạc thực nghiệm, viết báo cáo giải pháp</em> → <strong>Nghiên cứu</strong>; <em>Đi thực địa quan sát cảnh quan</em> → <strong>Khám phá</strong>.",
-      "Lao động công ích/tuyên truyền = Cống hiến • Kịch mở nhập vai = Thể nghiệm tương tác • Đo đạc thực nghiệm/dự án = Nghiên cứu.",
-      "★ Trọng tâm Cô Dặn • Phân loại 4 hình thức Mục 5.3 (tr. 150–168)"
+      "Đối chiếu nhanh 4 động lực cốt lõi của 4 nhóm phương thức HĐTN: <strong>Nghiên cứu</strong> (khảo sát số liệu, thực nghiệm, đề tài NCKH, dự án tạo giải pháp) • <strong>Khám phá</strong> (tham quan, thực địa, cắm trại quan sát thế giới thực) • <strong>Cống hiến</strong> (tình nguyện, nhân đạo, lao động công ích, tuyên truyền cộng đồng) • <strong>Thể nghiệm, tương tác</strong> (hội thảo, diễn đàn, trò chơi, sân khấu tương tác).",
+      "Đo mẫu viết báo cáo/mô hình = Nghiên cứu • Thực địa quan sát = Khám phá • Nhặt rác, tuyên truyền cộng đồng = Cống hiến.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-089", 5, "5.3", "medium", 1,
-      "Theo giáo trình Giáo dục học (trang 151–153 — chi tiết giảng viên dặn học kỹ trong Mục 5.3), khi tổ chức phương pháp <strong>Hội thảo chuyên đề</strong> hoặc <strong>Diễn đàn</strong> cho học sinh, <strong>người chủ trì (người điều khiển)</strong> cần đáp ứng những yêu cầu cốt lõi nào?",
+      "tk-089", 5, "5.3", "hard", 1,
+      "Trong phương pháp tổ chức <strong>Hội thảo chuyên đề</strong> và <strong>Diễn đàn</strong> ở trường phổ thông, vai trò và yêu cầu nghiệp vụ cốt lõi đối với <strong>người chủ trì (người điều khiển)</strong> là gì?",
       [
-        "Nắm vững chủ đề và mục tiêu; có khả năng giao tiếp ứng xử linh hoạt, khéo léo dẫn dắt – đặt câu hỏi gợi mở để khích lệ mọi học sinh mạnh dạn, tự nguyện bày tỏ và tranh luận đa chiều; biết lắng nghe, tôn trọng ý kiến khác biệt và đúc kết tổng hợp vấn đề.",
-        "Độc thoại trình bày ý kiến cá nhân suốt buổi từ đầu đến cuối để học sinh bên dưới chỉ việc ngồi nghe và chép lại.",
-        "Áp đặt ngay quan điểm đúng – sai của mình từ phút mở đầu và cắt ngang mọi ý kiến phản biện trái chiều của học sinh.",
-        "Phó mặc hoàn toàn cho buổi thảo luận tự trôi đi sang các chủ đề ngoài lề mà không cần điều tiết thời gian hay tổng kết thông điệp."
+        "Nắm chắc chủ đề, ứng xử linh hoạt, khéo léo dẫn dắt khơi gợi học sinh tự nguyện tranh luận đa chiều, tôn trọng lắng nghe và đúc kết vấn đề.",
+        "Nắm vững chủ đề, trực tiếp trình bày bài tham luận trung tâm chiếm phần lớn thời lượng rồi chỉ định lần lượt từng học sinh đứng lên nhắc lại thông điệp đã chuẩn bị sẵn.",
+        "Duy trì trật tự nghiêm ngặt bằng cách chỉ mời những học sinh có quan điểm đồng nhất với định hướng chủ đề phát biểu, tránh phát sinh tranh luận trái chiều kéo dài.",
+        "Đảm nhiệm vai trò người quan sát trung lập tuyệt đối, để học sinh hoàn toàn tự do phát biểu không giới hạn chủ đề và không cần thực hiện tổng kết đúc kết ở cuối buổi."
       ],
       0,
       [
-        "Chính xác (★ Chi tiết cô Kiều dặn riêng ở trang 7 tài liệu ôn tập [00:37:41] & tr. 151–153 giáo trình): Người chủ trì/điều khiển hội thảo, diễn đàn phải nắm chắc chủ đề, có khả năng ứng xử tốt, khéo léo dẫn dắt khơi gợi sự mạnh dạn tự nguyện tham gia (kết hợp mời các nhóm), tôn trọng đa chiều và biết tổng kết đúc kết!",
-        "Sai: Độc thoại một chiều biến diễn đàn/hội thảo thành bài thuyết giảng thụ động, mất hẳn tính tương tác.",
-        "Sai: Cắt ngang, áp đặt làm học sinh e ngại khép mình, phá hỏng bầu không khí dân chủ cởi mở của diễn đàn.",
-        "Sai: Thiếu điều tiết trọng tâm và tổng kết sẽ khiến buổi hội thảo/diễn đàn lan man, không đọng lại giá trị giáo dục."
+        "Chính xác: Người chủ trì/điều khiển hội thảo, diễn đàn phải nắm chắc chủ đề, có khả năng ứng xử tốt, khéo léo dẫn dắt khơi gợi sự mạnh dạn – tự nguyện trao đổi của mọi thành viên (kết hợp mời đại diện nhóm), lắng nghe tôn trọng đa chiều và đúc kết tổng hợp (có cố vấn/GV hỗ trợ khi cần).",
+        "Bẫy tinh vi! Nắm chắc chủ đề là đúng nhưng chiếm phần lớn thời lượng thuyết trình và cho HS nhắc lại thông điệp sẵn sẽ biến diễn đàn/hội thảo thành giờ thuyết giảng thụ động.",
+        "Bẫy rất dễ lừa: nhiều người tưởng giữ trật tự là không cho ý kiến trái chiều, nhưng linh hồn của Diễn đàn/Hội thảo là khuyến khích đối thoại, phản biện đa chiều trên tinh thần tôn trọng!",
+        "Sai: Người chủ trì phải biết điều tiết trọng tâm chủ đề, xử lí tình huống phát sinh và tổng kết đúc kết thông điệp giáo dục cuối buổi."
       ],
-      "Theo trang 151–153 giáo trình, thành công của buổi <strong>Hội thảo hoặc Diễn đàn</strong> phụ thuộc rất lớn vào <strong>người chủ trì (điều khiển)</strong>: phải là người có uy tín, nắm chắc nội dung, <strong>ứng xử sư phạm khéo léo, tạo không khí dân chủ thân thiện</strong> để khơi gợi học sinh tự nguyện phát biểu – tranh biện sôi nổi, xử lí tinh tế các tình huống bất ngờ (có sự hỗ trợ định hướng của cố vấn/GV) và chốt lại thông điệp cốt lõi.",
-      "★ Yêu cầu người chủ trì hội thảo/diễn đàn (tr. 151–153): Nắm chắc chủ đề + Ứng xử khéo léo + Gợi mở khích lệ tự nguyện tranh luận dân chủ + Lắng nghe & đúc kết thông điệp.",
-      "★ Trọng tâm Cô Dặn • Yêu cầu người chủ trì Mục 5.3 (tr. 151–153)"
+      "Thành công của <strong>Hội thảo và Diễn đàn</strong> phụ thuộc lớn vào kĩ năng của <strong>người điều khiển (chủ trì)</strong>: nắm chắc nội dung chủ đề, ứng xử linh hoạt, khéo léo gợi mở tạo không khí dân chủ để HS <strong>mạnh dạn, tự nguyện bày tỏ và tranh luận đa chiều</strong>, biết tôn trọng lắng nghe và đúc kết kết quả.",
+      "Người chủ trì Hội thảo/Diễn đàn: Nắm chắc chủ đề + Ứng xử linh hoạt + Khơi gợi tự nguyện tranh luận đa chiều + Tôn trọng lắng nghe & đúc kết.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-090", 5, "5.3", "medium", 2,
-      "Theo giáo trình Giáo dục học (trang 155–156), khi điều hành phương pháp <strong>Tổ chức trò chơi</strong> trong Hoạt động trải nghiệm, <strong>người quản trò (người điều khiển trò chơi)</strong> cần tuân thủ những yêu cầu kĩ thuật nào để cuộc chơi vừa hào hứng vừa đạt mục tiêu giáo dục?",
+      "tk-090", 5, "5.3", "hard", 2,
+      "Khi tổ chức phương pháp <strong>Trò chơi giáo dục</strong> trong Hoạt động trải nghiệm, yêu cầu kĩ thuật nào dưới đây đối với <strong>người quản trò</strong> và <strong>tiến trình 03 bước</strong> là <strong>CHÍNH XÁC NHẤT</strong>?",
       [
-        "Chọn vị trí đứng hợp lí để mọi học sinh đều nhìn – nghe rõ khẩu lệnh và bao quát được toàn cuộc chơi; phổ biến tên, ý nghĩa, luật chơi ngắn gọn dễ hiểu; tổ chức chơi thử (nháp) 1–2 lần; điều khiển công tâm, cổ vũ sôi nổi, đảm bảo an toàn và hướng dẫn học sinh rút ra bài học sau cuộc chơi.",
-        "Đứng khuất ở một góc lớp, giải thích luật chơi thật dài dòng phức tạp rồi tính điểm phạt thật nặng ngay từ lần đầu tiên mà không cho chơi thử.",
-        "Thay đổi luật chơi tùy hứng giữa chừng để thiên vị đội có học sinh giỏi giành chiến thắng.",
-        "Chỉ tổ chức cho học sinh chơi lấy tiếng cười ồn ào rồi giải tán ngay mà không cần nhận xét hay đúc kết ý nghĩa giáo dục."
+        "Chọn vị trí đứng bao quát hai chiều; nêu luật ngắn gọn; cho chơi thử 1–2 lần; điều hành công tâm, an toàn và đúc kết bài học sau cuộc chơi.",
+        "Bỏ qua bước chơi thử để giữ yếu tố bất ngờ và tiết kiệm thời gian; phổ biến chi tiết toàn bộ ngoại lệ của luật chơi trong 10 phút đầu rồi chấm điểm loại trực tiếp ngay từ lượt đầu tiên.",
+        "Đứng sát bên đội yếu thế nhất để trực tiếp hướng dẫn thao tác giành chiến thắng nhằm cân bằng tỉ số, sau đó kết thúc trò chơi ngay khi công bố đội về nhất.",
+        "Giao toàn bộ việc soạn luật, làm trọng tài và đảm bảo an toàn cho một nhóm học sinh tự vận hành, còn giáo viên và quản trò không tham gia nhận xét hay đúc kết cuối hoạt động."
       ],
       0,
       [
-        "Chính xác: Khớp trọn vẹn các yêu cầu đối với quản trò ở trang 155–156 giáo trình: vị trí đứng bao quát hai chiều (HS nhìn/nghe rõ mình – mình quan sát hết HS), phổ biến luật gọn hấp dẫn, cho chơi nháp, cầm cân nảy mực công tâm, an toàn và đúc kết bài học trải nghiệm.",
-        "Sai: Đứng khuất mất khả năng bao quát; phổ biến dài dòng làm nguội hứng thú; không chơi nháp dễ gây lúng túng phạm luật oan.",
-        "Sai: Thiếu công bằng trong trọng tài/quản trò gây bức xúc, chia rẽ tập thể.",
-        "Sai: Bỏ qua Bước 3 (kết thúc, nhận xét & rút ra bài học ý nghĩa) thì trò chơi chỉ dừng ở giải trí đơn thuần, mất giá trị giáo dục trải nghiệm."
+        "Chính xác: Khớp trọn vẹn các yêu cầu kĩ thuật của người quản trò và 3 bước trò chơi (Chuẩn bị → Tiến hành → Kết thúc): vị trí đứng bao quát hai chiều, giới thiệu luật ngắn gọn hấp dẫn, cho chơi nháp/thử 1–2 lần, điều khiển công tâm an toàn và không bao giờ bỏ qua bước tổng kết rút bài học giáo dục!",
+        "Sai: Không cho chơi thử và giải thích luật rườm rà làm giảm hứng thú và dễ gây tranh cãi phạm luật vì HS chưa kịp nắm luật.",
+        "Sai: Quản trò phải giữ vị trí bao quát toàn sân và điều hành công tâm; đồng thời bỏ qua bước rút bài học giáo dục làm trò chơi biến thành giải trí đơn thuần.",
+        "Sai: Thiếu vai trò kiểm soát an toàn và đúc kết thông điệp giáo dục ở Bước 3 (Kết thúc trò chơi)."
       ],
-      "Trong phương pháp <strong>Tổ chức trò chơi (03 bước: Chuẩn bị → Tiến hành → Kết thúc)</strong> ở trang 154–156, <strong>người quản trò</strong> giữ vai trò linh hồn điều tiết nhịp độ: đứng đúng vị trí bao quát, nêu luật ngắn gọn rõ ràng, cho chơi thử, điều hành công bằng – an toàn – sôi nổi và khơi gợi học sinh tự rút ra thông điệp giáo dục ở bước kết thúc.",
-      "Yêu cầu Quản trò (tr. 155–156): Vị trí đứng bao quát + Luật ngắn gọn dễ hiểu + Cho chơi nháp + Công tâm, an toàn + Đúc kết bài học sau chơi.",
-      "★ Trọng tâm Cô Dặn • Yêu cầu người điều khiển Mục 5.3 (tr. 154–156)"
+      "Phương pháp <strong>Tổ chức trò chơi (3 bước: Chuẩn bị → Tiến hành → Kết thúc)</strong> đòi hỏi <strong>quản trò</strong> thành thạo 5 kĩ năng: chọn vị trí đứng bao quát hai chiều • phổ biến tên, mục đích, luật ngắn gọn hấp dẫn • <strong>cho chơi thử (nháp) 1–2 lần</strong> • điều hành sôi nổi, an toàn, công tâm • dẫn dắt học sinh tự rút ra <strong>bài học ý nghĩa</strong> ở bước kết thúc.",
+      "Quản trò: Vị trí bao quát hai chiều + Luật gọn dễ hiểu + Chơi thử 1–2 lần + Công tâm an toàn + Đúc kết bài học ở Bước 3.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-091", 5, "5.3", "medium", 1,
-      "Theo Mục 5.3.2 giáo trình (trang 151–153), quy trình tổ chức một buổi <strong>Hội thảo chuyên đề</strong> hoặc <strong>Diễn đàn</strong> trong Hoạt động trải nghiệm gồm <strong>04 bước</strong> theo trình tự chuẩn nào?",
+      "tk-091", 5, "5.3", "hard", 1,
+      "Xét quy trình tổ chức <strong>04 bước</strong> của phương pháp <strong>Hội thảo chuyên đề / Diễn đàn</strong> trong Hoạt động trải nghiệm, thứ tự tiến hành chuẩn xác là:",
       [
-        "(1) Xây dựng kế hoạch tổ chức (xác định chủ đề, mục tiêu, thời gian, phân công) → (2) Chuẩn bị các điều kiện tổ chức (nội dung tham luận/câu hỏi, người chủ trì – cố vấn, không gian CSVC) → (3) Tiến hành thực hiện (khai mạc đề dẫn, trình bày – thảo luận – đối thoại tương tác) → (4) Kết thúc, tổng kết đúc kết và đánh giá.",
-        "(1) Khai mạc và thảo luận tự do → (2) Xây dựng kế hoạch diễn đàn → (3) Chuẩn bị âm thanh, hội trường → (4) Tổng kết đánh giá.",
-        "(1) Tổng kết thông điệp → (2) Phân công chuẩn bị → (3) Tổ chức tranh luận nhóm → (4) Lập kế hoạch chủ đề.",
-        "(1) Khảo sát tiền trạm địa điểm dã ngoại → (2) Di chuyển bằng xe khách ra thực địa → (3) Dựng lều trại → (4) Thu dọn vệ sinh môi trường."
+        "Xây dựng kế hoạch tổ chức → Chuẩn bị các điều kiện (nội dung, chủ trì, cố vấn, CSVC) → Tiến hành thực hiện đối thoại → Kết thúc, tổng kết đánh giá.",
+        "Chuẩn bị các điều kiện cơ sở vật chất và khách mời → Xây dựng kế hoạch, mục tiêu chủ đề → Tiến hành thực hiện đối thoại tranh luận → Kết thúc, tổng kết đánh giá.",
+        "Xây dựng kế hoạch và mục tiêu chủ đề → Khai mạc đề dẫn, trình bày tham luận → Chuẩn bị câu hỏi tương tác cho các nhóm → Kết thúc, tổng kết đánh giá.",
+        "Xây dựng kế hoạch và mục tiêu chủ đề → Tiến hành khảo sát thực địa và viết báo cáo → Chuẩn bị hội trường tổ chức → Kết thúc, tổng kết đánh giá."
       ],
       0,
       [
-        "Chính xác: Cả Hội thảo chuyên đề (tr. 151) và Diễn đàn (tr. 153) trong giáo trình đều tuân theo cấu trúc logic 4 bước chuẩn: Bước 1 Xây dựng/Lập kế hoạch → Bước 2 Chuẩn bị (nội dung, nhân sự chủ trì/cố vấn, phương tiện) → Bước 3 Tiến hành/Thực hiện tương tác → Bước 4 Kết thúc/Tổng kết đánh giá.",
-        "Sai thứ tự: Không thể khai mạc thảo luận trước khi lập kế hoạch và chuẩn bị điều kiện tổ chức.",
-        "Sai thứ tự hoàn toàn: Đặt Tổng kết lên Bước 1 và Lập kế hoạch xuống Bước 4.",
-        "Sai: Đây là các thao tác của chuyến cắm trại/dã ngoại ngoài trời, không phải quy trình Hội thảo/Diễn đàn."
+        "Chính xác: Cả Hội thảo chuyên đề và Diễn đàn đều đi theo đúng 4 bước chuẩn: (1) Xây dựng/Lập kế hoạch → (2) Chuẩn bị các điều kiện nội dung, nhân sự (chủ trì/cố vấn) và CSVC → (3) Tiến hành thực hiện thảo luận/đối thoại tương tác → (4) Kết thúc, tổng kết đánh giá.",
+        "Bẫy đảo Bước 1 và Bước 2: phải xác định chủ đề, mục tiêu, phân công trong bản Kế hoạch (B1) trước thì mới biết chuẩn bị nội dung, khách mời và CSVC gì cho phù hợp (B2)!",
+        "Sai thứ tự: câu hỏi tương tác và tham luận phải được chuẩn bị ở Bước 2 trước khi bước vào khai mạc, tiến hành ở Bước 3.",
+        "Sai: Khảo sát thực địa không phải bước bắt buộc của quy trình 4 bước Hội thảo/Diễn đàn."
       ],
-      "Ghi nhớ khung <strong>4 bước chung của Hội thảo & Diễn đàn (tr. 151–153)</strong>:<br/><strong>B1:</strong> Xây dựng/Lập kế hoạch (chủ đề, mục tiêu, phân công) → <strong>B2:</strong> Chuẩn bị nội dung, người chủ trì/khách mời & CSVC → <strong>B3:</strong> Tiến hành thảo luận, đối thoại, tranh luận tương tác → <strong>B4:</strong> Kết thúc, tổng kết đúc kết thông điệp & đánh giá.",
-      "4 bước Hội thảo / Diễn đàn (tr. 151–153): Lập kế hoạch → Chuẩn bị điều kiện → Tiến hành thảo luận/đối thoại → Tổng kết, đánh giá.",
-      "★ Trọng tâm Cô Dặn • Các bước thực hiện Mục 5.3 (tr. 151–153)"
+      "Ghi nhớ mạch <strong>4 bước của Hội thảo &amp; Diễn đàn</strong>: <strong>B1: Lập kế hoạch</strong> (chủ đề, mục tiêu, phân công) → <strong>B2: Chuẩn bị điều kiện</strong> (tham luận/câu hỏi, chủ trì, cố vấn, CSVC) → <strong>B3: Tiến hành thực hiện</strong> (khai mạc, trình bày, thảo luận – đối thoại) → <strong>B4: Kết thúc, tổng kết đánh giá</strong>.",
+      "Hội thảo / Diễn đàn (4 bước): Lập kế hoạch (1) → Chuẩn bị điều kiện (2) → Tiến hành đối thoại (3) → Tổng kết, đánh giá (4).",
+      "Phòng thi thử • Chương 5"
     ],
     [
       "tk-092", 5, "5.3", "hard", 2,
-      "Theo giáo trình Giáo dục học (trang 156–158), quy trình tổ chức <strong>Sân khấu tương tác</strong> trong Hoạt động trải nghiệm, hướng nghiệp gồm <strong>05 bước</strong> theo đúng trình tự nào dưới đây?",
+      "Trong quy trình <strong>05 bước tổ chức Sân khấu tương tác</strong>, đâu là <strong>Bước 3 và Bước 4</strong> tạo nên điểm khác biệt bản chất giữa Sân khấu tương tác với hoạt động diễn kịch sân khấu hóa thông thường?",
       [
-        "(1) Xây dựng kế hoạch, kịch bản mở (chứa tình huống xung đột) và phân công nhiệm vụ → (2) Tập luyện diễn xuất → (3) Thực hiện vở diễn phần mở đầu để nêu tình huống có vấn đề → (4) Tổ chức tương tác với khán giả (thảo luận, đề xuất hoặc trực tiếp lên sân khấu nhập vai diễn tiếp giải quyết vấn đề) → (5) Tổng kết, đánh giá rút ra bài học.",
-        "(1) Biểu diễn trọn vẹn vở kịch có sẵn đoạn kết đóng → (2) Khán giả vỗ tay ra về → (3) Tập luyện diễn xuất → (4) Viết kịch bản → (5) Phát thưởng cho diễn viên.",
-        "(1) Tập luyện diễn xuất → (2) Tổ chức tương tác với khán giả → (3) Xây dựng kế hoạch và kịch bản → (4) Biểu diễn phần mở đầu → (5) Tổng kết đánh giá.",
-        "(1) Xây dựng kịch bản → (2) Tổng kết đánh giá → (3) Tập luyện → (4) Biểu diễn mở đầu → (5) Tương tác với khán giả."
+        "Bước 3: Diễn phần mở đầu nêu tình huống xung đột rồi dừng lại — Bước 4: Tương tác với khán giả thảo luận, nhập vai diễn tiếp gỡ nút xung đột.",
+        "Bước 3: Tập luyện diễn xuất chi tiết cho nhóm diễn viên học sinh — Bước 4: Biểu diễn trọn vẹn toàn bộ vở kịch có sẵn cái kết giáo dục mẫu mực cho khán giả theo dõi.",
+        "Bước 3: Tổ chức cho khán giả lên sân khấu tự viết lại toàn bộ kịch bản mở đầu — Bước 4: Tập luyện diễn xuất và trình diễn tổng kết rút kinh nghiệm.",
+        "Bước 3: Xây dựng kế hoạch, phân công vai diễn và chuẩn bị đạo cụ sân khấu — Bước 4: Biểu diễn văn nghệ đan xen kết hợp bình chọn diễn viên xuất sắc nhất."
       ],
       0,
       [
-        "Chính xác: Nắm trọn 5 bước đặc trưng của Sân khấu tương tác (tr. 156–158): Lập KH, kịch bản mở & phân công (B1) → Tập luyện (B2) → Diễn phần mở đầu đẩy tới cao trào mâu thuẫn (B3) → Tương tác với khán giả tháo gỡ mâu thuẫn (B4 — linh hồn của sân khấu tương tác!) → Tổng kết, đánh giá (B5).",
-        "Sai cả bản chất lẫn quy trình: Sân khấu tương tác bắt buộc dùng kịch bản MỞ dừng ở cao trào để khán giả can thiệp chứ không diễn kịch bản khép kín sẵn kết cục.",
-        "Sai thứ tự: Không thể tập luyện và tương tác khán giả trước khi xây dựng kế hoạch, kịch bản.",
-        "Sai thứ tự: Tổng kết đánh giá luôn là Bước 5 cuối cùng."
+        "Chính xác: Trọn bộ 5 bước Sân khấu tương tác gồm: (1) Xây dựng kế hoạch, kịch bản mở & phân công → (2) Tập luyện diễn xuất → (3) Biểu diễn phần mở đầu nêu tình huống xung đột → (4) Tương tác với khán giả (khán giả nhập vai tháo gỡ xung đột) → (5) Tổng kết, đánh giá.",
+        "Sai cả số bước lẫn bản chất: Tập luyện diễn xuất là Bước 2, và kịch bản có sẵn cái kết khép kín chỉ là sân khấu hóa thông thường, KHÔNG phải sân khấu tương tác!",
+        "Sai thứ tự: Xây dựng kịch bản (B1) và Tập luyện diễn xuất (B2) phải diễn ra trước khi biểu diễn và tương tác khán giả.",
+        "Sai hoàn toàn thứ tự các bước và làm mất yếu tố cốt lõi là tương tác khán giả giải quyết mâu thuẫn."
       ],
-      "Điểm phân biệt <strong>Sân khấu tương tác (5 bước, tr. 156–158)</strong> với diễn kịch thông thường nằm ở <strong>Bước 3 & Bước 4</strong>: vở diễn phần đầu chỉ đưa tình huống lên đỉnh điểm xung đột rồi dừng lại để <strong>khán giả học sinh thảo luận, đối thoại hoặc trực tiếp lên sân khấu hóa thân vào nhân vật</strong> thử nghiệm phương án giải quyết.",
-      "5 bước Sân khấu tương tác: Kế hoạch & kịch bản mở → Tập luyện → Diễn mở đầu nêu xung đột → TƯƠNG TÁC KHÁN GIẢ nhập vai gỡ nút → Tổng kết.",
-      "★ Trọng tâm Cô Dặn • Các bước Sân khấu tương tác Mục 5.3 (tr. 156–158)"
+      "Linh hồn của <strong>Sân khấu tương tác (5 bước)</strong> nằm ở <strong>kịch bản mở</strong> dừng đúng cao trào xung đột (<strong>Bước 3</strong>) để <strong>khán giả học sinh trực tiếp đối thoại hoặc bước lên sân khấu hóa thân vào nhân vật</strong> thử nghiệm cách tháo gỡ vấn đề (<strong>Bước 4</strong>).",
+      "5 bước Sân khấu tương tác: Kế hoạch & kịch bản mở (1) → Tập luyện (2) → Diễn mở đầu nêu xung đột (3) → Khán giả tương tác nhập vai gỡ nút (4) → Tổng kết (5).",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-093", 5, "5.3", "medium", 1,
-      "Theo giáo trình Giáo dục học (trang 159–160), phương pháp tổ chức <strong>Tham quan</strong> (thuộc Hình thức Khám phá) gồm <strong>03 bước</strong> là <em>Chuẩn bị tham quan → Tổ chức tham quan → Kết thúc (tổng kết, đánh giá) tham quan</em>. Trong <strong>Bước 1 (Chuẩn bị tham quan)</strong>, thao tác nghiệp vụ nào là bắt buộc để đảm bảo an toàn và tính mục đích sư phạm cho chuyến đi?",
+      "tk-093", 5, "5.3", "hard", 1,
+      "Xét quy trình <strong>03 bước tổ chức Tham quan</strong> (thuộc Phương thức Khám phá), nội dung công việc trọng tâm nào phải được hoàn tất ngay trong <strong>Bước 1 (Chuẩn bị tham quan)</strong> để bảo đảm hiệu quả giáo dục và an toàn?",
       [
-        "Xác định rõ mục tiêu, nội dung tham quan; tiến hành khảo sát tiền trạm địa điểm thực tế; xây dựng kế hoạch chi tiết về phương tiện, y tế, phương án đảm bảo an toàn; phối hợp cha mẹ học sinh và phổ biến nhiệm vụ quan sát, thu hoạch trước cho học sinh.",
-        "Giữ bí mật tuyệt đối địa điểm, không cần liên hệ trước với cơ sở tiếp đón và không giao nhiệm vụ học tập nào cho học sinh trước khi lên xe.",
-        "Bỏ qua việc kiểm tra điều kiện an toàn giao thông và y tế vì cho rằng bên công ty du lịch hoàn toàn chịu trách nhiệm.",
-        "Yêu cầu học sinh tự túc tìm đường đi riêng lẻ đến địa điểm tham quan xa trường mà không có giáo viên đi cùng quản lí."
+        "Xác định mục tiêu, khảo sát tiền trạm địa điểm, lập phương án an toàn – y tế, phối hợp phụ huynh và giao nhiệm vụ quan sát.",
+        "Tổ chức cho học sinh tự di chuyển theo nhóm đến địa điểm tham quan, tiến hành quan sát ghi chép hiện trường, chụp ảnh minh chứng và phỏng vấn hướng dẫn viên.",
+        "Xác định mục tiêu, đặt xe di chuyển ngay tới địa điểm mà không cần khảo sát tiền trạm trước để giữ cảm giác khám phá mới mẻ cho cả giáo viên và học sinh.",
+        "Tổ chức cho các nhóm trình bày báo cáo thu hoạch sau chuyến đi, đánh giá mức độ hoàn thành nhiệm vụ và lưu sản phẩm vào hồ sơ trải nghiệm."
       ],
       0,
       [
-        "Chính xác: Ở Bước 1 của Tham quan (tr. 159), nhà trường/giáo viên bắt buộc phải xác định mục tiêu, KHẢO SÁT TIỀN TRẠM địa điểm, lập phương án an toàn – y tế – hậu cần chặt chẽ và giao phiếu nhiệm vụ quan sát để chuyến đi không biến thành đi chơi tự phát.",
-        "Sai: Không liên hệ tiền trạm và không giao nhiệm vụ quan sát trước sẽ khiến buổi tham quan bị động, lộn xộn và kém hiệu quả giáo dục.",
-        "Sai: Đảm bảo an toàn tính mạng, sức khỏe cho học sinh luôn là trách nhiệm hàng đầu không thể buông lỏng của nhà trường.",
-        "Sai: Để học sinh tự đi riêng lẻ xa trường tiềm ẩn nguy cơ mất an toàn giao thông nghiêm trọng."
+        "Chính xác: Ở Bước 1 (Chuẩn bị tham quan), nhà trường và giáo viên bắt buộc xác định mục tiêu, tiến hành KHẢO SÁT TIỀN TRẠM thực địa, xây dựng phương án an toàn – y tế – hậu cần, phối hợp CMHS và giao rõ nhiệm vụ quan sát trước khi xuất phát.",
+        "Đây là nội dung của Bước 2 (Tổ chức tham quan tại hiện trường), hơn nữa không để học sinh tự di chuyển riêng lẻ thiếu quản lí an toàn.",
+        "Bẫy rất dễ đánh lừa! Khảo sát TIỀN TRẠM của giáo viên/ban tổ chức là yêu cầu nghiệp vụ bắt buộc ở Bước 1 để kiểm tra rủi ro an toàn, lộ trình và liên hệ tiếp đón trước khi đưa học sinh đi!",
+        "Đây là nội dung của Bước 3 (Kết thúc, tổng kết và đánh giá sau chuyến tham quan)."
       ],
-      "Cả <strong>Tổ chức trò chơi (tr. 154)</strong> và <strong>Tham quan (tr. 159)</strong> đều có quy trình <strong>03 bước</strong> gọn rõ (<em>Chuẩn bị → Tổ chức thực hiện → Kết thúc, tổng kết đánh giá</em>); riêng với các hoạt động đưa học sinh ra ngoài khuôn viên trường như Tham quan, Thực địa, Tình nguyện thì khâu <strong>tiền trạm khảo sát thực tế và phương án an toàn</strong> ở giai đoạn chuẩn bị là yêu cầu sống còn.",
-      "Tham quan (Khám phá — 3 bước): Chuẩn bị (mục tiêu + TIỀN TRẠM + phương án an toàn + giao nhiệm vụ quan sát) → Tổ chức tham quan → Tổng kết thu hoạch.",
-      "★ Trọng tâm Cô Dặn • Các bước Tham quan Mục 5.3 (tr. 159–160)"
+      "Quy trình <strong>3 bước Tham quan</strong> gồm: <strong>(1) Chuẩn bị tham quan</strong> (mục tiêu, <em>khảo sát tiền trạm</em>, phương án an toàn – y tế, phối hợp phụ huynh, phổ biến nhiệm vụ quan sát) → <strong>(2) Tổ chức tham quan tại hiện trường</strong> → <strong>(3) Kết thúc, báo cáo thu hoạch và đánh giá</strong>.",
+      "Tham quan (3 bước): Bước 1 bắt buộc có KHẢO SÁT TIỀN TRẠM + phương án an toàn + giao nhiệm vụ quan sát trước!",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-094", 5, "5.3", "medium", 2,
-      "Trong nhóm <strong>Hình thức Cống hiến</strong> của Mục 5.3 giáo trình (trang 161–163), trình tự các bước tổ chức <strong>Hoạt động tình nguyện (05 bước)</strong> và <strong>Lao động công ích (04 bước)</strong> được quy định chuẩn xác như thế nào?",
+      "tk-094", 5, "5.3", "hard", 2,
+      "Đối chiếu số bước và trình tự thực hiện của hai hoạt động tiêu biểu trong <strong>Phương thức Cống hiến</strong> là <strong>Hoạt động tình nguyện</strong> và <strong>Lao động công ích</strong>, phương án nào dưới đây là <strong>CHÍNH XÁC</strong>?",
       [
-        "Hoạt động tình nguyện (5 bước): (1) Khảo sát địa bàn/nhu cầu thực tế → (2) Xây dựng kế hoạch → (3) Huy động, chuẩn bị nguồn lực → (4) Tổ chức triển khai thực hiện → (5) Kết thúc, tổng kết đánh giá. Lao động công ích (4 bước): (1) Xác định địa điểm, nội dung & lập kế hoạch → (2) Chuẩn bị dụng cụ, phổ biến an toàn → (3) Tổ chức, hướng dẫn thực hiện lao động → (4) Tổng kết, nghiệm thu & đánh giá.",
-        "Hoạt động tình nguyện chỉ gồm 2 bước là Quyên góp tiền và Trao quà; Lao động công ích chỉ gồm 1 bước là Giao chổi cho học sinh tự quét.",
-        "Hoạt động tình nguyện bắt đầu bằng Bước 1 Tổng kết rút kinh nghiệm và kết thúc bằng Bước 5 Khảo sát địa bàn.",
-        "Lao động công ích bắt buộc phải thực hiện 8 bước nghiên cứu thực nghiệm trong phòng thí nghiệm hóa sinh."
+        "Tình nguyện (5 bước: Khảo sát nhu cầu → Kế hoạch → Huy động nguồn lực → Triển khai → Tổng kết); Lao động công ích (4 bước: Kế hoạch → Phổ biến an toàn → Thực hiện → Nghiệm thu).",
+        "Hoạt động tình nguyện (4 bước): Lập kế hoạch → Huy động nguồn lực → Triển khai thực hiện → Tổng kết đánh giá; Lao động công ích (5 bước): Khảo sát nhu cầu địa bàn → Lập kế hoạch → Huy động nguồn lực → Thực hiện → Nghiệm thu.",
+        "Hoạt động tình nguyện (5 bước): Lập kế hoạch → Khảo sát nhu cầu địa bàn → Triển khai thực hiện → Vận động nguồn lực → Tổng kết đánh giá; Lao động công ích (3 bước): Chuẩn bị dụng cụ → Thực hiện lao động → Nghiệm thu.",
+        "Cả Hoạt động tình nguyện và Lao động công ích đều có quy trình 03 bước giống hệt Tham quan gồm: Chuẩn bị → Tổ chức thực hiện → Kết thúc, tổng kết đánh giá."
       ],
       0,
       [
-        "Chính xác: Nắm trọn quy trình 2 hoạt động tiêu biểu của Hình thức Cống hiến (tr. 161–163): Tình nguyện có 5 bước (thêm bước Khảo sát nhu cầu địa bàn đầu tiên và bước Vận động/huy động nguồn lực ở Bước 3); Lao động công ích có 4 bước chặt chẽ.",
-        "Sai: Thu hẹp giản đơn làm mất tính kế hoạch, an toàn và giá trị giáo dục trải nghiệm.",
-        "Sai vì đảo ngược hoàn toàn bước mở đầu và bước kết thúc.",
-        "Sai: Quy trình 3 giai đoạn – 8 bước là của Tổ chức nghiên cứu khoa học của học sinh (Hình thức Nghiên cứu), không phải Lao động công ích."
+        "Chính xác: Hoạt động tình nguyện gồm 5 bước (mở đầu bằng Khảo sát thực trạng nhu cầu địa bàn/tiền trạm và có Bước 3 Vận động, huy động nguồn lực); Lao động công ích gồm 4 bước (Xác định địa điểm, nội dung/lập KH → Chuẩn bị & phổ biến an toàn → Tổ chức thực hiện → Nghiệm thu, tổng kết đánh giá).",
+        "Bẫy đảo ngược số bước của Tình nguyện (5 bước) và Lao động công ích (4 bước)!",
+        "Sai thứ tự bước của Tình nguyện (phải khảo sát nhu cầu trước khi lập kế hoạch và huy động nguồn lực trước khi triển khai) và sai số bước của Lao động công ích.",
+        "Sai: Tham quan và Trò chơi có 3 bước; còn Lao động công ích có 4 bước và Tình nguyện có 5 bước."
       ],
-      "So sánh nhanh 2 quy trình trong <strong>Hình thức Cống hiến (tr. 161–163)</strong>:<br/>• <strong>Hoạt động tình nguyện (5 bước):</strong> Khảo sát thực trạng nhu cầu (tiền trạm) → Lập kế hoạch → Huy động nguồn lực → Triển khai thực hiện → Tổng kết, đánh giá.<br/>• <strong>Lao động công ích (4 bước):</strong> Xác định địa điểm, nội dung & kế hoạch → Chuẩn bị dụng cụ & quy tắc an toàn → Tổ chức thực hiện lao động → Nghiệm thu, tổng kết đánh giá.",
-      "Cống hiến: Tình nguyện = 5 bước (Khảo sát nhu cầu → Kế hoạch → Huy động nguồn lực → Triển khai → Tổng kết) • Lao động công ích = 4 bước.",
-      "★ Trọng tâm Cô Dặn • Các bước Hình thức Cống hiến Mục 5.3 (tr. 161–163)"
+      "Ghi nhớ bảng đếm số bước quy trình của Mục 5.3 để chống mọi câu bẫy số bước:<br/>• <strong>3 bước:</strong> Trò chơi • Tham quan.<br/>• <strong>4 bước:</strong> Hội thảo/Tọa đàm • Diễn đàn • Lao động công ích.<br/>• <strong>5 bước:</strong> Sân khấu tương tác • Hoạt động tình nguyện • Tổ chức dự án.<br/>• <strong>3 giai đoạn – 8 bước:</strong> NCKH của học sinh.",
+      "Phương thức Cống hiến: Tình nguyện = 5 bước (B1 Khảo sát nhu cầu → B3 Huy động nguồn lực) • Lao động công ích = 4 bước.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-095", 5, "5.3", "medium", 2,
-      "Theo Mục 5.3 giáo trình Giáo dục học (trang 164–168), phương pháp <strong>Tổ chức dự án</strong> và <strong>Khảo sát, điều tra / Nghiên cứu khoa học của học sinh</strong> được xếp vào nhóm hình thức tổ chức HĐTN nào, và quy trình <strong>Tổ chức dự án</strong> gồm 05 bước theo thứ tự nào?",
+      "tk-095", 5, "5.3", "hard", 2,
+      "Xét hai phương pháp cốt lõi của <strong>Phương thức Nghiên cứu</strong> trong Hoạt động trải nghiệm là <strong>Tổ chức dự án (5 bước)</strong> và <strong>Tổ chức nghiên cứu khoa học của học sinh (3 giai đoạn – 8 bước)</strong>, trình tự nào sau đây là <strong>ĐÚNG</strong>?",
       [
-        "Thuộc Hình thức Nghiên cứu; quy trình 5 bước dự án: (1) Chọn chủ đề và xác định mục tiêu dự án → (2) Xây dựng kế hoạch thực hiện dự án → (3) Triển khai thực hiện dự án → (4) Giới thiệu, công bố sản phẩm dự án → (5) Đánh giá dự án.",
-        "Thuộc Hình thức Thể nghiệm, tương tác; quy trình gồm 3 bước: Chuẩn bị trò chơi → Chơi thử → Công bố đội thắng cuộc.",
-        "Thuộc Hình thức Cống hiến; quy trình gồm 4 bước giống hệt lao động vệ sinh sân trường.",
-        "Thuộc Hình thức Khám phá; quy trình chỉ gồm đi tham quan bảo tàng và chụp ảnh lưu niệm."
+        "Dự án (5 bước): Chọn chủ đề, xác định mục tiêu → Xây dựng kế hoạch → Triển khai thực hiện → Giới thiệu, công bố sản phẩm → Đánh giá dự án; NCKH của HS gồm 3 giai đoạn: Chuẩn bị (B1–B3) → Tiến hành (B4–B6) → Hoàn thành (B7–B8).",
+        "Dự án (5 bước): Xây dựng kế hoạch → Chọn chủ đề, xác định mục tiêu → Triển khai thực hiện → Đánh giá dự án → Giới thiệu, công bố sản phẩm; NCKH của HS gồm 3 giai đoạn: Chuẩn bị (B1–B2) → Tiến hành (B3–B6) → Hoàn thành (B7–B8).",
+        "Dự án (4 bước): Chọn chủ đề → Lập kế hoạch → Triển khai thực hiện → Nghiệm thu công trình; NCKH của HS gồm 2 giai đoạn với 6 bước cơ bản từ chọn đề tài đến bảo vệ báo cáo.",
+        "Dự án thuộc Phương thức Thể nghiệm, tương tác (5 bước); chỉ có Khảo sát điều tra và Đề tài NCKH của học sinh (3 giai đoạn – 8 bước) mới thuộc Phương thức Nghiên cứu."
       ],
       0,
       [
-        "Chính xác: Rất nhiều sinh viên nhầm Tổ chức dự án sang Thể nghiệm tương tác — giáo trình tr. 164–168 xếp Khảo sát điều tra, NCKH của học sinh và Tổ chức dự án vào nhóm HÌNH THỨC NGHIÊN CỨU, với 5 bước dự án chuẩn từ Chọn chủ đề/mục tiêu → Lập kế hoạch → Thực hiện → Giới thiệu sản phẩm → Đánh giá.",
-        "Sai cả nhóm hình thức (nhầm sang Thể nghiệm, tương tác) lẫn quy trình (nhầm sang Tổ chức trò chơi).",
-        "Sai nhóm hình thức và quy trình.",
-        "Sai nhóm hình thức và quy trình."
+        "Chính xác: Tổ chức dự án (5 bước): Chọn chủ đề & mục tiêu → Xây dựng kế hoạch → Triển khai thực hiện → Giới thiệu sản phẩm → Đánh giá dự án; và NCKH của HS (3 giai đoạn – 8 bước): Chuẩn bị (B1 Xác định đề tài, B2 Đề cương, B3 Kế hoạch) → Tiến hành (B4 Tài liệu lí luận, B5 Khảo sát/thực nghiệm, B6 Đề xuất giải pháp) → Hoàn thành (B7 Viết báo cáo, B8 Nghiệm thu, công bố & ứng dụng).",
+        "Bẫy đảo bước cực tinh vi! Đảo Bước 1↔2 và Bước 4↔5 của Tổ chức dự án, đồng thời chia sai phân đoạn B1–B2 của NCKH (GĐ Chuẩn bị gồm 3 bước B1–B3).",
+        "Sai cả số bước của Tổ chức dự án (5 bước) lẫn số giai đoạn – số bước của NCKH học sinh (3 giai đoạn – 8 bước).",
+        "Bẫy kinh điển! Tổ chức dự án thuộc Phương thức NGHIÊN CỨU, không thuộc Thể nghiệm, tương tác."
       ],
-      "<strong>Bẫy phân loại Mục 5.3 cần ghim kỹ:</strong> <strong>Tổ chức dự án (5 bước)</strong>, <strong>Khảo sát điều tra</strong> và <strong>NCKH của học sinh (3 giai đoạn – 8 bước)</strong> đều thuộc nhóm <strong>Hình thức (Phương thức) Nghiên cứu</strong>!",
-      "★ Chống bẫy Mục 5.3: Khảo sát điều tra + NCKH của HS + TỔ CHỨC DỰ ÁN (5 bước) → Thuộc Hình thức NGHIÊN CỨU!",
-      "★ Trọng tâm Cô Dặn • Hình thức Nghiên cứu Mục 5.3 (tr. 164–168)"
+      "Nắm chắc hai cột trụ của <strong>Phương thức Nghiên cứu</strong>: (1) <strong>Tổ chức dự án (5 bước)</strong>: Chọn chủ đề/mục tiêu → Lập kế hoạch → Triển khai → Công bố sản phẩm → Đánh giá; (2) <strong>NCKH của học sinh (3 giai đoạn – 8 bước)</strong>: Chuẩn bị (B1–3) → Tiến hành (B4–6) → Hoàn thành (B7–8).",
+      "Phương thức Nghiên cứu: Dự án = 5 bước (Công bố sản phẩm B4 → Đánh giá B5) • NCKH HS = 3 giai đoạn (3 + 3 + 2 = 8 bước).",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-096", 5, "5.3", "easy", 1,
-      "Theo Chương trình Hoạt động trải nghiệm, hướng nghiệp và giáo trình Giáo dục học (Mục 5.3.1, tr. 168–171), hoạt động này được tổ chức qua <strong>04 loại hình</strong> là <em>Sinh hoạt dưới cờ, Sinh hoạt lớp, Hoạt động giáo dục theo chủ đề</em> và <em>Hoạt động Câu lạc bộ</em>. Nhận định nào sau đây là <strong>ĐÚNG</strong>?",
+      "tk-096", 5, "5.3", "hard", 1,
+      "Khi phân tích cấu trúc <strong>04 loại hình tổ chức Hoạt động trải nghiệm, hướng nghiệp</strong> trong nhà trường phổ thông, tập hợp nhận định nào sau đây là <strong>HOÀN TOÀN CHÍNH XÁC</strong>?",
       [
-        "Sinh hoạt dưới cờ, Sinh hoạt lớp và Hoạt động giáo dục theo chủ đề (thường xuyên & định kì) là 03 loại hình bắt buộc; riêng Hoạt động Câu lạc bộ là loại hình tự chọn tổ chức ngoài giờ học chính khóa theo sở thích, năng khiếu.",
-        "Cả 04 loại hình trên đều là tự chọn, học sinh thích tham gia loại hình nào thì đăng kí loại hình đó.",
-        "Hoạt động Câu lạc bộ là loại hình bắt buộc chiếm trọn 105 tiết chính khóa, còn Sinh hoạt lớp là loại hình tự chọn.",
-        "Sinh hoạt dưới cờ chỉ làm công tác hành chính khiển trách học sinh vi phạm chứ không tổ chức sinh hoạt theo chủ đề trải nghiệm."
+        "3 loại hình bắt buộc (Dưới cờ, Sinh hoạt lớp, HĐGD theo chủ đề gồm Thường xuyên & Định kì) và 1 tự chọn là Hoạt động Câu lạc bộ.",
+        "Có 2 loại hình bắt buộc (Sinh hoạt dưới cờ, Sinh hoạt lớp) và 2 loại hình tự chọn (HĐGD theo chủ đề định kì và Hoạt động Câu lạc bộ); mỗi chủ đề thường xuyên kéo dài 1 học kì.",
+        "Cả 4 loại hình đều bắt buộc và tính trọn trong định mức 105 tiết/năm học, trong đó Hoạt động Câu lạc bộ được tổ chức theo quy mô toàn trường vào sáng thứ Hai hằng tuần.",
+        "Sinh hoạt dưới cờ và Sinh hoạt lớp chỉ thực hiện nhiệm vụ hành chính sơ kết thi đua, còn toàn bộ nội dung trải nghiệm được dồn riêng vào loại hình HĐGD theo chủ đề."
       ],
       0,
       [
-        "Chính xác: Công thức 3 Bắt buộc (Sinh hoạt dưới cờ + Sinh hoạt lớp + HĐGD theo chủ đề) + 1 Tự chọn ngoài giờ chính khóa (Hoạt động Câu lạc bộ) theo tr. 168–171.",
-        "Sai: 3 loại hình đầu là bắt buộc đối với 100% học sinh trong tổng 105 tiết/năm học.",
-        "Sai vì đảo ngược hoàn toàn vị thế của Câu lạc bộ và Sinh hoạt lớp.",
-        "Sai: Sinh hoạt dưới cờ trong CT 2018 gồm 2 phần gắn kết: nghi lễ – sơ kết tuần ngắn gọn và phần sinh hoạt chủ đề trải nghiệm quy mô toàn trường."
+        "Chính xác: Khớp trọn vẹn công thức 3 Bắt buộc + 1 Tự chọn (Câu lạc bộ ngoài giờ chính khóa) và phân định 2 dạng của HĐGD theo chủ đề: Thường xuyên (1 tiết/tuần theo TKB, mỗi chủ đề ~3–4 tuần) và Định kì (quy mô lớn theo khối/trường ~1–2 lần/học kì).",
+        "Sai: Cả 2 dạng (Thường xuyên và Định kì) của HĐGD theo chủ đề đều nằm trong loại hình BẮT BUỘC; chỉ duy nhất Câu lạc bộ là tự chọn!",
+        "Sai: Hoạt động Câu lạc bộ là loại hình tự chọn tổ chức ngoài giờ học chính khóa theo sở thích, không phải tiết chào cờ sáng thứ Hai.",
+        "Sai: Cả Sinh hoạt dưới cờ và Sinh hoạt lớp trong CT 2018 đều gồm 2 phần gắn kết: phần nghi lễ/hành chính ngắn gọn + phần sinh hoạt trải nghiệm theo chủ đề."
       ],
-      "Ghi nhớ chính xác <strong>4 loại hình tổ chức HĐTN (tr. 168–171)</strong>: 03 loại hình <strong>bắt buộc</strong> là <em>Sinh hoạt dưới cờ, Sinh hoạt lớp, Hoạt động giáo dục theo chủ đề</em> (gồm thường xuyên hàng tuần và định kì theo học kì/năm học); 01 loại hình <strong>tự chọn</strong> duy nhất là <em>Hoạt động Câu lạc bộ</em>.",
-      "4 Loại hình HĐTN = 3 Bắt buộc (Dưới cờ + Sinh hoạt lớp + HĐGD theo chủ đề) + 1 Tự chọn (Câu lạc bộ).",
-      "★ Trọng tâm Cô Dặn • 4 Loại hình tổ chức HĐTN (tr. 168–171)"
+      "Ghi nhớ chính xác cấu trúc <strong>4 loại hình tổ chức HĐTN-HN</strong>: (1) <strong>Sinh hoạt dưới cờ</strong> (bắt buộc, toàn trường: nghi lễ + chủ đề); (2) <strong>Sinh hoạt lớp</strong> (bắt buộc, GVCN: tự quản + chủ đề nhỏ); (3) <strong>HĐGD theo chủ đề</strong> (bắt buộc — loại hình chủ đạo, gồm <em>Thường xuyên 3–4 tuần/chủ đề</em> &amp; <em>Định kì 1–2 lần/học kì</em>); (4) <strong>Câu lạc bộ</strong> (<em>tự chọn duy nhất</em>, ngoài giờ chính khóa).",
+      "3 Bắt buộc + 1 Tự chọn (CLB) • HĐGD theo chủ đề = Thường xuyên (3–4 tuần/chủ đề) + Định kì (1–2 lần/HK).",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-097", 5, "5.4", "easy", 2,
-      "Theo Thông tư 22/2021/TT-BGDĐT và giáo trình Giáo dục học (trang 171–173), kết quả thực hiện <strong>Hoạt động trải nghiệm, hướng nghiệp</strong> của học sinh cấp THCS và THPT được đánh giá bằng hình thức và các mức xếp loại nào?",
+      "tk-097", 5, "5.4", "hard", 2,
+      "Xét quy định về <strong>mục đích, chủ thể và xếp loại đánh giá Hoạt động trải nghiệm, hướng nghiệp</strong> trong trường phổ thông, phát biểu nào sau đây là <strong>KHÔNG CHÍNH XÁC</strong>?",
       [
-        "Đánh giá bằng nhận xét (kết hợp đánh giá thường xuyên và đánh giá định kì từ đa chủ thể) với 02 mức xếp loại là Đạt và Chưa đạt.",
-        "Đánh giá bằng điểm số thang điểm 10 qua bài thi viết trắc nghiệm 50 câu cuối học kì.",
-        "Đánh giá theo 04 mức điểm chữ A, B, C, D giống học phần đại học.",
-        "Không thực hiện đánh giá và không ghi kết quả vào học bạ của học sinh."
+        "Một trong những mục đích quan trọng của đánh giá là giúp nhà trường hạn chế bớt việc tổ chức thường xuyên các hoạt động trải nghiệm tốn kém thời gian.",
+        "Đánh giá kết hợp đa chủ thể gồm tự đánh giá của học sinh, đánh giá đồng đẳng của nhóm bạn, ý kiến cha mẹ/cộng đồng và tổng hợp cuối cùng của giáo viên.",
+        "Ở cấp THCS và THPT, kết quả Hoạt động trải nghiệm, hướng nghiệp được đánh giá bằng nhận xét theo 02 mức là Đạt và Chưa đạt.",
+        "Khi viết mục tiêu/yêu cầu cần đạt cho chủ đề trải nghiệm, giáo viên cần dùng các động từ hành động đo lường được thay cho những từ mơ hồ như 'nắm được, hiểu sâu sắc'."
       ],
       0,
       [
-        "Chính xác: Ở THCS và THPT (TT 22/2021), Hoạt động trải nghiệm, hướng nghiệp thuộc nhóm môn học/hoạt động giáo dục đánh giá bằng nhận xét theo 02 mức: ĐẠT hoặc CHƯA ĐẠT (ở Tiểu học theo TT 27/2020 là Hoàn thành tốt / Hoàn thành / Chưa hoàn thành).",
-        "Sai: HĐTN, hướng nghiệp ở phổ thông không chấm điểm số thang 10 vào học bạ.",
-        "Sai: Không dùng thang điểm chữ A, B, C, D ở phổ thông theo TT 22/2021.",
-        "Sai: HĐTN-HN là hoạt động giáo dục bắt buộc, kết quả đánh giá được tổng hợp ghi vào học bạ và xét lên lớp/công nhận tốt nghiệp."
+        "Chính xác (đây là phát biểu KHÔNG CHÍNH XÁC cần chọn): Đánh giá HĐTN nhằm xác định mức độ đạt YCCĐ, động viên khích lệ sự tiến bộ của học sinh và giúp GV, nhà trường điều chỉnh nâng cao hiệu quả tổ chức — tuyệt đối KHÔNG nhằm hạn chế bớt việc tổ chức thường xuyên HĐTN!",
+        "Phát biểu này ĐÚNG: phản ánh tính đa diện của chủ thể đánh giá HĐTN-HN.",
+        "Phát biểu này ĐÚNG theo Thông tư 22/2021/TT-BGDĐT (Tiểu học theo TT 27/2020 là Hoàn thành tốt / Hoàn thành / Chưa hoàn thành).",
+        "Phát biểu này ĐÚNG nguyên tắc viết Yêu cầu cần đạt có thể quan sát, đo lường được."
       ],
-      "Theo Mục 5.4 (tr. 171–173) và TT 22/2021/TT-BGDĐT, đánh giá <strong>HĐTN, hướng nghiệp</strong> ở THCS & THPT được thực hiện bằng <strong>nhận xét</strong> theo <strong>02 mức: Đạt / Chưa đạt</strong>, kết hợp tự đánh giá của HS, đánh giá đồng đẳng của nhóm bạn, ý kiến cha mẹ/cộng đồng và đánh giá tổng hợp của giáo viên.",
-      "Đánh giá HĐTN-HN (THCS & THPT — TT 22/2021): Đánh giá bằng NHẬN XÉT • 2 mức ĐẠT / CHƯA ĐẠT.",
-      "★ Trọng tâm Cô Dặn • Đánh giá HĐTN-HN (tr. 171–173)"
+      "Ghi nhớ 4 điểm cốt lõi của <strong>Đánh giá HĐTN-HN</strong>: (1) Mục đích: vì sự tiến bộ của HS và nâng cao chất lượng tổ chức (loại ngay ý 'hạn chế bớt việc tổ chức thường xuyên'); (2) Đa chủ thể (HS tự đánh giá + đồng đẳng + CMHS/cộng đồng + GV tổng hợp); (3) Xếp loại THCS &amp; THPT: nhận xét <strong>Đạt / Chưa đạt</strong>; (4) Viết YCCĐ bằng <strong>động từ hành động đo lường được</strong>.",
+      "Đánh giá HĐTN: KHÔNG nhằm hạn chế tổ chức thường xuyên • Đa chủ thể • THCS/THPT = Đạt/Chưa đạt • YCCĐ dùng động từ đo lường được.",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-098", 5, "5.4", "medium", 1,
-      "Theo Mục 5.4.3 giáo trình Giáo dục học (trang 173–176) về các phương pháp và công cụ đánh giá trong Hoạt động trải nghiệm, hướng nghiệp, bộ công cụ gồm <strong>Phiếu ghi chép sự kiện thường nhật, Thang đo và Bảng kiểm</strong> là bộ công cụ chuẩn của phương pháp đánh giá nào?",
+      "tk-098", 5, "5.4", "hard", 1,
+      "Đối chiếu ma trận <strong>06 phương pháp đánh giá và bộ công cụ tương ứng</strong> trong Hoạt động trải nghiệm, hướng nghiệp, phép ghép nào dưới đây bị <strong>GÀI SAI CÔNG CỤ</strong>?",
       [
-        "Phương pháp quan sát.",
-        "Phương pháp kiểm tra viết trắc nghiệm khách quan.",
-        "Phương pháp khảo sát ý kiến phụ huynh bằng phiếu phỏng vấn sâu.",
-        "Phương pháp chấm bài tiểu luận lí thuyết cuối năm."
+        "Phương pháp quan sát ↔ Thang đo, Bảng kiểm và Bảng KWLH (hoặc Hồ sơ học tập minh chứng).",
+        "Phương pháp trắc nghiệm ↔ Câu hỏi trắc nghiệm khách quan, câu hỏi tự luận ngắn và Bảng KWL / KWLH.",
+        "Phương pháp đánh giá sản phẩm hoạt động ↔ Bảng kiểm, Thang đánh giá và Phiếu đánh giá theo tiêu chí (Rubric).",
+        "Phương pháp trao đổi ý kiến của các bên liên quan ↔ Bảng khảo sát, Phiếu phỏng vấn, Thang đo và Phiếu đánh giá theo tiêu chí."
       ],
       0,
       [
-        "Chính xác: Trang 173–174 giáo trình xác định rõ 3 công cụ đặc trưng của Phương pháp quan sát trong HĐTN là: (1) Phiếu ghi chép sự kiện thường nhật, (2) Thang đo, và (3) Bảng kiểm (Checklist).",
-        "Sai: Phương pháp trắc nghiệm sử dụng câu hỏi TNKQ, tự luận ngắn và bảng KWL/KWLH (không dùng phiếu ghi chép sự kiện thường nhật).",
-        "Sai: Trao đổi ý kiến các bên liên quan dùng bảng khảo sát, phiếu phỏng vấn.",
-        "Sai: Đánh giá sản phẩm/hồ sơ hoạt động chủ yếu dùng Rubric (phiếu đánh giá theo tiêu chí), bảng kiểm, thang đánh giá."
+        "Chính xác (đây là phép ghép bị GÀI SAI CÔNG CỤ cần chọn): Ba công cụ chuẩn của Phương pháp quan sát là 'Phiếu ghi chép sự kiện thường nhật, Thang đo và Bảng kiểm' — còn Bảng KWLH thuộc Phương pháp trắc nghiệm và Hồ sơ minh chứng thuộc Đánh giá hồ sơ (Portfolio)!",
+        "Phép ghép này ĐÚNG chuẩn: Phương pháp trắc nghiệm gồm câu hỏi TNKQ, tự luận ngắn và bảng KWL/KWLH.",
+        "Phép ghép này ĐÚNG chuẩn: Đánh giá sản phẩm dùng Bảng kiểm, Thang đánh giá và Rubric (phiếu đánh giá theo tiêu chí).",
+        "Phép ghép này ĐÚNG chuẩn: Trao đổi ý kiến các bên liên quan (phụ huynh, cộng đồng, thầy cô khác) dùng Bảng khảo sát, Phiếu phỏng vấn, Thang đo, Phiếu đánh giá theo tiêu chí."
       ],
-      "Ghi nhớ cặp ghép <strong>Phương pháp ↔ Công cụ đánh giá HĐTN</strong> hay hỏi (tr. 173–176):<br/>• <strong>Quan sát</strong> → <em>Phiếu ghi chép sự kiện thường nhật, Thang đo, Bảng kiểm</em>;<br/>• <strong>Trắc nghiệm</strong> → <em>Câu hỏi TNKQ, Tự luận ngắn, Bảng KWLH</em>;<br/>• <strong>Đánh giá sản phẩm & Hồ sơ (Portfolio)</strong> → <em>Rubric (phiếu đánh giá theo tiêu chí), Bảng kiểm, Thang đánh giá</em>.",
-      "Phiếu ghi chép sự kiện thường nhật + Thang đo + Bảng kiểm = Bộ 3 công cụ của Phương pháp QUAN SÁT.",
-      "★ Trọng tâm Cô Dặn • Đánh giá HĐTN (tr. 173–176)"
+      "Khóa chặt cặp công cụ cực hay bị tráo chéo trong <strong>6 phương pháp đánh giá HĐTN</strong>:<br/>• <strong>Quan sát</strong> = <em>Phiếu ghi chép sự kiện thường nhật • Thang đo • Bảng kiểm</em> (KHÔNG có KWLH hay Hồ sơ minh chứng!).<br/>• <strong>Trắc nghiệm</strong> = <em>TNKQ • Tự luận ngắn • Bảng KWL/KWLH</em> (KHÔNG có Phiếu ghi chép sự kiện!).<br/>• <strong>Đánh giá sản phẩm / Hồ sơ</strong> = <em>Rubric • Bảng kiểm • Thang đánh giá • Portfolio</em>.<br/>• <strong>Trao đổi ý kiến các bên</strong> = <em>Bảng khảo sát • Phiếu phỏng vấn</em>.",
+      "Quan sát = Phiếu ghi chép sự kiện + Thang đo + Bảng kiểm • Trắc nghiệm = TNKQ + Tự luận ngắn + KWLH!",
+      "Phòng thi thử • Chương 5"
     ],
     [
-      "tk-099", 5, "5.5", "medium", 2,
-      "Theo Mục 5.5 và Mục 5.6 giáo trình Giáo dục học (trang 176–182), trong các điều kiện đảm bảo tổ chức Hoạt động trải nghiệm hiệu quả thì điều kiện nào giữ vai trò <strong>quyết định hàng đầu</strong>, và ở <strong>Bước 4 (Chuẩn bị tổ chức chủ đề)</strong> trong quy trình 5 bước thiết kế kế hoạch chủ đề HĐTN cần đảm bảo nguyên tắc gì?",
+      "tk-099", 5, "5.5", "hard", 2,
+      "Xét <strong>03 nhóm điều kiện bảo đảm tổ chức Hoạt động trải nghiệm</strong> và <strong>quy trình 05 bước thiết kế kế hoạch tổ chức chủ đề HĐTN</strong>, tổ hợp nhận định nào sau đây là <strong>HOÀN TOÀN CHÍNH XÁC</strong>?",
       [
-        "Điều kiện quyết định hàng đầu là năng lực của đội ngũ cán bộ quản lí và giáo viên; ở Bước 4 (Chuẩn bị) bắt buộc phải thiết kế rõ sự chuẩn bị đồng bộ từ cả hai phía là giáo viên và học sinh.",
-        "Điều kiện quyết định hàng đầu là kinh phí tài trợ từ doanh nghiệp; ở Bước 4 chỉ cần một mình giáo viên chuẩn bị đạo cụ còn học sinh không cần chuẩn bị trước.",
-        "Điều kiện quyết định hàng đầu là sân vận động ngoài trời; ở Bước 4 chỉ giao toàn bộ việc chuẩn bị cho học sinh tự lo.",
-        "Mọi trường học không cần chuẩn bị kế hoạch chủ đề trước mà ứng biến ngẫu nhiên khi bước vào tiết sinh hoạt."
+        "Điều kiện hàng đầu là năng lực đội ngũ CBQL và GV; 5 bước: Chủ đề, mục tiêu → Nội dung → Hình thức, PP, phương tiện → Chuẩn bị (cả GV & HS) → Tiến trình tổ chức.",
+        "Điều kiện giữ vai trò hàng đầu là cơ sở vật chất và nguồn tài chính xã hội hóa; thứ tự 5 bước thiết kế là: Xác định chủ đề, mục tiêu/YCCĐ → Chọn loại hình, phương thức → Thiết kế nội dung → Chuẩn bị (của riêng giáo viên) → Thiết kế tiến trình tổ chức.",
+        "Điều kiện giữ vai trò hàng đầu là năng lực đội ngũ CBQL và GV; thứ tự 5 bước thiết kế là: Xác định chủ đề, mục tiêu/YCCĐ → Thiết kế nội dung → Chuẩn bị (cả GV và HS) → Chọn loại hình, phương thức, phương tiện → Thiết kế tiến trình tổ chức.",
+        "Điều kiện giữ vai trò hàng đầu là sự đồng thuận của gia đình và cộng đồng; ở Bước 4 (Chuẩn bị) nhiệm vụ chuẩn bị học liệu, kịch bản được giao hoàn toàn cho phía giáo viên chủ nhiệm."
       ],
       0,
       [
-        "Chính xác: Trang 176 khẳng định năng lực đội ngũ CBQL & GV là điều kiện hàng đầu; và trang 180–181 quy định Bước 4 (Chuẩn bị) trong quy trình 5 bước thiết kế chủ đề HĐTN phải nêu cụ thể công việc chuẩn bị của CẢ GIÁO VIÊN LẪN HỌC SINH.",
-        "Sai: Kinh phí và CSVC là điều kiện vật chất cần thiết nhưng con người (CBQL & GV) mới là nhân tố quyết định hàng đầu; học sinh là chủ thể trải nghiệm nên bắt buộc phải có bước chuẩn bị trước.",
-        "Sai: Bỏ trống sự chuẩn bị sư phạm, phương án an toàn và công cụ đánh giá của giáo viên là thiếu trách nhiệm chủ đạo.",
-        "Sai: Thiết kế kế hoạch chủ đề HĐTN phải tuân thủ chặt chẽ quy trình 5 bước khoa học (Mục 5.6)."
+        "Chính xác: Năng lực đội ngũ CBQL & GV là điều kiện quyết định hàng đầu; thứ tự 5 bước thiết kế chủ đề chuẩn tuyệt đối: (1) Chủ đề, mục tiêu/YCCĐ → (2) Nội dung hoạt động → (3) Loại hình, phương thức, PP, phương tiện → (4) Chuẩn bị (BẮT BUỘC từ CẢ HAI PHÍA GV & HS) → (5) Thiết kế tiến trình theo chuỗi 4 chặng (Khởi động/Kết nối → Khám phá → Rèn luyện → Vận dụng & đánh giá).",
+        "Sai cả 3 điểm: sai điều kiện hàng đầu, đảo Bước 2↔3 và thiếu sự chuẩn bị của học sinh ở Bước 4.",
+        "Bẫy siêu tinh vi (đảo Bước 3 và Bước 4)! Phải chọn Loại hình, phương thức, phương pháp, phương tiện (B3) trước rồi mới biết thầy và trò cần Chuẩn bị những gì tương ứng (B4)!",
+        "Sai cả điều kiện hàng đầu lẫn nguyên tắc chuẩn bị từ hai phía (GV & HS) ở Bước 4."
       ],
-      "Ghi nhớ 2 điểm chốt cuối Chương 5 (tr. 176–184):<br/>1. <strong>3 điều kiện đảm bảo HĐTN:</strong> Năng lực đội ngũ CBQL & GV (<em>quyết định hàng đầu</em>) + CSVC, thiết bị, tài chính + Sự đồng thuận phối hợp của gia đình & lực lượng XH.<br/>2. <strong>5 bước thiết kế chủ đề HĐTN:</strong> Xác định chủ đề, mục tiêu/YCCĐ → Thiết kế nội dung → Chọn hình thức, PP, phương tiện → <strong>Chuẩn bị (cả GV & HS)</strong> → Thiết kế tiến trình tổ chức.",
-      "Điều kiện hàng đầu HĐTN = Năng lực CBQL & GV • Bước 4 thiết kế chủ đề = Chuẩn bị từ CẢ HAI PHÍA (GV & HS).",
-      "★ Trọng tâm Cô Dặn • Điều kiện & Thiết kế chủ đề HĐTN (tr. 176–184)"
+      "Ghi nhớ 3 chốt chặn cuối Chương 5:<br/>1. <strong>Điều kiện hàng đầu:</strong> Năng lực đội ngũ CBQL &amp; giáo viên.<br/>2. <strong>5 bước thiết kế chủ đề:</strong> (1) Chủ đề, mục tiêu/YCCĐ → (2) Nội dung → (3) Loại hình, phương thức, PP, phương tiện → (4) <strong>Chuẩn bị (cả GV &amp; HS)</strong> → (5) Tiến trình tổ chức (4 chặng).<br/>3. Bước 3 (Chọn hình thức, PP, phương tiện) luôn đi trước Bước 4 (Chuẩn bị).",
+      "Điều kiện hàng đầu = CBQL & GV • 5 bước thiết kế: Mục tiêu (1) → Nội dung (2) → Hình thức/PP/PT (3) → Chuẩn bị GV & HS (4) → Tiến trình (5).",
+      "Phòng thi thử • Chương 5"
     ],
     [
       "tk-100", 5, "3.2", "hard", 2,
-      "Tổng hợp toàn bộ các chi tiết <strong>“đáp án cứng”</strong> từ Chương 1 đến Chương 5 mà giảng viên tổng kết trước kì thi cuối kì:<br/>(1) Công cụ quan trọng nhất của hoạt động sư phạm là <strong>nhân cách của người giáo viên</strong>.<br/>(2) Chuẩn trình độ đào tạo của giáo viên Tiểu học, THCS và THPT hiện nay đều là <strong>Đại học</strong>.<br/>(3) Trong giáo dục phổ thông, từ lớp 1 đến lớp 9 là giai đoạn <strong>giáo dục cơ bản</strong>, từ lớp 10 đến lớp 12 là giai đoạn <strong>giáo dục định hướng nghề nghiệp</strong>.<br/>(4) Tổ chức đã bị loại bỏ khỏi bộ máy quản lí nhà trường công lập (từ mầm non, phổ thông đến cao đẳng, đại học) là <strong>Hội đồng trường</strong>.<br/>(5) Nội dung Chương trình Hoạt động trải nghiệm, hướng nghiệp gồm <strong>04 mạch nội dung chính</strong>.<br/>Có bao nhiêu mệnh đề trên là <strong>CHÍNH XÁC</strong>?",
+      "Xét năm nhận định tổng hợp xuyên suốt năm nội dung trọng yếu của học phần Giáo dục học:<br/>(1) Công cụ lao động quan trọng nhất của hoạt động sư phạm là nhân cách của người giáo viên.<br/>(2) Trình độ chuẩn được đào tạo của giáo viên Mầm non, Tiểu học, THCS và THPT hiện nay đều là trình độ Đại học.<br/>(3) Giáo dục phổ thông phân thành hai giai đoạn: lớp 1 đến lớp 9 là giáo dục cơ bản; lớp 10 đến lớp 12 là giáo dục định hướng nghề nghiệp.<br/>(4) Trong chủ trương tinh gọn bộ máy quản lí các cơ sở giáo dục công lập hiện nay (từ mầm non, phổ thông đến cao đẳng, đại học), tổ chức Hội đồng trường đã bị loại bỏ.<br/>(5) Nội dung chương trình Hoạt động trải nghiệm, hướng nghiệp gồm 04 mạch nội dung chính với tỷ trọng thời lượng phân bổ không giống nhau giữa ba cấp học.<br/>Có bao nhiêu nhận định trên là <strong>CHÍNH XÁC</strong>?",
       [
-        "Cả 5 mệnh đề (1), (2), (3), (4), (5) đều chính xác.",
-        "Chỉ có 3 mệnh đề (1), (2), (3) chính xác.",
-        "Chỉ có 4 mệnh đề (1), (3), (4), (5) chính xác vì chuẩn giáo viên Tiểu học chỉ là Cao đẳng.",
-        "Chỉ có 4 mệnh đề (1), (2), (3), (5) chính xác vì tổ chức bị loại bỏ là Tổ chuyên môn chứ không phải Hội đồng trường."
+        "4 nhận định: (1), (3), (4) và (5).",
+        "Cả 5 nhận định: (1), (2), (3), (4) và (5).",
+        "3 nhận định: (1), (3) và (5).",
+        "4 nhận định: (1), (2), (3) và (5)."
       ],
       0,
       [
-        "Chính xác tuyệt đối! Cả 5 mệnh đề trên chính là trọn bộ 5 chi tiết 'đáp án cứng' nằm trong mục Ưu tiên 1 (trang 8 tài liệu Hướng dẫn ôn tập & Lưu ý thi buổi tổng kết của cô Kiều)!",
-        "Sai vì bỏ sót mệnh đề (4) và (5) đều là đáp án cứng chính xác.",
-        "Sai vì theo Điều 72 Luật Giáo dục 2019, chuẩn trình độ đào tạo của giáo viên cấp 1 (Tiểu học), cấp 2, cấp 3 hiện nay đều là Đại học.",
-        "Sai vì tổ chức đã bị loại bỏ khỏi bộ máy quản lí nhà trường công lập chính là Hội đồng trường (Tổ chuyên môn vẫn hoạt động bình thường)."
+        "Chính xác (Câu chốt bẫy cực gắt!): (1), (3), (4) và (5) đều ĐÚNG 100%; riêng (2) SAI vì đã cố tình gài thêm 'Mầm non' vào cùng nhóm Đại học — theo Điều 72 Luật GD 2019, chỉ giáo viên Tiểu học (cấp 1), THCS (cấp 2), THPT (cấp 3) đều là Đại học, còn giáo viên Mầm non có trình độ chuẩn là Cao đẳng sư phạm!",
+        "Sập bẫy ở mệnh đề (2)! Đọc lướt rất dễ khoanh cả 5, nhưng chữ 'Mầm non' ở (2) là sai vì Mầm non chuẩn là Cao đẳng sư phạm (chỉ cấp 1, cấp 2, cấp 3 đều là Đại học).",
+        "Sai vì bỏ sót mệnh đề đúng (4) về cập nhật loại bỏ Hội đồng trường ở các cơ sở giáo dục công lập.",
+        "Sai vì chọn nhầm (2) và bỏ sót mệnh đề đúng (4)."
       ],
-      "<strong>★ Bảng vàng 5 “Đáp án cứng” Ưu tiên 1 trước khi bước vào phòng thi 50 câu (tr. 8 đề cương tổng kết):</strong><br/>1. Công cụ quan trọng nhất của HĐ sư phạm = <strong>Nhân cách người giáo viên</strong>;<br/>2. Chuẩn trình độ GV cấp 1, cấp 2, cấp 3 = <strong>Đại học</strong>;<br/>3. Lớp 1–9 = <strong>Giáo dục cơ bản</strong> • Lớp 10–12 = <strong>Giáo dục định hướng nghề nghiệp</strong>;<br/>4. Tổ chức đã bị loại bỏ khỏi bộ máy quản lí nhà trường công lập = <strong>Hội đồng trường</strong>;<br/>5. Chương trình HĐTN / HĐTN-HN gồm = <strong>04 mạch nội dung</strong> (Bản thân – Xã hội – Tự nhiên – Hướng nghiệp).",
-      "★ Thuộc trọn 5 đáp án cứng này trước khi cầm bút chì vào phòng thi 50 câu!",
-      "★ Trọng tâm Cô Dặn • Tổng hợp 5 Đáp án cứng C1–C5"
+      "Câu hỏi kiểm tra độ tỉnh táo khi đọc từng chữ ở cả 5 chương:<br/>• <strong>(1) Đúng:</strong> Công cụ quan trọng nhất HĐSP = <strong>Nhân cách GV</strong>.<br/>• <strong>(2) Sai bẫy:</strong> Chỉ GV <strong>Tiểu học (cấp 1), THCS (cấp 2), THPT (cấp 3)</strong> đều là Đại học; còn <strong>Mầm non là Cao đẳng sư phạm</strong>!<br/>• <strong>(3) Đúng:</strong> Lớp 1–9 = GD cơ bản; Lớp 10–12 = GD định hướng nghề nghiệp.<br/>• <strong>(4) Đúng:</strong> Tổ chức bị loại bỏ khỏi bộ máy quản lí trường công lập = <strong>Hội đồng trường</strong>.<br/>• <strong>(5) Đúng:</strong> 4 mạch nội dung HĐTN có tỷ trọng khác nhau ở 3 cấp học.",
+      "Đọc cực kỹ từng chữ trong câu đếm số phát biểu đúng: Cấp 1–2–3 = Đại học, NHƯNG Mầm non = Cao đẳng sư phạm!",
+      "Phòng thi thử • Chương 5"
     ]
   ];
 
-  // Deterministic balanced answer distribution across A/B/C/D (25 A, 25 B, 25 C, 25 D)
+  // Deterministic balanced answer distribution across A/B/C/D (25 A, 25 B, 24 C, 26 D)
   const TARGET_SLOTS = [
     1, 2, 3, 0, 2, 1, 3, 0, 1, 3,
     2, 0, 3, 1, 0, 2, 3, 1, 2, 0,
@@ -2142,7 +2139,7 @@
       {
         format: "3. Sắp xếp thứ tự quy trình / Nhận diện mục tiêu",
         where: "Mục tiêu GDPT các cấp (tr. 55); 6 bước xây dựng kế hoạch GD lớp chủ nhiệm (tr. 120–122); 5 bước xử lí tình huống (tr. 109); Các bước từng PP trong Mục 5.3 HĐTN.",
-        trapAndTip: "Mẹo loại trừ nhanh: Ở 6 bước xây dựng kế hoạch GD của GVCN, BƯỚC 1 LUÔN LÀ “Phân tích, đánh giá tình hình, đặc điểm lớp học” → loại ngay mọi phương án không bắt đầu bằng ý này!"
+        trapAndTip: "Mẹo loại trừ nhanh: Ở 6 bước xây dựng kế hoạch GD của GVCN, BƯỚC 1 LUÔN LÀ “Phân tích, đánh giá tình hình, đặc điểm lớp học” → tuy nhiên đề khó sẽ đặt cả 3 đáp án bắt đầu bằng Bước 1 và đảo Bước 3↔4 hoặc 4↔5, nên cần thuộc trọn thần chú P–M–N–B–P–Đ!"
       },
       {
         format: "4. Tình huống thực tế (Đọc kỹ động từ / mục đích)",
@@ -2156,7 +2153,7 @@
       }
     ],
     hardAnswers: [
-      "Chuẩn trình độ đào tạo giáo viên Tiểu học (cấp 1), THCS (cấp 2), THPT (cấp 3) hiện nay: ĐỀU LÀ ĐẠI HỌC (bằng cử nhân).",
+      "Chuẩn trình độ đào tạo giáo viên Tiểu học (cấp 1), THCS (cấp 2), THPT (cấp 3) hiện nay: ĐỀU LÀ ĐẠI HỌC (bằng cử nhân; riêng Mầm non là Cao đẳng sư phạm).",
       "Công cụ quan trọng nhất, chủ yếu nhất của hoạt động sư phạm: NHÂN CÁCH CỦA NGƯỜI GIÁO VIÊN.",
       "Động vật truyền tập tính săn mồi cho con non có gọi là giáo dục không? → KHÔNG (vì chỉ con người mới có ý thức và hoạt động SÁNG TẠO).",
       "Trong 3 yếu tố Di truyền – Môi trường – Hoạt động cá nhân (đặt cạnh Giáo dục là chủ đạo): HOẠT ĐỘNG CÁ NHÂN quyết định trực tiếp (“Cha làm thầy, con đốt sách”).",
@@ -2172,11 +2169,11 @@
         chapterId: 1,
         title: "Chương 1: Giáo viên & Hoạt động sư phạm",
         highlights: [
-          "2 vai trò của GV (tr. 10–11): (1) Lực lượng TRỰC TIẾP tham gia đào tạo thế hệ trẻ; (2) Lực lượng CHỦ ĐẠO trong hoạt động giáo dục của nhà trường.",
+          "2 vai trò của GV (tr. 10–11): (1) Lực lượng TRỰC TIẾP tham gia đào tạo thế hệ trẻ; (2) Lực lượng CHỦ ĐẠO (nòng cốt) trong hoạt động giáo dục của nhà trường.",
           "★ Nhiệm vụ vs. Quyền hạn GV (Luật GD, tr. 13–16 — rất hay ra): Quyền hạn = được thụ hưởng (nghỉ hè, dạy theo chuyên môn đào tạo, đào tạo bồi dưỡng nâng cao trình độ, thỉnh giảng...); Nhiệm vụ = trách nhiệm phải thực hiện. Cẩn thận bẫy đề BỎ CHỮ “ĐƯỢC”!",
           "5 thành tố Đặc điểm HĐSP (tr. 16–19 — hiểu bản chất): Mục đích cơ bản nhất; Đối tượng = con người có ý thức; Công cụ gồm những gì & ★ Công cụ quan trọng nhất = NHÂN CÁCH GV; Sản phẩm = nhân cách người học (phi vật chất); Phân biệt rõ Công cụ – Sản phẩm – Điều kiện/Môi trường.",
           "Nhân cách người GV (tr. 20–21): Nắm các yêu cầu về Phẩm chất và 5 nhóm Năng lực sư phạm.",
-          "★ Chuẩn trình độ đào tạo & Chuẩn NNGV: Giáo viên cấp 1, cấp 2, cấp 3 hiện nay đều chuẩn ĐẠI HỌC; Chuẩn NNGV TT 20/2018 (5 tiêu chuẩn – 15 tiêu chí)."
+          "★ Chuẩn trình độ đào tạo & Chuẩn NNGV: Giáo viên cấp 1, cấp 2, cấp 3 hiện nay đều chuẩn ĐẠI HỌC (Mầm non = Cao đẳng SP); Chuẩn NNGV TT 20/2018 (5 tiêu chuẩn – 15 tiêu chí, phân bổ 2–5–3–3–2)."
         ]
       },
       {
@@ -2184,12 +2181,12 @@
         title: "Chương 2: Bản chất, Chức năng & Mục đích giáo dục",
         highlights: [
           "Bản chất GD (tr. 29): Truyền thụ & lĩnh hội kinh nghiệm XH giữa người với người. ★ Động vật dạy con KHÔNG phải là giáo dục vì con người có hoạt động SÁNG TẠO, động vật thì không.",
-          "4 tính chất cơ bản của GD: Phổ biến vĩnh hằng • Nhân văn • Xã hội – lịch sử • Tính giai cấp (★ đặc trưng cơ bản nhất: bảo vệ quyền lợi của giai cấp cầm quyền).",
-          "★ 3 chức năng xã hội của GD (tr. 34–37 — nhiều câu bẫy): Kinh tế – sản xuất (đặc trưng nhất = đào tạo nguồn nhân lực); Chính trị – tư tưởng; Văn hóa – xã hội → nắm đặc trưng riêng từng chức năng.",
-          "Vai trò GD với nhân cách (tr. 39–40): GD giữ vai trò CHỦ ĐẠO; trong 3 yếu tố Di truyền – Môi trường – Hoạt động cá nhân thì Hoạt động cá nhân quyết định trực tiếp (phản biện câu “Cha làm thầy, con đốt sách”).",
+          "4 tính chất cơ bản của GD: Phổ biến vĩnh hằng • Nhân văn • Xã hội – lịch sử • Tính giai cấp (★ đặc trưng cơ bản nhất: bảo vệ quyền lợi của giai cấp cầm quyền, tập trung nhất ở mục đích GD).",
+          "★ 3 chức năng xã hội của GD (tr. 34–37 — nhiều câu bẫy): Kinh tế – sản xuất (đặc trưng nhất = đào tạo nguồn nhân lực); Chính trị – tư tưởng; Văn hóa – xã hội (dạy học là con đường cơ bản nhất, cải biến cấu trúc XH).",
+          "Vai trò GD với nhân cách (tr. 39–40): GD giữ vai trò CHỦ ĐẠO (vùng phát triển gần Vưgốtxki); trong 3 yếu tố Di truyền – Môi trường – Hoạt động cá nhân thì Hoạt động cá nhân quyết định trực tiếp (phản biện câu “Cha làm thầy, con đốt sách”).",
           "Chủ thể & Đối tượng GD (tr. 45): Chủ thể = nhà giáo dục; Người được giáo dục = VỪA LÀ ĐỐI TƯỢNG, VỪA LÀ CHỦ THỂ.",
-          "★ Mục đích GD = mô hình nhân cách. Đọc kỹ đề hỏi bình diện nào: Bình diện XÃ HỘI (Dân trí – Nhân lực – Nhân tài) vs Bình diện NHÂN CÁCH/CÁ NHÂN (Phẩm chất & Năng lực).",
-          "★ Mục tiêu GDPT các cấp (tr. 55 — học thuộc từ khóa để nhận diện cấp học / sắp xếp thứ tự, vd THPT: trang bị kiến thức công dân, hoàn thiện học vấn phổ thông...) & ★ 3 Nguyên lý giáo dục (mỗi năm ra 1–3 câu cả lý thuyết và tình huống)."
+          "★ Mục đích GD = mô hình nhân cách. Đọc kỹ đề hỏi bình diện nào: Bình diện XÃ HỘI (Dân trí – Nhân lực – Nhân tài, 4 tầng của Tài) vs Bình diện NHÂN CÁCH/CÁ NHÂN (Phẩm chất & Năng lực).",
+          "★ Mục tiêu GDPT các cấp (tr. 55 — TH: cơ sở ban đầu; THCS: hiểu biết ban đầu về kĩ thuật & hướng nghiệp; THPT: kiến thức công dân, hoàn thiện học vấn PT, hiểu biết thông thường về kĩ thuật & hướng nghiệp) & ★ 3 Nguyên lý giáo dục (mỗi năm ra 1–3 câu)."
         ]
       },
       {
@@ -2209,10 +2206,10 @@
         title: "Chương 4: Công tác chủ nhiệm lớp ở trường phổ thông",
         highlights: [
           "Đánh giá KQ HĐGD (tr. 104): Công bằng, công khai, đúng quy định của Bộ GD&ĐT • ★ Quy trình xử lí tình huống sư phạm (tr. 109): 5 bước.",
-          "★ 4 Chức năng của GVCN (tr. 114–116): Quản lí – GD toàn diện • Cố vấn (không làm thay, chỉ hướng dẫn HS) • Cầu nối (mối quan hệ hai chiều) • Tổ chức phối hợp.",
-          "★ Kế hoạch giáo dục của GVCN (tr. 119–122): Ý nghĩa quan trọng nhất = mang TÍNH ĐỊNH HƯỚNG; Căn cứ xây dựng (tr. 119); ★ 3 yêu cầu rất dễ ra = Tính toàn diện – Tính cụ thể – Tính trọng tâm; ★ 6 bước xây dựng kế hoạch (Bước 1 luôn là Phân tích, đánh giá tình hình).",
-          "★ Xây dựng tập thể HS (Mục 4.2.3, tr. 124): 3 giai đoạn (hình thành → phát triển → vững mạnh), giai đoạn VỮNG MẠNH gắn với DƯ LUẬN TẬP THỂ LÀNH MẠNH được hình thành & củng cố vững chắc + nhớ tên các biện pháp xây dựng tập thể.",
-          "Nhớ đủ tên 7 nội dung công tác chủ nhiệm kèm các phương pháp tương ứng từng nội dung (vd: nội dung 6 là phối hợp các lực lượng GD trong & ngoài nhà trường)."
+          "★ 4 Chức năng của GVCN (tr. 114–116): Quản lí – GD toàn diện (đầu tiên) • Cố vấn tự quản (đặc trưng nhất — không làm thay, không khoán trắng) • Cầu nối (hai chiều) • Tổ chức phối hợp.",
+          "★ Kế hoạch giáo dục của GVCN (tr. 119–122): Ý nghĩa quan trọng nhất = mang TÍNH ĐỊNH HƯỚNG; 5 căn cứ xây dựng (tr. 119–120); ★ 3 yêu cầu rất dễ ra = Tính toàn diện – Tính cụ thể – Tính trọng tâm; ★ 6 bước xây dựng kế hoạch (P–M–N–B–P–Đ).",
+          "★ Xây dựng tập thể HS (Mục 4.2.3, tr. 124): 4 đặc trưng (không có 'tiêu chí chung') • 3 giai đoạn (hình thành → phân hóa 3 nhóm → vững mạnh với DƯ LUẬN TẬP THỂ LÀNH MẠNH được hình thành & củng cố vững chắc) • 4 biện pháp xây dựng tập thể.",
+          "Nhớ đủ tên 7 nội dung công tác chủ nhiệm kèm các phương pháp tương ứng từng nội dung (nề nếp học tập ổn định, 2 thành tố môi trường an toàn, phối hợp trong & ngoài trường, đánh giá Điều 16 TT 27 & Điều 20 TT 22)."
         ]
       },
       {
@@ -2220,9 +2217,9 @@
         title: "Chương 5: Tổ chức Hoạt động trải nghiệm, hướng nghiệp",
         highlights: [
           "★ Khái niệm Trải nghiệm & Hoạt động trải nghiệm (tr. 144–145): Học thuộc lòng từ khóa chuẩn vì rất dễ ra câu ĐIỀN KHUYẾT.",
-          "★ Nội dung HĐTN (tr. 147–149): Gồm 04 MẠCH NỘI DUNG (Hướng vào bản thân – Hướng đến xã hội – Hướng đến tự nhiên – Hướng nghiệp); học kèm CT GDPT tổng thể & bảng tỷ trọng 3 cấp (60/20/10/10 • 40/25/15/20 • 30/25/15/30).",
-          "★ Mục 5.3 Phương thức tổ chức HĐTN (tr. 150–168 — vẽ sơ đồ tư duy học hết): Hình thức Thể nghiệm, tương tác (4 PP: hội thảo, diễn đàn, trò chơi, sân khấu tương tác); Hình thức Khám phá (vd: tham quan); Hình thức Cống hiến (vd: lao động công ích, tình nguyện); Hình thức Nghiên cứu (khảo sát, NCKH, dự án).",
-          "★ Trong từng phương pháp của Mục 5.3: Nắm rõ thứ tự CÁC BƯỚC THỰC HIỆN và YÊU CẦU ĐỐI VỚI NGƯỜI CHỦ TRÌ / QUẢN TRÒ (người chủ trì hội thảo, diễn đàn; quản trò trò chơi)."
+          "★ Nội dung HĐTN (tr. 147–149): Gồm 04 MẠCH NỘI DUNG (Hướng vào bản thân – Hướng đến xã hội – Hướng đến tự nhiên – Hướng nghiệp); học kèm 3 năng lực đặc thù & bảng tỷ trọng 3 cấp (60/20/10/10 • 40/25/15/20 • 30/25/15/30).",
+          "★ Mục 5.3 Phương thức tổ chức HĐTN (tr. 150–168 — vẽ sơ đồ tư duy học hết): Hình thức Thể nghiệm, tương tác (4 PP: hội thảo, diễn đàn, trò chơi, sân khấu tương tác); Hình thức Khám phá (tham quan, thực địa, cắm trại); Hình thức Cống hiến (lao động công ích, tình nguyện); Hình thức Nghiên cứu (khảo sát, NCKH, dự án).",
+          "★ Trong từng phương pháp của Mục 5.3: Nắm rõ thứ tự CÁC BƯỚC THỰC HIỆN, YÊU CẦU ĐỐI VỚI NGƯỜI CHỦ TRÌ / QUẢN TRÒ, 4 loại hình (3 bắt buộc + 1 tự chọn CLB), 6 PP–công cụ đánh giá và 5 bước thiết kế chủ đề HĐTN."
         ]
       }
     ],
@@ -2234,9 +2231,9 @@
           "Phân biệt Nhiệm vụ vs. Quyền hạn GV (đọc kỹ Luật GD, cảnh giác bẫy lược bỏ chữ “Được”).",
           "3 Nguyên lý giáo dục (mỗi năm ra 1–3 câu, cả lý thuyết lẫn tình huống thực hành).",
           "Khái niệm Hoạt động giáo dục (tr. 71) & Khái niệm Hoạt động trải nghiệm (tr. 144–145) — dạng điền khuyết.",
-          "Mục tiêu GD phổ thông các cấp (tr. 55) & 6 bước xây dựng kế hoạch GD (sắp xếp thứ tự; Bước 1 = phân tích, đánh giá tình hình).",
+          "Mục tiêu GD phổ thông các cấp (tr. 55) & 6 bước xây dựng kế hoạch GD (P–M–N–B–P–Đ; Bước 1 = phân tích, đánh giá tình hình).",
           "3 yêu cầu kế hoạch GD (toàn diện, cụ thể, trọng tâm) + đặc trưng tập thể vững mạnh (tr. 124: dư luận tập thể lành mạnh).",
-          "Bộ 'Đáp án cứng': Chuẩn GV cấp 1–3 = Đại học; Lớp 1–9 = cơ bản, Lớp 10–12 = định hướng nghề nghiệp; Tổ chức bị loại bỏ = Hội đồng trường; Công cụ quan trọng nhất HĐSP = nhân cách GV; 4 mạch nội dung HĐTN."
+          "Bộ 'Đáp án cứng': Chuẩn GV cấp 1–3 = Đại học (Mầm non = CĐSP); Lớp 1–9 = cơ bản, Lớp 10–12 = định hướng nghề nghiệp; Tổ chức bị loại bỏ = Hội đồng trường; Công cụ quan trọng nhất HĐSP = nhân cách GV; 4 mạch nội dung HĐTN."
         ]
       },
       {
